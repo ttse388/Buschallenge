@@ -6,7 +6,7 @@
 <title>白石角巴士路線通 · Pak Shek Kok Bus Quiz</title>
 <style>
   /* =============================================================
-     Hong Kong Bus Red / Gold / White Theme Variables & Layout
+     香港巴士紅金白主題變數與響應式版面配置
      ============================================================= */
   :root {
     --kmb-red: #D32F2F;
@@ -68,7 +68,7 @@
   }
 
   /* =============================================================
-     Quick Hub Bar & Top Banner
+     分區快速切換列與頂部橫額
      ============================================================= */
   .quick-hub-bar {
     position: sticky;
@@ -213,7 +213,7 @@
   }
 
   /* =============================================================
-     Main Container, Cards, Badges & Buttons
+     主容器、卡片、徽章與按鈕元件
      ============================================================= */
   .main-wrap {
     max-width: 1120px;
@@ -253,27 +253,29 @@
   }
   .b-kmb { background: var(--kmb-red); color: #FFFFFF; }
   .b-ctb { background: var(--ctb-yellow); color: #18181B; }
+  .b-nlb { background: #0D9488; color: #FFFFFF; }
   .b-joint { background: linear-gradient(135deg, #8E24AA 0%, #D32F2F 100%); color: #FFFFFF; }
   .b-dir1 { background: #DBEAFE; color: #1E40AF; }
   .b-dir2 { background: #F3E8FF; color: #6B21A8; }
-  .b-stop { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
-  .b-custom-svc { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+  .b-stop { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .b-custom-svc { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
   .b-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
   .b-warn { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
 
   .bus-plate {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 900;
     padding: 6px 10px;
     border-radius: 10px;
-    min-width: 66px;
+    min-width: 64px;
     text-align: center;
     flex-shrink: 0;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
   }
-  .plate-kmb { background: var(--kmb-red); color: #FFFFFF; }
+  .plate-kmb { background: #18181B; color: #FFFFFF; }
   .plate-ctb { background: var(--ctb-yellow); color: #18181B; }
-  .plate-joint { background: linear-gradient(135deg, #7B1FA2 0%, #D32F2F 100%); color: #FFFFFF; }
+  .plate-nlb { background: #0F766E; color: #FFFFFF; }
+  .plate-joint { background: linear-gradient(135deg, #18181B 0%, #991B1B 100%); color: #FFFFFF; }
 
   .btn {
     padding: 7px 11px;
@@ -555,7 +557,7 @@
     padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid #D4D4D8;
-    font-size: 14px;
+    font-size: 13px;
     background: #FAFAFA;
   }
 
@@ -609,8 +611,8 @@
   .item-row {
     background: #FAFAFA;
     border: 1px solid var(--border-color);
-    border-radius: 11px;
-    padding: 10px 12px;
+    border-radius: 12px;
+    padding: 11px 12px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -621,6 +623,32 @@
   .item-row.picked {
     border: 2px solid #DC2626;
     background: #FFF1F2;
+  }
+
+  .list-plate {
+    background: #18181B;
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    min-width: 52px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .list-via-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3F3F46;
+    background: #F4F4F5;
+    border: 1px solid #E4E4E7;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-top: 4px;
   }
 
   .batch-banner {
@@ -715,6 +743,7 @@
 </style>
 </head>
 <body>
+<!-- 分區快速切換列 -->
 <nav class="quick-hub-bar" aria-label="分區快速切換">
   <a href="portal.html" class="quick-hub-btn home">🏠 返回總入口</a>
   <a href="index.html" class="quick-hub-btn">黃大仙</a>
@@ -722,6 +751,7 @@
   <a href="psk.html" class="quick-hub-btn">白石角</a>
 </nav>
 
+<!-- 頂部紅金白橫額與主導航 -->
 <header class="top-banner">
   <div class="banner-inner">
     <div class="brand-box" data-action="go-home">
@@ -738,7 +768,7 @@
       <nav class="nav-bar" aria-label="Main Navigation">
         <button type="button" class="nav-tab active" data-action="tab" data-tab="quiz" data-i18n="tabQuiz">🚌 路線大挑戰</button>
         <button type="button" class="nav-tab" data-action="tab" data-tab="directory" data-i18n="tabDir">📋 白石角路線表</button>
-        <button type="button" class="nav-tab" data-action="tab" data-tab="manage">⚙️ <span data-i18n="tabManage">自訂題庫</span> <span class="nav-badge" id="nav-rt-cnt">9</span></button>
+        <button type="button" class="nav-tab" data-action="tab" data-tab="manage">⚙️ <span data-i18n="tabManage">自訂題庫</span> <span class="nav-badge" id="nav-rt-cnt">8</span></button>
       </nav>
       <button type="button" class="btn btn-gold" data-action="toggle-lang" id="btn-lang" style="padding:8px 11px;border-radius:10px;">🌐 EN</button>
       <button type="button" class="btn btn-green" data-action="save-now" style="padding:8px 11px;border-radius:10px;" data-i18n="saveBtn">💾 儲存題庫</button>
@@ -751,7 +781,7 @@
 
 <main class="main-wrap">
   <!-- =============================================================
-       Tab 1: Quiz Mode
+       分頁 1：路線大挑戰（測驗大廳、作答區、成績單）
        ============================================================= -->
   <section class="tab-panel active quiz-container" id="panel-quiz">
     <div class="card" id="quiz-lobby">
@@ -759,10 +789,11 @@
         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
           <span class="badge b-kmb" data-i18n="opKmb">KMB 九巴</span>
           <span class="badge b-ctb" data-i18n="opCtb">CTB 城巴</span>
+          <span class="badge b-nlb" data-i18n="opNlb">NLB 嶼巴</span>
           <span class="badge b-joint" data-i18n="opJoint">聯營路線</span>
           <span class="badge b-ok" id="save-badge">✅ 已永久儲存</span>
         </div>
-        <span style="font-size:12px;color:var(--ink-muted);font-weight:700;"><span data-i18n="loadedPrefix">已收錄</span> <span id="lobby-rt-cnt">9</span> <span data-i18n="loadedSuffix">條白石角路線</span></span>
+        <span style="font-size:12px;color:var(--ink-muted);font-weight:700;"><span data-i18n="loadedPrefix">已收錄</span> <span id="lobby-rt-cnt">8</span> <span data-i18n="loadedSuffix">條白石角路線</span></span>
       </div>
 
       <h2 style="margin:0 0 4px;font-size:22px;font-weight:900;text-align:center;" data-i18n="lobbyHeading">白石角巴士路線大挑戰</h2>
@@ -770,12 +801,10 @@
 
       <div style="font-size:13px;font-weight:800;margin-bottom:6px;" data-i18n="step1Title">① 選擇目的地方向專區：</div>
       <div class="grid-2" style="margin-bottom:14px;">
-        <button type="button" class="cat-chip active" data-action="pick-cat" data-cat="all"><span data-i18n="catAll">📚 全部白石角路線</span><span class="chip-cnt" id="cnt-all">9</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="chongsan"><span data-i18n="catChongSan">🛣️ 創新路</span><span class="chip-cnt" id="cnt-chongsan">0</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="scienceparkw"><span data-i18n="catScienceParkW">🔬 科技大道西</span><span class="chip-cnt" id="cnt-scienceparkw">0</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nt"><span data-i18n="catNt">⛰️ 新界（唔計白石角）</span><span class="chip-cnt" id="cnt-nt">0</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="kln"><span data-i18n="catKln">🏙️ 九龍</span><span class="chip-cnt" id="cnt-kln">0</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="xhc"><span data-i18n="catHki">⛴️ 港島</span><span class="chip-cnt" id="cnt-xhc">0</span></button>
+        <button type="button" class="cat-chip active" data-action="pick-cat" data-cat="all"><span data-i18n="catAll">📚 全部白石角路線</span><span class="chip-cnt" id="cnt-all">8</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nte"><span data-i18n="catNt">⛰️ 新界（唔計白石角）</span><span class="chip-cnt" id="cnt-nte">4</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="kln"><span data-i18n="catKln">🏙️ 九龍</span><span class="chip-cnt" id="cnt-kln">3</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="xhc"><span data-i18n="catHki">⛴️ 港島</span><span class="chip-cnt" id="cnt-xhc">1</span></button>
       </div>
 
       <div style="font-size:13px;font-weight:800;margin-bottom:6px;" data-i18n="step2Title">② 選擇作答模式：</div>
@@ -795,7 +824,7 @@
       </div>
 
       <div class="hidden" id="way-sub-bar" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:11px;padding:10px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-        <span style="font-size:12px;font-weight:800;color:#1E3A8A;">🧭 <span data-i18n="waySubPrefix">問路實戰作答形式（共</span> <strong id="lobby-way-cnt">13</strong> <span data-i18n="waySubSuffix">題，可自由增刪改）：</span></span>
+        <span style="font-size:12px;font-weight:800;color:#1E3A8A;">🧭 <span data-i18n="waySubPrefix">問路實戰作答形式（共</span> <strong id="lobby-way-cnt">12</strong> <span data-i18n="waySubSuffix">題，可自由增刪改）：</span></span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-blue" data-action="way-style" data-style="mc" id="w-style-mc" data-i18n="wayMc">🔘 選擇題</button>
           <button type="button" class="btn" data-action="way-style" data-style="input" id="w-style-in" data-i18n="wayIn">⌨️ 直接輸入車號</button>
@@ -809,13 +838,13 @@
       </div>
     </div>
 
-    <!-- Active Quiz -->
+    <!-- 測驗進行區 -->
     <div class="hidden" id="quiz-run">
       <div style="background:#FFFFFF;border:1px solid var(--border-color);border-radius:13px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button type="button" class="btn" data-action="quit-quiz" data-i18n="quitBtn">← 退出</button>
           <span class="badge" style="background:#18181B;color:var(--ctb-yellow);"><span id="q-idx-wrap"><span data-i18n="qIdxPrefix">第</span> <span id="q-idx">1</span> / <span id="q-total">10</span> <span data-i18n="qIdxSuffix">站</span></span></span>
-          <span class="badge b-ok" id="q-tag">創新路</span>
+          <span class="badge b-ok" id="q-tag">科技大道西</span>
           <button type="button" class="btn btn-gold hidden" id="btn-edit-way-live" data-action="edit-live-way" data-i18n="editLiveWay">✏️ 修改此問路題／加答案</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -851,7 +880,7 @@
       <div class="choices-grid" id="mc-grid"></div>
 
       <div class="card hidden" id="input-box" style="margin-bottom:12px;">
-        <label for="ans-inp" style="font-size:13px;font-weight:800;display:block;margin-bottom:6px;" data-i18n="inputPrompt">輸入推介／正確的直達巴士路線編號（如 272A、272K、582、274P、B12、96、74D、272X、900）：</label>
+        <label for="ans-inp" style="font-size:13px;font-weight:800;display:block;margin-bottom:6px;" data-i18n="inputPrompt">輸入推介／正確的直達巴士路線編號（如 272A、272K、582、B12、96、74D、272X、900）：</label>
         <div style="display:flex;gap:8px;">
           <input type="text" id="ans-inp" class="ctrl" style="font-size:21px;font-weight:900;text-align:center;text-transform:uppercase;" placeholder="900">
           <button type="button" class="btn-primary" data-action="submit-input" data-i18n="submitBtn">提交</button>
@@ -869,7 +898,7 @@
       </div>
     </div>
 
-    <!-- Quiz Summary -->
+    <!-- 測驗成績單 -->
     <div class="card hidden" id="quiz-end" style="text-align:center;">
       <span class="badge b-warn" data-i18n="endBadge">終點站已到 • 多謝乘搭</span>
       <h2 style="margin:6px 0;font-size:22px;font-weight:900;" data-i18n="endHeading">白石角巴士挑戰成績單</h2>
@@ -880,7 +909,7 @@
       </div>
       <div class="grid-3" style="margin-bottom:14px;">
         <div style="background:#FAFAFA;border:1px solid var(--border-color);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--ink-muted);" data-i18n="statScore">總得分</div><div style="font-size:22px;font-weight:900;color:var(--kmb-red);" id="res-sc">0</div></div>
-        <div style="background:#FAFAFA;border:1px solid var(--border-color);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--ink-muted);" data-i18n="statAcc">答對題數</div><div style="font-size:22px;font-weight:900;" id="res-acc">0/9</div></div>
+        <div style="background:#FAFAFA;border:1px solid var(--border-color);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--ink-muted);" data-i18n="statAcc">答對題數</div><div style="font-size:22px;font-weight:900;" id="res-acc">0/8</div></div>
         <div style="background:#FAFAFA;border:1px solid var(--border-color);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--ink-muted);" data-i18n="statStreak">最高連勝</div><div style="font-size:22px;font-weight:900;color:#D97706;" id="res-st">0</div></div>
       </div>
       <div class="hidden" id="wrong-box" style="text-align:left;background:#FEF2F2;border:1px solid #FECACA;border-radius:11px;padding:10px;margin-bottom:14px;">
@@ -896,7 +925,7 @@
   </section>
 
   <!-- =============================================================
-       Tab 2: Pak Shek Kok Route Directory
+       分頁 2：白石角路線表
        ============================================================= -->
   <section class="tab-panel" id="panel-directory">
     <div class="card">
@@ -953,16 +982,17 @@
         <input type="text" id="dir-kw" class="ctrl" data-ph="dirKwPh" placeholder="🔍 搜尋路線編號、總站、途經或備注...">
         <select id="dir-cat" class="ctrl">
           <option value="all" data-i18n="optCatAll">全部分類（白石角全線）</option>
-          <option value="chongsan" data-i18n="catChongSan">🛣️ 創新路</option>
-          <option value="scienceparkw" data-i18n="catScienceParkW">🔬 科技大道西</option>
-          <option value="nt" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
+          <option value="nte" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
           <option value="kln" data-i18n="catKln">🏙️ 九龍</option>
           <option value="xhc" data-i18n="catHki">⛴️ 港島</option>
+          <option value="創新路" data-i18n="catChongSan">🛣️ 創新路</option>
+          <option value="科技大道西" data-i18n="catScienceParkW">🔬 科技大道西</option>
         </select>
         <select id="dir-op" class="ctrl">
           <option value="all" data-i18n="optOpAll">全部營辦商</option>
           <option value="kmb" data-i18n="opKmb">KMB 九巴</option>
           <option value="ctb" data-i18n="opCtb">CTB 城巴</option>
+          <option value="nlb" data-i18n="opNlb">NLB 嶼巴</option>
           <option value="joint" data-i18n="opJoint">聯營路線</option>
         </select>
       </div>
@@ -972,14 +1002,14 @@
   </section>
 
   <!-- =============================================================
-       Tab 3: Custom Bank & Wayfinding Manager
+       分頁 3：自訂題庫與問路管理
        ============================================================= -->
   <section class="tab-panel" id="panel-manage">
     <div class="card" style="margin-bottom:14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
         <div>
           <h2 style="margin:0;font-size:20px;font-weight:900;" data-i18n="manHeading">⚙️ 白石角自訂題庫與問路管理</h2>
-          <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);"><span data-i18n="manSub1">目前共有</span> <strong style="color:var(--kmb-red);" id="man-rt-tot">9</strong> <span data-i18n="manSub2">條路線 ＋</span> <strong style="color:var(--way-blue);" id="man-way-tot">13</strong> <span data-i18n="manSub3">題問路實戰題目（支援「每日全日服務」、一至五／星期一至六／六日／半全日／全日設定、途經欄與個人備注）</span></p>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);"><span data-i18n="manSub1">目前共有</span> <strong style="color:var(--kmb-red);" id="man-rt-tot">8</strong> <span data-i18n="manSub2">條路線 ＋</span> <strong style="color:var(--way-blue);" id="man-way-tot">12</strong> <span data-i18n="manSub3">題問路實戰題目（支援「每日全日服務」、一至五／星期一至六／六日／半全日／全日設定、途經欄與個人備注）</span></p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-green" data-action="save-now" data-i18n="saveBtn">💾 儲存題庫</button>
@@ -990,11 +1020,11 @@
           <button type="button" class="btn" data-action="imp-json-btn" data-i18n="impJsonBtn">📤 匯入 JSON</button>
           <input type="file" id="imp-file" accept=".json,application/json" class="hidden">
           <button type="button" class="btn btn-gold" data-action="open-share" data-i18n="shareCodeBtn">🔗 分享碼</button>
-          <button type="button" class="btn btn-red" data-action="ask-reset" data-i18n="resetBtn">♻️ 還原預設 9 線</button>
+          <button type="button" class="btn btn-red" data-action="ask-reset" data-i18n="resetBtn">♻️ 還原預設 8 線</button>
         </div>
       </div>
       <div class="hidden" id="reset-confirm" style="margin-top:10px;padding:9px 11px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-        <span style="font-size:12px;font-weight:800;color:#991B1B;" data-i18n="resetConfirmTxt">⚠️ 確定還原為預設 9 條白石角路線（272A、272K、582、274P、B12、96、74D、272X、900）及問路實戰題目？（還原後仍可按 Undo 復原）</span>
+        <span style="font-size:12px;font-weight:800;color:#991B1B;" data-i18n="resetConfirmTxt">⚠️ 確定還原為預設 8 條白石角路線（272A、272K、582、B12、96、74D、272X、900）及問路實戰題目？（還原後仍可按 Undo 復原）</span>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn" style="background:#DC2626;color:#FFFFFF;border-color:#DC2626;" data-action="do-reset" data-i18n="confirmResetBtn">確定還原</button>
           <button type="button" class="btn" data-action="cancel-reset" data-i18n="cancelBtn">取消</button>
@@ -1003,15 +1033,15 @@
     </div>
 
     <div class="sub-nav">
-      <button type="button" class="sub-tab on-rt" id="sub-rt-btn" data-action="switch-sub" data-sub="routes">🚌 <span data-i18n="subRtTab">管理巴士路線題庫</span>（<span id="sub-rt-num">9</span>）</button>
-      <button type="button" class="sub-tab" id="sub-way-btn" data-action="switch-sub" data-sub="way">🧭 <span data-i18n="subWayTab">管理乘客問路實戰題目</span>（<span id="sub-way-num">13</span>）</button>
+      <button type="button" class="sub-tab on-rt" id="sub-rt-btn" data-action="switch-sub" data-sub="routes">🚌 <span data-i18n="subRtTab">管理巴士路線題庫</span>（<span id="sub-rt-num">8</span>）</button>
+      <button type="button" class="sub-tab" id="sub-way-btn" data-action="switch-sub" data-sub="way">🧭 <span data-i18n="subWayTab">管理乘客問路實戰題目</span>（<span id="sub-way-num">12</span>）</button>
     </div>
 
-    <!-- Sub-panel A: Routes -->
+    <!-- 子分頁 A：巴士路線管理 -->
     <div class="manage-grid" id="sub-panel-routes">
       <div class="card" id="rt-editor-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:16px;font-weight:900;" id="rt-ed-heading" data-i18n="rtEdHeading">➕ 新增／編輯白石角巴士路線</h3>
+          <h3 style="margin:0;font-size:16px;font-weight:900;" id="rt-ed-heading" data-i18n="rtEdHeading">+ 新增／編輯白石角巴士路線</h3>
           <button type="button" class="btn hidden" data-action="cancel-rt-edit" id="rt-ed-cancel" data-i18n="cancelEditBtn">取消編輯</button>
         </div>
 
@@ -1028,13 +1058,14 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
             <div>
               <label for="ed-rt-no" style="font-size:12px;font-weight:800;" data-i18n="rtNoLbl">路線編號 *</label>
-              <input type="text" id="ed-rt-no" class="ctrl" data-ph="rtNoPh" placeholder="900 / 272A / 74D" style="font-weight:900;text-transform:uppercase;">
+              <input type="text" id="ed-rt-no" class="ctrl" data-ph="rtNoPh" placeholder="900 / 272A / 74D" style="font-weight:800;text-transform:uppercase;">
             </div>
             <div>
               <label for="ed-rt-op" style="font-size:12px;font-weight:800;" data-i18n="rtOpLbl">營辦商</label>
               <select id="ed-rt-op" class="ctrl">
                 <option value="kmb" data-i18n="opKmb">KMB 九巴</option>
                 <option value="ctb" data-i18n="opCtb">CTB 城巴</option>
+                <option value="nlb" data-i18n="opNlb">NLB 嶼巴</option>
                 <option value="joint" data-i18n="opJoint">聯營路線</option>
               </select>
             </div>
@@ -1050,16 +1081,16 @@
             <div style="font-size:11px;color:#15803D;margin-top:4px;" data-i18n="dailyAllDayHint">※ 「每日全日服務」路線在路線表、列表及答題回饋中均不特別顯示額外徽章；你亦可同時或獨立揀選下方「一至五／星期一至六／六日／半全日／全日」組合。</div>
 
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed #86EFAC;font-size:12px;font-weight:800;color:#14532D;">
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-weekday" checked> <span data-i18n="schedWeekday">📅 一至五</span></label>
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-monsat"> <span data-i18n="schedMonsat">🗓️ 星期一至六</span></label>
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-weekend" checked> <span data-i18n="schedWeekend">🎉 六日</span></label>
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-halfday"> <span data-i18n="schedHalfday">⏳ 半全日</span></label>
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-fullday" checked> <span data-i18n="schedFullday">🕒 全日</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-weekday" checked> 📅 <span data-i18n="schedWeekdayNoIcon">一至五</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-monsat"> 🗓️ <span data-i18n="schedMonsatNoIcon">星期一至六</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-weekend" checked> 🎉 <span data-i18n="schedWeekendNoIcon">六日</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-halfday"> ⏳ <span data-i18n="schedHalfdayNoIcon">半全日</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-sch-fullday" checked> 🕒 <span data-i18n="schedFulldayNoIcon">全日</span></label>
             </div>
 
             <div class="hidden" id="ed-custom-svc-wrap" style="margin-top:6px;">
               <label for="ed-custom-svc-txt" style="font-size:11px;font-weight:800;color:#92400E;display:block;margin-bottom:2px;" data-i18n="customSvcLbl">自訂非每日全日服務說明（僅於取消「每日全日服務」時顯示）：</label>
-              <input type="text" id="ed-custom-svc-txt" class="ctrl" data-ph="customSvcPh" placeholder="星期一至六 / 繁忙時段" style="background:#FFFFFF;">
+              <input type="text" id="ed-custom-svc-txt" class="ctrl" data-ph="customSvcPh" placeholder="星期一至六繁忙時段" style="background:#FFFFFF;">
             </div>
           </div>
 
@@ -1070,7 +1101,7 @@
             </div>
             <div>
               <label for="ed-rt-dest" style="font-size:12px;font-weight:800;" data-i18n="destLbl">終點總站 *</label>
-              <input type="text" id="ed-rt-dest" class="ctrl" data-ph="destPh" placeholder="灣仔（會展）">
+              <input type="text" id="ed-rt-dest" class="ctrl" data-ph="destPh" placeholder="灣仔 (會展)">
             </div>
           </div>
 
@@ -1078,9 +1109,7 @@
             <div>
               <label for="ed-rt-d1" style="font-size:12px;font-weight:900;color:var(--kmb-red);" data-i18n="dir1Lbl">主要方向 (Direction 1) *</label>
               <select id="ed-rt-d1" class="ctrl">
-                <option value="chongsan" data-i18n="catChongSan">🛣️ 創新路</option>
-                <option value="scienceparkw" data-i18n="catScienceParkW">🔬 科技大道西</option>
-                <option value="nt" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
+                <option value="nte" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
                 <option value="kln" data-i18n="catKln">🏙️ 九龍</option>
                 <option value="xhc" data-i18n="catHki">⛴️ 港島</option>
               </select>
@@ -1089,9 +1118,7 @@
               <label for="ed-rt-d2" style="font-size:12px;font-weight:900;color:#6B21A8;" data-i18n="dir2Lbl">第二方向 (選填)</label>
               <select id="ed-rt-d2" class="ctrl">
                 <option value="" data-i18n="noDir2">（無第二方向）</option>
-                <option value="chongsan" data-i18n="catChongSan">🛣️ 創新路</option>
-                <option value="scienceparkw" data-i18n="catScienceParkW">🔬 科技大道西</option>
-                <option value="nt" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
+                <option value="nte" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
                 <option value="kln" data-i18n="catKln">🏙️ 九龍</option>
                 <option value="xhc" data-i18n="catHki">⛴️ 港島</option>
               </select>
@@ -1101,8 +1128,8 @@
           <div style="background:#EFF6FF;padding:8px;border-radius:10px;border:1px solid #BFDBFE;">
             <div style="font-size:12px;font-weight:900;color:#1E3A8A;margin-bottom:4px;" data-i18n="stopsLbl">📍 途經道路勾選（可多選）：</div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:700;">
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-st-cs" value="創新路"> <span data-i18n="stopChongSan">🛣️ 創新路</span></label>
-              <label style="cursor:pointer;"><input type="checkbox" id="ed-st-spw" value="科技大道西" checked> <span data-i18n="stopScienceParkW">🔬 科技大道西</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-st-cs" value="創新路" checked> 🛣️ <span data-i18n="stopChongSanNoIcon">創新路</span></label>
+              <label style="cursor:pointer;"><input type="checkbox" id="ed-st-spw" value="科技大道西"> 🔬 <span data-i18n="stopScienceParkWNoIcon">科技大道西</span></label>
             </div>
           </div>
 
@@ -1129,7 +1156,7 @@
       </div>
 
       <div class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:8px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:10px;">
           <h3 style="margin:0;font-size:16px;font-weight:900;" data-i18n="existingRtHeading">現有白石角路線列表</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-red" data-action="tog-batch-man" id="btn-man-batch" data-i18n="batchDelBtn">☑️ 批量勾選刪除</button>
@@ -1150,7 +1177,7 @@
       </div>
     </div>
 
-    <!-- Sub-panel B: Wayfinding Questions -->
+    <!-- 子分頁 B：乘客問路實戰題目管理 -->
     <div class="manage-grid hidden" id="sub-panel-way">
       <div class="card" id="way-editor-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1180,11 +1207,9 @@
             <div id="way-quick-chips" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
           </div>
           <div>
-            <label for="ed-way-cat" style="font-size:12px;font-weight:800;" data-i18n="wayCatLbl">所屬方向／道路分類</label>
+            <label for="ed-way-cat" style="font-size:12px;font-weight:800;" data-i18n="wayCatLbl">所屬方向分類</label>
             <select id="ed-way-cat" class="ctrl">
-              <option value="chongsan" data-i18n="catChongSan">🛣️ 創新路</option>
-              <option value="scienceparkw" data-i18n="catScienceParkW">🔬 科技大道西</option>
-              <option value="nt" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
+              <option value="nte" data-i18n="catNt">⛰️ 新界（唔計白石角）</option>
               <option value="kln" data-i18n="catKln">🏙️ 九龍</option>
               <option value="xhc" data-i18n="catHki">⛴️ 港島</option>
             </select>
@@ -1215,7 +1240,7 @@
   </section>
 </main>
 
-<!-- Share Modal -->
+<!-- 分享視窗 -->
 <div class="modal-mask" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
   <div class="modal-dialog">
     <div class="modal-top">
@@ -1253,11 +1278,10 @@
 <script>
 (function(){
 "use strict";
+var STORAGE_KEY = "psk_bus_quiz_v19_no_274p";
+var WNAME_KEY = "PSK_BUS_QUIZ_V19_NO_274P:";
 
-var STORAGE_KEY = "psk_bus_quiz_v10_road_only_900";
-var WNAME_KEY = "PSK_BUS_QUIZ_V10_ROAD_ONLY_900:";
-
-// Routes 272A, 272K, and 582 are strictly excluded from the "新界（唔計白石角） / NT (Excl. Pak Shek Kok)" category
+// 「新界（唔計白石角）」排除 272A、272K 及 582
 var NT_EXCLUDED_PSK_ROUTES = { "272A": true, "272K": true, "582": true };
 
 var I18N = {
@@ -1274,6 +1298,7 @@ var I18N = {
     shareBtn: "🔗 分享",
     opKmb: "KMB 九巴",
     opCtb: "CTB 城巴",
+    opNlb: "NLB 嶼巴",
     opJoint: "聯營路線",
     savedPrefix: "✅ 已永久儲存 (",
     loadedPrefix: "已收錄",
@@ -1310,7 +1335,7 @@ var I18N = {
     wayFromLbl: "上車",
     wayToLbl: "目的地",
     wayWalkPill: "🚶 10分鐘步程內 · 一程直達",
-    inputPrompt: "輸入推介／正確的直達巴士路線編號（如 272A、272K、582、274P、B12、96、74D、272X、900）：",
+    inputPrompt: "輸入推介／正確的直達巴士路線編號（如 272A、272K、582、B12、96、74D、272X、900）：",
     inputPh: "900",
     submitBtn: "提交",
     nextBtn: "下一站 →",
@@ -1340,10 +1365,15 @@ var I18N = {
     schedFilterLbl: "🕒 路線表篩選：",
     schedAll: "全部",
     schedWeekday: "📅 一至五",
+    schedWeekdayNoIcon: "一至五",
     schedMonsat: "🗓️ 星期一至六",
+    schedMonsatNoIcon: "星期一至六",
     schedWeekend: "🎉 六日",
+    schedWeekendNoIcon: "六日",
     schedHalfday: "⏳ 半全日",
+    schedHalfdayNoIcon: "半全日",
     schedFullday: "🕒 全日",
+    schedFulldayNoIcon: "全日",
     schedDailyAll: "☀️ 每日全日",
     selAllBtn: "全選目前顯示",
     selAllShort: "全選顯示",
@@ -1352,10 +1382,10 @@ var I18N = {
     optCatAll: "全部分類（白石角全線）",
     optOpAll: "全部營辦商",
     emptyDirTitle: "目前尚未有符合條件的白石角路線",
-    emptyDirDesc: "你可以調整篩選條件、前往「自訂題庫」新增路線，或按「還原預設 9 線」恢復 272A、272K、582、274P、B12、96、74D、272X、900。",
+    emptyDirDesc: "你可以調整篩選條件、前往「自訂題庫」新增路線，或按「還原預設 8 線」恢復 272A、272K、582、B12、96、74D、272X、900。",
     emptyDirCta: "➕ 前往自訂題庫",
     emptyManTitle: "目前路線清單為空",
-    emptyManDesc: "喺左方表單輸入路線編號、起點及終點即可新增，或按上方「還原預設 9 線」恢復預設路線。",
+    emptyManDesc: "喺左方表單輸入路線編號、起點及終點即可新增，或按上方「還原預設 8 線」恢復預設路線。",
     manHeading: "⚙️ 白石角自訂題庫與問路管理",
     manSub1: "目前共有",
     manSub2: "條路線 ＋",
@@ -1363,13 +1393,13 @@ var I18N = {
     expJsonBtn: "⬇️ 匯出 JSON",
     impJsonBtn: "📤 匯入 JSON",
     shareCodeBtn: "🔗 分享碼",
-    resetBtn: "♻️ 還原預設 9 線",
-    resetConfirmTxt: "⚠️ 確定還原為預設 9 條白石角路線（272A、272K、582、274P、B12、96、74D、272X、900）及問路實戰題目？（還原後仍可按 Undo 復原）",
+    resetBtn: "♻️ 還原預設 8 線",
+    resetConfirmTxt: "⚠️ 確定還原為預設 8 條白石角路線（272A、272K、582、B12、96、74D、272X、900）及問路實戰題目？（還原後仍可按 Undo 復原）",
     confirmResetBtn: "確定還原",
     cancelBtn: "取消",
     subRtTab: "管理巴士路線題庫",
     subWayTab: "管理乘客問路實戰題目",
-    rtEdHeading: "➕ 新增／編輯白石角巴士路線",
+    rtEdHeading: "+ 新增／編輯白石角巴士路線",
     cancelEditBtn: "取消編輯",
     undoLbl: "復原",
     redoLbl: "重做",
@@ -1380,17 +1410,17 @@ var I18N = {
     setDailyAllDayBtn: "⚡ 設為每日全日服務",
     dailyAllDayHint: "※ 「每日全日服務」路線在路線表、列表及答題回饋中均不特別顯示額外徽章；你亦可同時或獨立揀選下方「一至五／星期一至六／六日／半全日／全日」組合。",
     customSvcLbl: "自訂非每日全日服務說明（僅於取消「每日全日服務」時顯示）：",
-    customSvcPh: "星期一至六 / 繁忙時段",
+    customSvcPh: "星期一至六繁忙時段",
     origLbl: "起點總站 *",
     origPh: "白石角",
     destLbl: "終點總站 *",
-    destPh: "灣仔（會展）",
+    destPh: "灣仔 (會展)",
     dir1Lbl: "主要方向 (Direction 1) *",
     dir2Lbl: "第二方向 (選填)",
     noDir2: "（無第二方向）",
     stopsLbl: "📍 途經道路勾選（可多選）：",
-    stopChongSan: "🛣️ 創新路",
-    stopScienceParkW: "🔬 科技大道西",
+    stopChongSanNoIcon: "創新路",
+    stopScienceParkWNoIcon: "科技大道西",
     altsLbl: "相關可接受路線 (逗號分隔，如：272A, 272K)",
     altsPh: "272A, 272K",
     viaLbl: "🛣️ 途經路線／主要地點 (Via)",
@@ -1413,7 +1443,7 @@ var I18N = {
     wayAnsInput: "✅ 正確答案巴士線（支援多條答案，用逗號分隔，首個為標準推介）*",
     wayAnsPh: "900, 272A",
     wayQuickLbl: "⚡ 點擊現有路線快速追加／移除答案：",
-    wayCatLbl: "所屬方向／道路分類",
+    wayCatLbl: "所屬方向分類",
     wayWalkLbl: "🚶 落車站與步行時間提示",
     wayWalkPh: "📍 落車站：大學站巴士總站｜🚶 步行約 1 分鐘",
     wayNoteLbl: "💡 路線講解／補充貼士",
@@ -1460,6 +1490,7 @@ var I18N = {
     shareBtn: "🔗 Share",
     opKmb: "KMB",
     opCtb: "CTB",
+    opNlb: "NLB",
     opJoint: "Joint Route",
     savedPrefix: "✅ Saved (",
     loadedPrefix: "Loaded",
@@ -1496,7 +1527,7 @@ var I18N = {
     wayFromLbl: "Board",
     wayToLbl: "Destination",
     wayWalkPill: "🚶 ≤10-Min Walk · Direct",
-    inputPrompt: "Enter a direct bus route number (e.g. 272A, 272K, 582, 274P, B12, 96, 74D, 272X, 900):",
+    inputPrompt: "Enter a direct bus route number (e.g. 272A, 272K, 582, B12, 96, 74D, 272X, 900):",
     inputPh: "900",
     submitBtn: "Submit",
     nextBtn: "Next →",
@@ -1526,10 +1557,15 @@ var I18N = {
     schedFilterLbl: "🕒 Table Filter:",
     schedAll: "All",
     schedWeekday: "📅 Mon–Fri",
+    schedWeekdayNoIcon: "Mon–Fri",
     schedMonsat: "🗓️ Mon–Sat",
+    schedMonsatNoIcon: "Mon–Sat",
     schedWeekend: "🎉 Sat–Sun",
+    schedWeekendNoIcon: "Sat–Sun",
     schedHalfday: "⏳ Half-Day",
+    schedHalfdayNoIcon: "Half-Day",
     schedFullday: "🕒 Full-Day",
+    schedFulldayNoIcon: "Full-Day",
     schedDailyAll: "☀️ Daily All-Day",
     selAllBtn: "Select All Shown",
     selAllShort: "Select All",
@@ -1538,10 +1574,10 @@ var I18N = {
     optCatAll: "All Categories (PSK)",
     optOpAll: "All Operators",
     emptyDirTitle: "No matching Pak Shek Kok routes found",
-    emptyDirDesc: "Adjust filters, add routes in Custom Bank, or click Reset Default 9 Routes to restore 272A, 272K, 582, 274P, B12, 96, 74D, 272X, and 900.",
+    emptyDirDesc: "Adjust filters, add routes in Custom Bank, or click Reset Default 8 Routes to restore 272A, 272K, 582, B12, 96, 74D, 272X, and 900.",
     emptyDirCta: "➕ Go to Custom Bank",
     emptyManTitle: "Route list is currently empty",
-    emptyManDesc: "Use the form on the left to add a route, or click Reset Default 9 Routes above to restore the 9 Pak Shek Kok routes.",
+    emptyManDesc: "Use the form on the left to add a route, or click Reset Default 8 Routes above to restore the 8 Pak Shek Kok routes.",
     manHeading: "⚙️ Pak Shek Kok Custom Bank & Wayfinding Manager",
     manSub1: "Currently",
     manSub2: "routes ＋",
@@ -1549,13 +1585,13 @@ var I18N = {
     expJsonBtn: "⬇️ Export JSON",
     impJsonBtn: "📤 Import JSON",
     shareCodeBtn: "🔗 Share Code",
-    resetBtn: "♻️ Reset Default 9 Routes",
-    resetConfirmTxt: "⚠️ Reset to the 9 default Pak Shek Kok routes (272A, 272K, 582, 274P, B12, 96, 74D, 272X, 900) & wayfinding questions? (Can Undo after reset)",
+    resetBtn: "♻️ Reset Default 8 Routes",
+    resetConfirmTxt: "⚠️ Reset to the 8 default Pak Shek Kok routes (272A, 272K, 582, B12, 96, 74D, 272X, 900) & wayfinding questions? (Can Undo after reset)",
     confirmResetBtn: "Confirm Reset",
     cancelBtn: "Cancel",
     subRtTab: "Manage Bus Routes",
     subWayTab: "Manage Wayfinding Questions",
-    rtEdHeading: "➕ Add / Edit Pak Shek Kok Bus Route",
+    rtEdHeading: "+ Add / Edit Pak Shek Kok Bus Route",
     cancelEditBtn: "Cancel Edit",
     undoLbl: "Undo",
     redoLbl: "Redo",
@@ -1566,7 +1602,7 @@ var I18N = {
     setDailyAllDayBtn: "⚡ Set Daily All-Day",
     dailyAllDayHint: "※ 'Daily All-Day Service' hides extra badges on cards, lists & quiz feedback; you can also toggle Mon–Fri / Mon–Sat / Sat–Sun / Half-Day / Full-Day below.",
     customSvcLbl: "Custom Non-Daily Service Label (shown only when Daily All-Day is unchecked):",
-    customSvcPh: "Mon–Sat / Peak Hours",
+    customSvcPh: "Mon–Sat Peak Hours",
     origLbl: "Origin Terminus *",
     origPh: "Pak Shek Kok",
     destLbl: "Destination Terminus *",
@@ -1575,8 +1611,8 @@ var I18N = {
     dir2Lbl: "Secondary Direction (Optional)",
     noDir2: "(None)",
     stopsLbl: "📍 Road Select (Multi-select):",
-    stopChongSan: "🛣️ Chong San Road",
-    stopScienceParkW: "🔬 Science Park West Avenue",
+    stopChongSanNoIcon: "Chong San Road",
+    stopScienceParkWNoIcon: "Science Park West Avenue",
     altsLbl: "Accepted Related Routes (comma-separated, e.g. 272A, 272K)",
     altsPh: "272A, 272K",
     viaLbl: "🛣️ Via / Key Locations",
@@ -1599,7 +1635,7 @@ var I18N = {
     wayAnsInput: "✅ Accepted Bus Routes (comma-separated, first is primary) *",
     wayAnsPh: "900, 272A",
     wayQuickLbl: "⚡ Tap route to add / remove answer:",
-    wayCatLbl: "Direction / Road Category",
+    wayCatLbl: "Direction Category",
     wayWalkLbl: "🚶 Alighting Stop & Walking Time Tip",
     wayWalkPh: "📍 Alight: University Stn Bus Terminus｜🚶 ~1 min walk",
     wayNoteLbl: "💡 Route Explanation / Tip",
@@ -1623,8 +1659,8 @@ var I18N = {
     addNoteBtn: "📝 +Note",
     editNoteBtn: "📝 Note",
     addLinkShortBtn: "🔗 +Link",
-    editShortBtn: "✏️ Edit",
-    delShortBtn: "🗑️ Del",
+    editShortBtn: "✏️ 修改",
+    delShortBtn: "🗑️ 刪除",
     editWayBtn: "✏️ Edit / +Ans",
     recLabel: "Recommended",
     busLabel: "Bus Route",
@@ -1642,34 +1678,24 @@ function t(k){
 
 function dirLabel(code){
   if(S.lang === "en"){
-    if(code === "chongsan") return "🛣️ Chong San Road";
-    if(code === "scienceparkw") return "🔬 Science Park West Avenue";
-    if(code === "nt") return "⛰️ New Territories (Excl. Pak Shek Kok)";
+    if(code === "nte" || code === "nt" || code === "ntw") return "⛰️ New Territories (Excl. Pak Shek Kok)";
     if(code === "kln") return "🏙️ Kowloon";
-    if(code === "xhc") return "⛴️ Hong Kong Island";
+    if(code === "xhc" || code === "hk" || code === "hki") return "⛴️ Hong Kong Island";
   } else {
-    if(code === "chongsan") return "🛣️ 創新路";
-    if(code === "scienceparkw") return "🔬 科技大道西";
-    if(code === "nt") return "⛰️ 新界（唔計白石角）";
+    if(code === "nte" || code === "nt" || code === "ntw") return "⛰️ 新界（唔計白石角）";
     if(code === "kln") return "🏙️ 九龍";
-    if(code === "xhc") return "⛴️ 港島";
+    if(code === "xhc" || code === "hk" || code === "hki") return "⛴️ 港島";
   }
   return roadLabel(code);
 }
 
 function roadLabel(st){
   if(S.lang === "en"){
-    if(st === "創新路" || st === "chongsan") return "🛣️ Chong San Road";
-    if(st === "科技大道西" || st === "scienceparkw") return "🔬 Science Park West Avenue";
-    if(st === "nt") return "⛰️ New Territories (Excl. Pak Shek Kok)";
-    if(st === "kln") return "🏙️ Kowloon";
-    if(st === "xhc") return "⛴️ Hong Kong Island";
+    if(st === "創新路" || st === "chongsan" || st === "Chong San Road") return "🛣️ Chong San Road";
+    if(st === "科技大道西" || st === "scienceparkw" || st === "Science Park West Avenue") return "🔬 Science Park West Avenue";
   }
-  if(st === "創新路" || st === "chongsan") return "🛣️ 創新路";
-  if(st === "科技大道西" || st === "scienceparkw") return "🔬 科技大道西";
-  if(st === "nt") return "⛰️ 新界（唔計白石角）";
-  if(st === "kln") return "🏙️ 九龍";
-  if(st === "xhc") return "⛴️ 港島";
+  if(st === "創新路" || st === "chongsan" || st === "Chong San Road") return "🛣️ 創新路";
+  if(st === "科技大道西" || st === "scienceparkw" || st === "Science Park West Avenue") return "🔬 科技大道西";
   return st;
 }
 
@@ -1679,6 +1705,7 @@ var DEF_GLOBAL_LINKS = [
   { label: "HKeMobility 出行易", labelEn: "HKeMobility", url: "https://www.hkemobility.gov.hk" }
 ];
 
+// 預設 8 條白石角路線（已移除 274P；582 為城巴 CTB，B12 為嶼巴 NLB，B12 取消新界西只保留新界（唔計白石角），個人備注預設留空）
 var DEFAULT_ROUTES = [
   {
     id:"psk-272a", num:"272A", operator:"kmb",
@@ -1686,58 +1713,46 @@ var DEFAULT_ROUTES = [
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"大學站", originEn:"University Station",
     dest:"白石角（循環線）", destEn:"Pak Shek Kok (Circular)",
-    dir1:"scienceparkw", dir2:"",
-    stops:["科技大道西"],
+    dir1:"nte", dir2:"",
+    stops:["科技大道西","創新路"],
     via:"科技大道西 / 科城路 / 博研路",
-    viaEn:"Science Park West Avenue / Fo Shing Rd / Pok Yin Rd",
+    viaEn:"Science Park West Ave / Fo Shing Rd / Pok Yin Rd",
     note:"", alts:["272K"], links:[]
   },
   {
     id:"psk-272k", num:"272K", operator:"kmb",
-    dailyAllDay:false, customService:"繁忙時段／指定時段", customServiceEn:"Peak / Designated Hours",
+    dailyAllDay:false, customService:"指定時段", customServiceEn:"Designated Hours",
     sched:{ weekday:true, monsat:false, weekend:false, halfday:true, fullday:false },
     origin:"大學站", originEn:"University Station",
     dest:"創新路", destEn:"Chong San Road",
-    dir1:"chongsan", dir2:"scienceparkw",
-    stops:["創新路","科技大道西"],
+    dir1:"nte", dir2:"",
+    stops:["科技大道西"],
     via:"創新路 / 科技大道西 / 科城路",
-    viaEn:"Chong San Road / Science Park West Avenue / Fo Shing Rd",
+    viaEn:"Chong San Rd / Science Park West Ave / Fo Shing Rd",
     note:"", alts:["272A"], links:[]
   },
   {
-    id:"psk-582", num:"582", operator:"kmb",
+    id:"psk-582", num:"582", operator:"ctb",
     dailyAllDay:true, customService:"", customServiceEn:"",
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"白石角", originEn:"Pak Shek Kok",
     dest:"十四鄉", destEn:"Shap Sze Heung",
-    dir1:"scienceparkw", dir2:"",
-    stops:["科技大道西"],
+    dir1:"nte", dir2:"",
+    stops:["科技大道西","創新路"],
     via:"科技大道西 / 科城路 / 吐露港公路 / 烏溪沙",
-    viaEn:"Science Park West Avenue / Fo Shing Rd / Tolo Hwy / Wu Kai Sha",
+    viaEn:"Science Park West Ave / Fo Shing Rd / Tolo Hwy / Wu Kai Sha",
     note:"", alts:[], links:[]
   },
   {
-    id:"psk-274p", num:"274P", operator:"kmb",
-    dailyAllDay:false, customService:"星期一至六繁忙時段", customServiceEn:"Mon–Sat Peak Hours",
-    sched:{ weekday:false, monsat:true, weekend:false, halfday:true, fullday:false },
-    origin:"烏溪沙站", originEn:"Wu Kai Sha Station",
-    dest:"大埔工業邨", destEn:"Tai Po Industrial Estate",
-    dir1:"nt", dir2:"scienceparkw",
-    stops:["科技大道西"],
-    via:"科技大道西 / 吐露港公路 / 大埔墟 / 大埔中心",
-    viaEn:"Science Park West Avenue / Tolo Hwy / Tai Po Market / Tai Po Central",
-    note:"", alts:["74D"], links:[]
-  },
-  {
-    id:"psk-b12", num:"B12", operator:"joint",
+    id:"psk-b12", num:"B12", operator:"nlb",
     dailyAllDay:true, customService:"", customServiceEn:"",
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"烏溪沙站", originEn:"Wu Kai Sha Station",
-    dest:"皇崗口岸", destEn:"Lok Ma Chau Spur Line / Huanggang",
-    dir1:"nt", dir2:"scienceparkw",
-    stops:["科技大道西"],
-    via:"馬鞍山 / 科技大道西 / 廣福 / 新田",
-    viaEn:"Ma On Shan / Science Park West Avenue / Kwong Fuk / San Tin",
+    dest:"皇崗口岸", destEn:"Huanggang Port",
+    dir1:"nte", dir2:"",
+    stops:["創新路"],
+    via:"馬鞍山 / 創新路 / 廣福",
+    viaEn:"Ma On Shan / Chong San Rd / Kwong Fuk",
     note:"", alts:[], links:[]
   },
   {
@@ -1746,10 +1761,10 @@ var DEFAULT_ROUTES = [
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"康盛花園", originEn:"Hong Sing Garden",
     dest:"大埔工業邨", destEn:"Tai Po Industrial Estate",
-    dir1:"kln", dir2:"nt",
-    stops:["科技大道西"],
-    via:"寶琳 / 將軍澳隧道 / 科技大道西 / 大埔",
-    viaEn:"Po Lam / Tseung Kwan O Tunnel / Science Park West Avenue / Tai Po",
+    dir1:"kln", dir2:"nte",
+    stops:["創新路"],
+    via:"寶琳 / 將軍澳隧道 / 創新路 / 大埔",
+    viaEn:"Po Lam / Tseung Kwan O Tunnel / Chong San Rd / Tai Po",
     note:"", alts:[], links:[]
   },
   {
@@ -1758,11 +1773,11 @@ var DEFAULT_ROUTES = [
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"觀塘碼頭", originEn:"Kwun Tong Ferry",
     dest:"九龍坑", destEn:"Kau Lung Hang",
-    dir1:"kln", dir2:"nt",
-    stops:["科技大道西"],
-    via:"九龍灣 / 科技大道西 / 大埔墟 / 大埔中心",
-    viaEn:"Kowloon Bay / Science Park West Avenue / Tai Po Market / Tai Po Central",
-    note:"", alts:["274P"], links:[]
+    dir1:"kln", dir2:"nte",
+    stops:["創新路"],
+    via:"九龍灣 / 創新路 / 大埔墟 / 大埔中心",
+    viaEn:"Kowloon Bay / Chong San Rd / Tai Po Market / Tai Po Central",
+    note:"", alts:[], links:[]
   },
   {
     id:"psk-272x", num:"272X", operator:"kmb",
@@ -1770,10 +1785,10 @@ var DEFAULT_ROUTES = [
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"大埔中心", originEn:"Tai Po Central",
     dest:"旺角東站", destEn:"Mong Kok East Station",
-    dir1:"nt", dir2:"kln",
-    stops:["科技大道西"],
-    via:"科技大道西 / 青沙公路 / 大圍 / 旺角",
-    viaEn:"Science Park West Avenue / Tsing Sha Hwy / Tai Wai / Mong Kok",
+    dir1:"nte", dir2:"kln",
+    stops:["創新路"],
+    via:"創新路 / 青沙公路 / 大圍 / 旺角",
+    viaEn:"Chong San Rd / Tsing Sha Hwy / Tai Wai / Mong Kok",
     note:"", alts:[], links:[]
   },
   {
@@ -1782,28 +1797,28 @@ var DEFAULT_ROUTES = [
     sched:{ weekday:true, monsat:false, weekend:true, halfday:false, fullday:true },
     origin:"白石角", originEn:"Pak Shek Kok",
     dest:"灣仔（會展）", destEn:"Wan Chai (HKCEC)",
-    dir1:"xhc", dir2:"scienceparkw",
-    stops:["科技大道西"],
-    via:"科技大道西 / 吐露港公路 / 紅隧 / 灣仔",
-    viaEn:"Science Park West Avenue / Tolo Hwy / Cross-Harbour Tunnel / Wan Chai",
+    dir1:"xhc", dir2:"",
+    stops:["創新路"],
+    via:"創新路 / 吐露港公路 / 紅隧 / 灣仔",
+    viaEn:"Chong San Rd / Tolo Hwy / Cross-Harbour Tunnel / Wan Chai",
     note:"", alts:[], links:[]
   }
 ];
 
 var DEF_WAYS = [
-  {id:"pw-1",cat:"nt",from:"創新路 / 科技大道西",fromEn:"Chong San Road / Science Park West Avenue",to:"港鐵大學站",toEn:"MTR University Station",q:"「唔該，我想由科技大道西或創新路去港鐵大學站轉東鐵線，落車行10分鐘內就得，搭邊條巴士線？」",qEn:"Excuse me, how do I get from Science Park West Avenue or Chong San Road to MTR University Station within a 10-minute walk?",ans:["272A","272K"],walk:"📍 落車站：大學站巴士總站｜🚶 步行約 1 分鐘即達大學站大堂",walkEn:"📍 Alight: University Stn Bus Terminus｜🚶 ~1 min walk to station concourse",note:"272A 及 272K 均連接創新路／科技大道西與港鐵大學站。",noteEn:"Both 272A and 272K connect Chong San Road / Science Park West Avenue with MTR University Station."},
-  {id:"pw-2",cat:"nt",from:"科技大道西",fromEn:"Science Park West Avenue",to:"烏溪沙 / 十四鄉",toEn:"Wu Kai Sha / Shap Sze Heung",q:"「請問由科技大道西一程直達烏溪沙或十四鄉，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus goes from Science Park West Avenue to Wu Kai Sha or Shap Sze Heung within a 10-minute walk?",ans:["582","B12"],walk:"📍 落車站：烏溪沙站 / 十四鄉｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Wu Kai Sha Stn / Shap Sze Heung｜🚶 ~2–5 min walk",note:"582 及 B12 均經科技大道西往返馬鞍山／烏溪沙一帶。",noteEn:"Both 582 and B12 serve Science Park West Avenue and the Ma On Shan / Wu Kai Sha corridor."},
-  {id:"pw-3",cat:"kln",from:"科技大道西",fromEn:"Science Park West Avenue",to:"九龍灣 / 觀塘碼頭",toEn:"Kowloon Bay / Kwun Tong Ferry",q:"「我喺科技大道西想去九龍灣或觀塘碼頭，一程直達落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Science Park West Avenue reaches Kowloon Bay or Kwun Tong Ferry within a 10-minute walk?",ans:["74D"],walk:"📍 落車站：九龍灣 / 觀塘碼頭｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Kowloon Bay / Kwun Tong Ferry｜🚶 ~2–5 min walk",note:"74D 途經科技大道西往返九龍灣及觀塘。",noteEn:"Route 74D runs via Science Park West Avenue between Kowloon Bay, Kwun Tong, and Tai Po."},
-  {id:"pw-4",cat:"kln",from:"科技大道西",fromEn:"Science Park West Avenue",to:"旺角東站 / 旺角",toEn:"Mong Kok East Stn / Mong Kok",q:"「唔該，由科技大道西去旺角東站，想一程直達唔轉車，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Science Park West Avenue goes to Mong Kok East Station within a 10-minute walk?",ans:["272X"],walk:"📍 落車站：旺角東站｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Mong Kok East Stn｜🚶 ~2–5 min walk",note:"272X 經科技大道西及青沙公路前往旺角東站。",noteEn:"Route 272X travels via Science Park West Avenue and Tsing Sha Highway to Mong Kok East Station."},
-  {id:"pw-5",cat:"nt",from:"科技大道西",fromEn:"Science Park West Avenue",to:"大埔中心 / 大埔工業邨",toEn:"Tai Po Central / Tai Po Ind. Estate",q:"「由科技大道西去大埔中心或大埔工業邨，想一程直達落車行10分鐘內到，搭邊幾條？」",qEn:"Which direct buses from Science Park West Avenue reach Tai Po Central or Tai Po Industrial Estate within a 10-minute walk?",ans:["74D","96","274P"],walk:"📍 落車站：大埔中心 / 大埔工業邨｜🚶 步行約 2–6 分鐘到達",walkEn:"📍 Alight: Tai Po Central / Tai Po Ind. Estate｜🚶 ~2–6 min walk",note:"74D、96 及 274P 均連接科技大道西與大埔。",noteEn:"Routes 74D, 96, and 274P link Science Park West Avenue with Tai Po."},
-  {id:"pw-6",cat:"kln",from:"科技大道西",fromEn:"Science Park West Avenue",to:"康盛花園 / 將軍澳",toEn:"Hong Sing Garden / Tseung Kwan O",q:"「請問由科技大道西一程巴士直達康盛花園或將軍澳，落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Science Park West Avenue goes to Hong Sing Garden or Tseung Kwan O within a 10-minute walk?",ans:["96"],walk:"📍 落車站：康盛花園 / 寶琳｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Hong Sing Garden / Po Lam｜🚶 ~2–5 min walk",note:"96 經科技大道西及將軍澳隧道前往康盛花園。",noteEn:"Route 96 runs via Science Park West Avenue and Tseung Kwan O Tunnel to Hong Sing Garden."},
-  {id:"pw-7",cat:"nt",from:"科技大道西",fromEn:"Science Park West Avenue",to:"皇崗口岸",toEn:"Huanggang Port",q:"「由科技大道西一程直達皇崗口岸，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Science Park West Avenue reaches Huanggang Port within a 10-minute walk?",ans:["B12"],walk:"📍 落車站：皇崗口岸｜🚶 步行約 2–4 分鐘到達",walkEn:"📍 Alight: Huanggang Port｜🚶 ~2–4 min walk",note:"B12 途經科技大道西往返皇崗口岸。",noteEn:"Route B12 serves Science Park West Avenue and connects toward Huanggang Port."},
-  {id:"pw-8",cat:"scienceparkw",from:"科技大道西",fromEn:"Science Park West Avenue",to:"創新路",toEn:"Chong San Road",q:"「由科技大道西去創新路，落車行10分鐘內就得，搭邊條？」",qEn:"Which bus from Science Park West Avenue reaches Chong San Road within a 10-minute walk?",ans:["272K","272A"],walk:"📍 落車站：創新路｜🚶 步行約 1–3 分鐘到達",walkEn:"📍 Alight: Chong San Road｜🚶 ~1–3 min walk",note:"272K 及 272A 連接創新路與科技大道西。",noteEn:"Routes 272K and 272A connect Chong San Road and Science Park West Avenue."},
-  {id:"pw-9",cat:"chongsan",from:"創新路",fromEn:"Chong San Road",to:"港鐵大學站",toEn:"MTR University Station",q:"「由創新路去港鐵大學站，落車行10分鐘內到，搭邊條巴士？」",qEn:"Which bus from Chong San Road goes to MTR University Station within a 10-minute walk?",ans:["272K","272A"],walk:"📍 落車站：大學站巴士總站｜🚶 步行約 1 分鐘到達",walkEn:"📍 Alight: University Stn Bus Terminus｜🚶 ~1 min walk",note:"272K 及 272A 均可由創新路一帶前往大學站。",noteEn:"Both 272K and 272A can take riders from Chong San Road to University Station."},
-  {id:"pw-10",cat:"nt",from:"科技大道西",fromEn:"Science Park West Avenue",to:"大埔墟 / 大埔中心",toEn:"Tai Po Market / Tai Po Central",q:"「放工由科技大道西去大埔墟或大埔中心，想一程直達落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Science Park West Avenue after work reaches Tai Po Market or Tai Po Central within a 10-minute walk?",ans:["74D","274P","96"],walk:"📍 落車站：大埔墟 / 大埔中心｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Tai Po Market / Tai Po Central｜🚶 ~2–5 min walk",note:"74D、274P 及 96 均連接科技大道西與大埔。",noteEn:"Routes 74D, 274P, and 96 connect Science Park West Avenue with Tai Po."},
-  {id:"pw-11",cat:"kln",from:"科技大道西",fromEn:"Science Park West Avenue",to:"旺角東站",toEn:"Mong Kok East Station",q:"「由科技大道西去旺角東站，落車行10分鐘內到，搭邊條巴士？」",qEn:"Which bus from Science Park West Avenue goes to Mong Kok East Station within a 10-minute walk?",ans:["272X"],walk:"📍 落車站：旺角東站｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Mong Kok East Stn｜🚶 ~2–5 min walk",note:"272X 途經科技大道西前往旺角東站。",noteEn:"Route 272X runs via Science Park West Avenue toward Mong Kok East Station."},
-  {id:"pw-12",cat:"nt",from:"科技大道西",fromEn:"Science Park West Avenue",to:"烏溪沙站",toEn:"Wu Kai Sha Station",q:"「由科技大道西去烏溪沙站，一程直達落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Science Park West Avenue reaches Wu Kai Sha Station within a 10-minute walk?",ans:["582","B12"],walk:"📍 落車站：烏溪沙站｜🚶 步行約 2–4 分鐘到達",walkEn:"📍 Alight: Wu Kai Sha Stn｜🚶 ~2–4 min walk",note:"582 及 B12 均可由科技大道西前往烏溪沙站。",noteEn:"Both 582 and B12 can take riders from Science Park West Avenue to Wu Kai Sha Station."},
-  {id:"pw-13",cat:"xhc",from:"科技大道西",fromEn:"Science Park West Avenue",to:"灣仔（會展）",toEn:"Wan Chai (HKCEC)",q:"「由科技大道西想去灣仔會展一帶，一程直達落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Science Park West Avenue goes to Wan Chai (HKCEC) within a 10-minute walk?",ans:["900"],walk:"📍 落車站：灣仔（會展）｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Wan Chai (HKCEC)｜🚶 ~2–5 min walk",note:"900 連接科技大道西往返港島灣仔。",noteEn:"Route 900 connects Science Park West Avenue with Wan Chai on HK Island."}
+  {id:"pw-1",cat:"nte",from:"創新路 / 科技大道西",fromEn:"Chong San Road / Science Park West Avenue",to:"港鐵大學站",toEn:"MTR University Station",q:"「唔該，我想由科技大道西或創新路去港鐵大學站轉東鐵線，落車行10分鐘內就得，搭邊條巴士線？」",qEn:"Excuse me, how do I get from Science Park West Avenue or Chong San Road to MTR University Station within a 10-minute walk?",ans:["272A","272K"],walk:"📍 落車站：大學站巴士總站｜🚶 步行約 1 分鐘即達大學站大堂",walkEn:"📍 Alight: University Stn Bus Terminus｜🚶 ~1 min walk to station concourse",note:"272A 及 272K 均連接創新路／科技大道西與港鐵大學站。",noteEn:"Both 272A and 272K connect Chong San Road / Science Park West Avenue with MTR University Station."},
+  {id:"pw-2",cat:"nte",from:"創新路 / 科技大道西",fromEn:"Chong San Road / Science Park West Avenue",to:"烏溪沙 / 十四鄉",toEn:"Wu Kai Sha / Shap Sze Heung",q:"「請問由白石角一程直達烏溪沙或十四鄉，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus goes from Pak Shek Kok to Wu Kai Sha or Shap Sze Heung within a 10-minute walk?",ans:["582","B12"],walk:"📍 落車站：烏溪沙站 / 十四鄉｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Wu Kai Sha Stn / Shap Sze Heung｜🚶 ~2–5 min walk",note:"582 及 B12 均往返馬鞍山／烏溪沙一帶。",noteEn:"Both 582 and B12 serve the Ma On Shan / Wu Kai Sha corridor."},
+  {id:"pw-3",cat:"kln",from:"創新路",fromEn:"Chong San Road",to:"九龍灣 / 觀塘碼頭",toEn:"Kowloon Bay / Kwun Tong Ferry",q:"「我喺創新路想去九龍灣或觀塘碼頭，一程直達落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Chong San Road reaches Kowloon Bay or Kwun Tong Ferry within a 10-minute walk?",ans:["74D"],walk:"📍 落車站：九龍灣 / 觀塘碼頭｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Kowloon Bay / Kwun Tong Ferry｜🚶 ~2–5 min walk",note:"74D 途經創新路往返九龍灣及觀塘。",noteEn:"Route 74D runs via Chong San Road between Kowloon Bay, Kwun Tong, and Tai Po."},
+  {id:"pw-4",cat:"kln",from:"創新路",fromEn:"Chong San Road",to:"旺角東站 / 旺角",toEn:"Mong Kok East Stn / Mong Kok",q:"「唔該，由創新路去旺角東站，想一程直達唔轉車，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Chong San Road goes to Mong Kok East Station within a 10-minute walk?",ans:["272X"],walk:"📍 落車站：旺角東站｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Mong Kok East Stn｜🚶 ~2–5 min walk",note:"272X 經創新路及青沙公路前往旺角東站。",noteEn:"Route 272X travels via Chong San Road and Tsing Sha Highway to Mong Kok East Station."},
+  {id:"pw-5",cat:"nte",from:"創新路",fromEn:"Chong San Road",to:"大埔中心 / 大埔工業邨",toEn:"Tai Po Central / Tai Po Ind. Estate",q:"「由創新路去大埔中心或大埔工業邨，想一程直達落車行10分鐘內到，搭邊幾條？」",qEn:"Which direct buses from Chong San Road reach Tai Po Central or Tai Po Industrial Estate within a 10-minute walk?",ans:["74D","96"],walk:"📍 落車站：大埔中心 / 大埔工業邨｜🚶 步行約 2–6 分鐘到達",walkEn:"📍 Alight: Tai Po Central / Tai Po Ind. Estate｜🚶 ~2–6 min walk",note:"74D 及 96 均連接創新路與大埔。",noteEn:"Routes 74D and 96 link Chong San Road with Tai Po."},
+  {id:"pw-6",cat:"kln",from:"創新路",fromEn:"Chong San Road",to:"康盛花園 / 將軍澳",toEn:"Hong Sing Garden / Tseung Kwan O",q:"「請問由創新路一程巴士直達康盛花園或將軍澳，落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Chong San Road goes to Hong Sing Garden or Tseung Kwan O within a 10-minute walk?",ans:["96"],walk:"📍 落車站：康盛花園 / 寶琳｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Hong Sing Garden / Po Lam｜🚶 ~2–5 min walk",note:"96 經創新路及將軍澳隧道前往康盛花園。",noteEn:"Route 96 runs via Chong San Road and Tseung Kwan O Tunnel to Hong Sing Garden."},
+  {id:"pw-7",cat:"nte",from:"創新路",fromEn:"Chong San Road",to:"皇崗口岸",toEn:"Huanggang Port",q:"「由創新路一程直達皇崗口岸，落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Chong San Road reaches Huanggang Port within a 10-minute walk?",ans:["B12"],walk:"📍 落車站：皇崗口岸｜🚶 步行約 2–4 分鐘到達",walkEn:"📍 Alight: Huanggang Port｜🚶 ~2–4 min walk",note:"B12 途經創新路往返皇崗口岸。",noteEn:"Route B12 serves Chong San Road and connects toward Huanggang Port."},
+  {id:"pw-8",cat:"nte",from:"科技大道西",fromEn:"Science Park West Avenue",to:"創新路",toEn:"Chong San Road",q:"「由科技大道西去創新路，落車行10分鐘內就得，搭邊條？」",qEn:"Which bus from Science Park West Avenue reaches Chong San Road within a 10-minute walk?",ans:["272A","272K","582"],walk:"📍 落車站：創新路｜🚶 步行約 1–3 分鐘到達",walkEn:"📍 Alight: Chong San Road｜🚶 ~1–3 min walk",note:"272A、272K 及 582 均連接科技大道西與創新路。",noteEn:"Routes 272A, 272K, and 582 connect Science Park West Avenue and Chong San Road."},
+  {id:"pw-9",cat:"nte",from:"創新路",fromEn:"Chong San Road",to:"港鐵大學站",toEn:"MTR University Station",q:"「由創新路去港鐵大學站，落車行10分鐘內到，搭邊條巴士？」",qEn:"Which bus from Chong San Road goes to MTR University Station within a 10-minute walk?",ans:["272K","272A"],walk:"📍 落車站：大學站巴士總站｜🚶 步行約 1 分鐘到達",walkEn:"📍 Alight: University Stn Bus Terminus｜🚶 ~1 min walk",note:"272K 及 272A 均可由創新路一帶前往大學站。",noteEn:"Both 272K and 272A can take riders from Chong San Road to University Station."},
+  {id:"pw-10",cat:"nte",from:"創新路",fromEn:"Chong San Road",to:"大埔墟 / 大埔中心",toEn:"Tai Po Market / Tai Po Central",q:"「放工由創新路去大埔墟或大埔中心，想一程直達落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Chong San Road after work reaches Tai Po Market or Tai Po Central within a 10-minute walk?",ans:["74D","96"],walk:"📍 落車站：大埔墟 / 大埔中心｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Tai Po Market / Tai Po Central｜🚶 ~2–5 min walk",note:"74D 及 96 均連接創新路與大埔。",noteEn:"Routes 74D and 96 connect Chong San Road with Tai Po."},
+  {id:"pw-11",cat:"kln",from:"創新路",fromEn:"Chong San Road",to:"旺角東站",toEn:"Mong Kok East Station",q:"「由創新路去旺角東站，落車行10分鐘內到，搭邊條巴士？」",qEn:"Which bus from Chong San Road goes to Mong Kok East Station within a 10-minute walk?",ans:["272X"],walk:"📍 落車站：旺角東站｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Mong Kok East Stn｜🚶 ~2–5 min walk",note:"272X 途經創新路前往旺角東站。",noteEn:"Route 272X runs via Chong San Road toward Mong Kok East Station."},
+  {id:"pw-12",cat:"nte",from:"創新路 / 科技大道西",fromEn:"Chong San Road / Science Park West Avenue",to:"烏溪沙站",toEn:"Wu Kai Sha Station",q:"「由白石角去烏溪沙站，一程直達落車行10分鐘內到，搭幾號？」",qEn:"Which direct bus from Pak Shek Kok reaches Wu Kai Sha Station within a 10-minute walk?",ans:["582","B12"],walk:"📍 落車站：烏溪沙站｜🚶 步行約 2–4 分鐘到達",walkEn:"📍 Alight: Wu Kai Sha Stn｜🚶 ~2–4 min walk",note:"582 及 B12 均可由白石角前往烏溪沙站。",noteEn:"Both 582 and B12 can take riders from Pak Shek Kok to Wu Kai Sha Station."},
+  {id:"pw-13",cat:"xhc",from:"創新路",fromEn:"Chong San Road",to:"灣仔 (會展)",toEn:"Wan Chai (HKCEC)",q:"「由創新路想去灣仔會展一帶，一程直達落車行10分鐘內到，搭邊條？」",qEn:"Which direct bus from Chong San Road goes to Wan Chai (HKCEC) within a 10-minute walk?",ans:["900"],walk:"📍 落車站：灣仔 (會展)｜🚶 步行約 2–5 分鐘到達",walkEn:"📍 Alight: Wan Chai (HKCEC)｜🚶 ~2–5 min walk",note:"900 連接創新路往返港島灣仔。",noteEn:"Route 900 connects Chong San Road with Wan Chai on HK Island."}
 ];
 
 var S = {
@@ -1863,11 +1878,9 @@ function normSched(sc, dailyAllDay){
 }
 
 function normDir(d){
-  if(d === "chongsan" || d === "cs" || d === "創新路") return "chongsan";
-  if(d === "scienceparkw" || d === "spw" || d === "科技大道西") return "scienceparkw";
-  if(d === "nte" || d === "ntw" || d === "nt") return "nt";
+  if(d === "nte" || d === "nt" || d === "ntw") return "nte";
   if(d === "kln") return "kln";
-  if(d === "xhc" || d === "hki") return "xhc";
+  if(d === "xhc" || d === "hk" || d === "hki") return "xhc";
   return "";
 }
 
@@ -1878,9 +1891,15 @@ function normRoadStop(st){
 }
 
 function normRoute(r){
-  var d1 = normDir(r.dir1) || "scienceparkw";
+  var rNum = String(r.num||"").trim().toUpperCase();
+  var d1 = normDir(r.dir1) || "nte";
   var d2 = normDir(r.dir2) || "";
-  if(d2 === d1) d2 = "";
+  if(rNum === "B12"){
+    d1 = "nte";
+    d2 = "";
+  } else if(d2 === d1){
+    d2 = "";
+  }
   var isDaily = (r.dailyAllDay === undefined) ? true : !!r.dailyAllDay;
   var cleanStops = [];
   if(Array.isArray(r.stops)){
@@ -1890,15 +1909,14 @@ function normRoute(r){
     }
   }
   if(!cleanStops.length){
-    cleanStops.push(d1 === "chongsan" ? "創新路" : "科技大道西");
+    cleanStops.push("創新路");
   }
+  var validOps = { kmb: true, ctb: true, nlb: true, joint: true };
+  var opVal = validOps[r.operator] ? r.operator : "kmb";
   return {
     id: r.id || ("psk-" + Math.random().toString(36).slice(2,9)),
-    num: String(r.num||"").trim().toUpperCase(),
-    operator: (r.operator==="ctb"||r.operator==="joint") ? r.operator : "kmb",
-    dailyAllDay: isDaily,
-    customService: isDaily ? "" : String(r.customService||"").trim(),
-    customServiceEn: isDaily ? "" : String(r.customServiceEn||r.customService||"").trim(),
+    num: rNum,
+    operator: opVal,
     sched: normSched(r.sched, isDaily),
     origin: String(r.origin||"").trim(),
     originEn: String(r.originEn||r.origin||"").trim(),
@@ -1916,9 +1934,8 @@ function normRoute(r){
 }
 
 function normWay(w){
-  var validCats = { chongsan:1, scienceparkw:1, nt:1, kln:1, xhc:1 };
   var mappedCat = normDir(w.cat);
-  if(!mappedCat || !validCats[mappedCat]) mappedCat = "nt";
+  if(!mappedCat) mappedCat = "nte";
   return {
     id: w.id || ("pw-" + Math.random().toString(36).slice(2,9)),
     cat: mappedCat,
@@ -1971,7 +1988,7 @@ function cpText(str){
 function syncSavedBadge(){
   var b = document.getElementById("save-badge");
   if(b){
-    b.textContent = t("savedPrefix") + (lastSavedTs || "9 routes") + ")";
+    b.textContent = t("savedPrefix") + (lastSavedTs || "8 routes") + ")";
   }
 }
 
@@ -2064,7 +2081,7 @@ function applyI18n(){
   var qIdxWrap = document.getElementById("q-idx-wrap");
   if(qIdxWrap){
     var curIdx = document.getElementById("q-idx") ? document.getElementById("q-idx").textContent : "1";
-    var curTot = document.getElementById("q-total") ? document.getElementById("q-total").textContent : "9";
+    var curTot = document.getElementById("q-total") ? document.getElementById("q-total").textContent : "8";
     if(S.lang === "en"){
       qIdxWrap.innerHTML = 'Q <span id="q-idx">' + esc(curIdx) + '</span> / <span id="q-total">' + esc(curTot) + '</span>';
     } else {
@@ -2098,25 +2115,15 @@ function applyI18n(){
 function matchCat(r, cat){
   if(cat === "all") return true;
   var rNum = String(r.num || "").trim().toUpperCase();
-  var combinedVia = (String(r.via || "") + " " + String(r.viaEn || "")).toLowerCase();
-
-  if(cat === "chongsan"){
-    return r.dir1 === "chongsan" || r.dir2 === "chongsan" ||
-           combinedVia.indexOf("創新路") !== -1 || combinedVia.indexOf("chong san") !== -1;
-  }
-  if(cat === "scienceparkw"){
-    return r.dir1 === "scienceparkw" || r.dir2 === "scienceparkw" ||
-           combinedVia.indexOf("科技大道西") !== -1 || combinedVia.indexOf("science park west") !== -1;
-  }
-  if(cat === "nt"){
+  if(cat === "nte" || cat === "nt" || cat === "ntw"){
     if(NT_EXCLUDED_PSK_ROUTES[rNum]) return false;
-    return r.dir1 === "nt" || r.dir2 === "nt" || r.dir1 === "nte" || r.dir1 === "ntw" || r.dir2 === "nte" || r.dir2 === "ntw";
+    return r.dir1 === "nte" || r.dir2 === "nte" || r.dir1 === "nt" || r.dir2 === "nt" || r.dir1 === "ntw" || r.dir2 === "ntw";
   }
   if(cat === "kln"){
     return r.dir1 === "kln" || r.dir2 === "kln";
   }
-  if(cat === "xhc"){
-    return r.dir1 === "xhc" || r.dir2 === "xhc" || r.dir1 === "hki" || r.dir2 === "hki";
+  if(cat === "xhc" || cat === "hk" || cat === "hki"){
+    return r.dir1 === "xhc" || r.dir2 === "xhc" || r.dir1 === "hk" || r.dir2 === "hk" || r.dir1 === "hki" || r.dir2 === "hki";
   }
   return Array.isArray(r.stops) && r.stops.indexOf(cat) !== -1;
 }
@@ -2139,21 +2146,17 @@ function setTextSafe(id, val){
 }
 
 function updateCounts(){
-  var cAll = S.routes.length, cChongSan = 0, cScienceParkW = 0, cNt = 0, cKln = 0, cXhc = 0;
+  var cAll = S.routes.length, cNte = 0, cKln = 0, cXhc = 0;
   for(var i=0; i<S.routes.length; i++){
     var r = S.routes[i];
-    if(matchCat(r, "chongsan")) cChongSan++;
-    if(matchCat(r, "scienceparkw")) cScienceParkW++;
-    if(matchCat(r, "nt")) cNt++;
+    if(matchCat(r, "nte")) cNte++;
     if(matchCat(r, "kln")) cKln++;
     if(matchCat(r, "xhc")) cXhc++;
   }
   setTextSafe("nav-rt-cnt", cAll);
   setTextSafe("lobby-rt-cnt", cAll);
   setTextSafe("cnt-all", cAll);
-  setTextSafe("cnt-chongsan", cChongSan);
-  setTextSafe("cnt-scienceparkw", cScienceParkW);
-  setTextSafe("cnt-nt", cNt);
+  setTextSafe("cnt-nte", cNte);
   setTextSafe("cnt-kln", cKln);
   setTextSafe("cnt-xhc", cXhc);
 
@@ -2264,6 +2267,7 @@ function quitQuiz(){
 
 function opText(op){
   if(op === "ctb") return S.lang === "en" ? "CTB" : "CTB 城巴";
+  if(op === "nlb") return S.lang === "en" ? "NLB" : "NLB 嶼巴";
   if(op === "joint") return S.lang === "en" ? "Joint Route" : "聯營路線";
   return S.lang === "en" ? "KMB" : "KMB 九巴";
 }
@@ -2300,7 +2304,10 @@ function extraSvcBadgeHtml(r){
 
 function findRouteObj(no){
   var u = String(no||"").toUpperCase();
-  for(var i=0; i<S.routes.length; i++) if(S.routes[i].num === u) return S.routes[i];
+  for(var i=0; i<S.routes.length; i++){
+    var tokens = S.routes[i].num.split(/[,/／\s]+/);
+    if(S.routes[i].num === u || tokens.indexOf(u) !== -1) return S.routes[i];
+  }
   return null;
 }
 
@@ -2318,7 +2325,7 @@ function renderQuestion(){
     led.classList.add("hidden");
     wayP.classList.remove("hidden");
     setTextSafe("q-tag", S.lang === "en" ? "🧭 ≤10-Min Walk Direct" : "🧭 10分鐘步程直達推介");
-    setTextSafe("way-cat-txt", dirLabel(item.cat) || roadLabel(item.cat));
+    setTextSafe("way-cat-txt", dirLabel(item.cat));
     setTextSafe("way-from", wFrom(item));
     setTextSafe("way-to", wTo(item));
     setTextSafe("way-q-txt", wPrompt(item));
@@ -2344,7 +2351,7 @@ function renderQuestion(){
       var rNo = S.routes[i].num;
       if(validList.indexOf(rNo) === -1 && others.indexOf(rNo) === -1) others.push(rNo);
     }
-    var fallbackPool = ["272A","272K","582","274P","B12","96","74D","272X","900"];
+    var fallbackPool = ["272A","272K","582","B12","96","74D","272X","900"];
     for(var f=0; f<fallbackPool.length && others.length<6; f++){
       if(validList.indexOf(fallbackPool[f]) === -1 && others.indexOf(fallbackPool[f]) === -1){
         others.push(fallbackPool[f]);
@@ -2472,18 +2479,20 @@ function finishQuiz(){
 
 function plateClass(op){
   if(op === "ctb") return "bus-plate plate-ctb";
+  if(op === "nlb") return "bus-plate plate-nlb";
   if(op === "joint") return "bus-plate plate-joint";
   return "bus-plate plate-kmb";
 }
 function opBadgeClass(op){
   if(op === "ctb") return "badge b-ctb";
+  if(op === "nlb") return "badge b-nlb";
   if(op === "joint") return "badge b-joint";
   return "badge b-kmb";
 }
 
 function routeTagsHtml(r){
   var h = ' <span class="badge b-dir1">'+esc(dirLabel(r.dir1))+'</span>';
-  if(r.dir2) h += ' <span class="badge b-dir2">+ '+esc(dirLabel(r.dir2))+'</span>';
+  if(r.dir2 && r.dir2 !== r.dir1) h += ' <span class="badge b-dir2">+ '+esc(dirLabel(r.dir2))+'</span>';
   if(r.stops && r.stops.length){
     h += ' ' + r.stops.map(function(st){ return '<span class="badge b-stop">'+esc(roadLabel(st))+'</span>'; }).join(" ");
   }
@@ -2582,10 +2591,10 @@ function renderManRoutes(){
   document.getElementById("man-rt-list").innerHTML = list.map(function(r){
     var picked = !!S.selIds[r.id];
     var vDisp = rVia(r);
-    var viaTag = vDisp ? '<div style="font-size:11px;color:#334155;background:#F1F5F9;padding:2px 6px;border-radius:5px;margin-top:2px;">🛣️ '+t("viaPrefix")+'：'+esc(vDisp)+'</div>' : "";
-    var noteTag = r.note ? '<div style="font-size:11px;color:#854D0E;background:#FEFCE8;padding:2px 6px;border-radius:5px;margin-top:2px;">📝 '+t("notePrefix")+'：'+esc(r.note)+'</div>' : "";
+    var viaTag = vDisp ? '<div class="list-via-pill">🛣️ '+t("viaPrefix")+'：'+esc(vDisp)+'</div>' : "";
+    var noteTag = r.note ? '<div style="font-size:11px;color:#854D0E;background:#FEFCE8;padding:2px 6px;border-radius:5px;margin-top:3px;">📝 '+t("notePrefix")+'：'+esc(r.note)+'</div>' : "";
     var chk = S.batchMan ? ('<span style="font-size:20px;margin-right:4px;line-height:1;">'+(picked?"☑️":"⬜")+'</span>') : "";
-    return '<div class="item-row'+(picked?" picked":"")+'" '+(S.batchMan?('data-action="toggle-pick" data-id="'+esc(r.id)+'" style="cursor:pointer;"'):"")+'><div style="display:flex;gap:9px;align-items:center;flex:1;min-width:190px;">'+chk+'<span style="background:#18181B;color:var(--ctb-yellow);font-weight:900;padding:4px 8px;border-radius:7px;min-width:54px;text-align:center;">'+esc(r.num)+'</span><div><div style="font-weight:900;font-size:13px;">'+esc(rOrigin(r))+' ↔ '+esc(rDest(r))+extraSvcBadgeHtml(r)+'</div><div style="margin:2px 0;">'+routeTagsHtml(r)+'</div>'+viaTag+noteTag+'</div></div><div style="display:flex;gap:5px;"><button type="button" class="btn" data-action="edit-rt" data-id="'+esc(r.id)+'">'+t("editShortBtn")+'</button><button type="button" class="btn btn-red" data-action="del-rt" data-id="'+esc(r.id)+'">'+t("delShortBtn")+'</button></div></div>';
+    return '<div class="item-row'+(picked?" picked":"")+'" '+(S.batchMan?('data-action="toggle-pick" data-id="'+esc(r.id)+'" style="cursor:pointer;"'):"")+'><div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:190px;">'+chk+'<span class="list-plate">'+esc(r.num)+'</span><div><div style="font-weight:900;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;"><span>'+esc(rOrigin(r))+' ↔ '+esc(rDest(r))+'</span>'+extraSvcBadgeHtml(r)+'</div><div style="margin:4px 0 0;">'+routeTagsHtml(r)+'</div>'+viaTag+noteTag+'</div></div><div style="display:flex;gap:5px;flex-shrink:0;"><button type="button" class="btn" data-action="edit-rt" data-id="'+esc(r.id)+'">'+t("editShortBtn")+'</button><button type="button" class="btn btn-red" data-action="del-rt" data-id="'+esc(r.id)+'">'+t("delShortBtn")+'</button></div></div>';
   }).join("");
 }
 
@@ -2611,7 +2620,7 @@ function loadRouteEditor(id){
   if(!r) return;
   var isDaily = (r.dailyAllDay === undefined) ? true : !!r.dailyAllDay;
   var sc = normSched(r.sched, isDaily);
-  var d1 = normDir(r.dir1) || "nt";
+  var d1 = normDir(r.dir1) || "nte";
   var d2 = normDir(r.dir2) || "";
   if(d2 === d1) d2 = "";
 
@@ -2656,10 +2665,10 @@ function resetRouteEditor(){
   syncDailyAllDayUI();
   document.getElementById("ed-rt-orig").value = "";
   document.getElementById("ed-rt-dest").value = "";
-  document.getElementById("ed-rt-d1").value = "nt";
+  document.getElementById("ed-rt-d1").value = "nte";
   document.getElementById("ed-rt-d2").value = "";
-  document.getElementById("ed-st-cs").checked = false;
-  document.getElementById("ed-st-spw").checked = true;
+  document.getElementById("ed-st-cs").checked = true;
+  document.getElementById("ed-st-spw").checked = false;
   document.getElementById("ed-rt-alts").value = "";
   document.getElementById("ed-rt-via").value = "";
   document.getElementById("ed-rt-note").value = "";
@@ -2669,8 +2678,10 @@ function resetRouteEditor(){
 
 function saveRouteEditor(){
   var id = document.getElementById("ed-rt-id").value;
-  var no = document.getElementById("ed-rt-no").value.trim().toUpperCase().replace(/\s+/g,"");
-  var op = document.getElementById("ed-rt-op").value;
+  var no = document.getElementById("ed-rt-no").value.trim().toUpperCase().replace(/\s*\/\s*/g," / ");
+  var validOps = { kmb: true, ctb: true, nlb: true, joint: true };
+  var rawOp = document.getElementById("ed-rt-op").value;
+  var op = validOps[rawOp] ? rawOp : "kmb";
   var isDaily = document.getElementById("ed-daily-allday").checked;
   var scObj = {
     weekday: document.getElementById("ed-sch-weekday").checked,
@@ -2682,13 +2693,18 @@ function saveRouteEditor(){
   var customSvcRaw = isDaily ? "" : document.getElementById("ed-custom-svc-txt").value.trim();
   var origRaw = document.getElementById("ed-rt-orig").value.trim();
   var destRaw = document.getElementById("ed-rt-dest").value.trim();
-  var d1 = normDir(document.getElementById("ed-rt-d1").value) || "nt";
+  var d1 = normDir(document.getElementById("ed-rt-d1").value) || "nte";
   var d2 = normDir(document.getElementById("ed-rt-d2").value) || "";
-  if(d2 === d1) d2 = "";
+  if(no === "B12"){
+    d1 = "nte";
+    d2 = "";
+  } else if(d2 === d1){
+    d2 = "";
+  }
   var stops = [];
   if(document.getElementById("ed-st-cs").checked) stops.push("創新路");
   if(document.getElementById("ed-st-spw").checked) stops.push("科技大道西");
-  if(!stops.length) stops.push(d1 === "chongsan" ? "創新路" : "科技大道西");
+  if(!stops.length) stops.push("創新路");
 
   var alts = [];
   (document.getElementById("ed-rt-alts").value || "").split(/[,，/\s]+/).forEach(function(x){
@@ -2750,8 +2766,14 @@ function saveRouteEditor(){
 function renderQuickChips(){
   var box = document.getElementById("way-quick-chips");
   var curArr = (document.getElementById("ed-way-acc").value || "").toUpperCase().split(/[,，/\s]+/).filter(Boolean);
-  var pool = S.routes.map(function(r){ return r.num; });
-  var common = ["272A","272K","582","274P","B12","96","74D","272X","900"];
+  var pool = [];
+  S.routes.forEach(function(r){
+    r.num.split(/[,/／\s]+/).forEach(function(part){
+      var u = part.trim();
+      if(u && pool.indexOf(u) === -1) pool.push(u);
+    });
+  });
+  var common = ["272A","272K","582","B12","96","74D","272X","900"];
   for(var i=0; i<common.length; i++) if(pool.indexOf(common[i]) === -1) pool.push(common[i]);
   box.innerHTML = pool.map(function(num){
     var sel = curArr.indexOf(num) !== -1;
@@ -2783,7 +2805,7 @@ function loadWayEditor(id){
   document.getElementById("ed-way-to").value = wTo(w);
   document.getElementById("ed-way-q").value = wPrompt(w);
   document.getElementById("ed-way-acc").value = w.ans.join(", ");
-  document.getElementById("ed-way-cat").value = normDir(w.cat) || "nt";
+  document.getElementById("ed-way-cat").value = normDir(w.cat) || "nte";
   document.getElementById("ed-way-walk").value = wWalk(w) || "";
   document.getElementById("ed-way-note").value = wNote(w) || "";
   document.getElementById("way-ed-cancel").classList.remove("hidden");
@@ -2797,7 +2819,7 @@ function resetWayEditor(){
   document.getElementById("ed-way-to").value = "";
   document.getElementById("ed-way-q").value = "";
   document.getElementById("ed-way-acc").value = "";
-  document.getElementById("ed-way-cat").value = "nt";
+  document.getElementById("ed-way-cat").value = "nte";
   document.getElementById("ed-way-walk").value = "";
   document.getElementById("ed-way-note").value = "";
   document.getElementById("way-ed-cancel").classList.add("hidden");
@@ -2810,7 +2832,7 @@ function saveWayEditor(){
   var toRaw = document.getElementById("ed-way-to").value.trim();
   var qRaw = document.getElementById("ed-way-q").value.trim();
   var rawAcc = document.getElementById("ed-way-acc").value.trim();
-  var cat = normDir(document.getElementById("ed-way-cat").value) || "nt";
+  var cat = normDir(document.getElementById("ed-way-cat").value) || "nte";
   var walkRaw = document.getElementById("ed-way-walk").value.trim();
   var noteRaw = document.getElementById("ed-way-note").value.trim();
 
@@ -3122,13 +3144,13 @@ document.addEventListener("click", function(e){
     else if(act === "ask-reset"){ document.getElementById("reset-confirm").classList.remove("hidden"); }
     else if(act === "cancel-reset"){ document.getElementById("reset-confirm").classList.add("hidden"); }
     else if(act === "do-reset"){
-      pushHistory("Reset 9 Routes");
+      pushHistory("Reset 8 Routes");
       S.routes = cl(DEFAULT_ROUTES);
       S.ways = cl(DEF_WAYS);
       S.gLinks = cl(DEF_GLOBAL_LINKS);
       saveState(false); resetRouteEditor(); resetWayEditor(); renderAll();
       document.getElementById("reset-confirm").classList.add("hidden");
-      toast(S.lang === "en" ? "♻️ Restored 9 default routes" : "♻️ 已還原預設 9 條白石角路線");
+      toast(S.lang === "en" ? "♻️ Restored 8 default routes" : "♻️ 已還原預設 8 條白石角路線");
     }
   }catch(err){
     toast(S.lang === "en" ? "Action error." : "操作時發生錯誤，請再試一次！", true);
