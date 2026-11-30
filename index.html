@@ -3,3297 +3,1631 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>龍翔道巴士路線通 · Lung Cheung Road Bus Quiz</title>
+<title>龍翔道及竹園巴士路線通 · Lung Cheung Road & Chuk Yuen Bus Quiz</title>
 <style>
   :root {
-    --kmb-red: #D32F2F;
-    --kmb-red-dark: #B71C1C;
-    --kmb-red-light: #FFEBEE;
-    --ctb-yellow: #FBC02D;
-    --ctb-yellow-dark: #F57F17;
-    --led-bg: #18181B;
-    --led-amber: #FF9800;
-    --led-green: #4ADE80;
-    --bg-page: #F4F4F5;
-    --bg-card: #FFFFFF;
-    --text-main: #18181B;
-    --text-muted: #52525B;
-    --border-color: #E4E4E7;
-    --success: #16A34A;
-    --success-bg: #DCFCE7;
-    --danger: #DC2626;
-    --danger-bg: #FEE2E2;
-    --shadow-sm: 0 2px 6px rgba(0,0,0,0.06);
-    --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --radius-sm: 10px;
+    --kmb: #c8102e;
+    --kmb-d: #9b0c23;
+    --kmb-l: #fff1f2;
+    --ctb: #f59e0b;
+    --ctb-a: #fbbf24;
+    --way: #1d4ed8;
+    --way-l: #eff6ff;
+    --ok: #16a34a;
+    --ok-l: #f0fdf4;
+    --bad: #dc2626;
+    --bad-l: #fef2f2;
+    --bg: #f4f4f6;
+    --card: #ffffff;
+    --txt: #18181b;
+    --mut: #52525b;
+    --bdr: #e4e4e7;
   }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--bg-page);
-    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--txt);
     line-height: 1.5;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
+  button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+  button { cursor: pointer; transition: transform 0.1s, background 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  button:active:not(:disabled) { transform: scale(0.98); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .hidden { display: none !important; }
 
-  button, input, select, textarea {
-    font-family: inherit;
-  }
-
-  button {
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  button:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-
-  button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  /* ==================== 頂部九巴紅導覽列 ==================== */
-  .navbar {
-    background: linear-gradient(135deg, var(--kmb-red) 0%, var(--kmb-red-dark) 100%);
+  /* 頂部經典紅金巴士橫幅 */
+  .nav {
+    background: linear-gradient(135deg, var(--kmb) 0%, var(--kmb-d) 100%);
     color: #fff;
-    border-bottom: 4px solid var(--ctb-yellow);
+    border-bottom: 4px solid var(--ctb-a);
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.25);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
   }
-
-  .navbar-inner {
-    max-width: 1060px;
+  .nav-in {
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 12px 16px;
+    padding: 10px 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-  }
-
-  .brand-icon {
-    width: 42px;
-    height: 42px;
-    background: #fff;
-    color: var(--kmb-red);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    font-weight: 900;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    flex-shrink: 0;
-  }
-
-  .brand-title-row {
-    display: flex;
-    align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-ic {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: #fff; color: var(--kmb);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  }
+  .led-tag {
+    background: #18181b; color: #ff9800;
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    letter-spacing: 0.3px;
+  }
+  .nav-act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+  @media (min-width: 880px) { .nav-act { width: auto; } }
+  .tabs {
+    display: flex; background: rgba(0,0,0,0.26);
+    padding: 3px; border-radius: 12px; gap: 3px; flex: 1;
+  }
+  .tab {
+    flex: 1; border: none; background: transparent; color: #ffe4e6;
+    font-size: 13px; font-weight: 700; padding: 7px 10px; border-radius: 9px;
+    white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .tab.active { background: var(--ctb-a); color: #18181b; font-weight: 900; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  .cnt-pill { background: #18181b; color: var(--ctb-a); font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
+  .btn-sh {
+    background: var(--ctb-a); color: #18181b; border: none;
+    font-size: 13px; font-weight: 900; padding: 8px 12px; border-radius: 11px; white-space: nowrap;
   }
 
-  .brand-title {
-    margin: 0;
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: -0.3px;
-  }
-
-  .led-badge {
-    background: var(--led-bg);
-    color: var(--led-amber);
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid #3F3F46;
-    letter-spacing: 0.8px;
-  }
-
-  .brand-sub {
-    margin: 2px 0 0;
-    font-size: 11px;
-    color: #FFCDD2;
-  }
-
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  @media (min-width: 820px) {
-    .nav-actions {
-      width: auto;
-    }
-  }
-
-  .nav-tabs {
-    display: flex;
-    background: rgba(0, 0, 0, 0.24);
-    padding: 4px;
-    border-radius: 14px;
-    gap: 4px;
-    flex: 1;
-  }
-
-  .nav-tab {
-    flex: 1;
-    border: none;
-    background: transparent;
-    color: #FFEBEE;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 10px;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .nav-tab:hover {
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .nav-tab.active {
-    background: var(--ctb-yellow);
-    color: #18181B;
-    font-weight: 900;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-  }
-
-  .tab-badge {
-    background: #18181B;
-    color: var(--ctb-yellow);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 1px 7px;
-    border-radius: 999px;
-  }
-
-  .btn-share-nav {
-    background: var(--ctb-yellow);
-    color: #18181B;
-    border: none;
-    font-size: 13px;
-    font-weight: 900;
-    padding: 9px 14px;
-    border-radius: 14px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    white-space: nowrap;
-  }
-
-  .btn-share-nav:hover {
-    background: #FDD835;
-  }
-
-  /* ==================== 分享提示橫幅與全域 Toast ==================== */
-  .shared-banner {
-    background: #18181B;
-    color: #fff;
-    border-bottom: 2px solid var(--ctb-yellow);
-    padding: 12px 16px;
-  }
-
-  .shared-banner-inner {
-    max-width: 1060px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-  }
-
+  /* Toast 底部提示氣泡 */
   .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    left: 20px;
-    max-width: 420px;
-    margin: 0 auto;
-    background: #18181B;
-    color: #fff;
-    padding: 13px 18px;
-    border-radius: 14px;
-    border-left: 5px solid var(--ctb-yellow);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    font-size: 14px;
-    font-weight: 700;
-    z-index: 999;
-    display: none;
-    align-items: center;
-    gap: 10px;
+    position: fixed; bottom: 20px; left: 16px; right: 16px; max-width: 440px; margin: 0 auto;
+    background: #18181b; color: #fff; padding: 12px 15px; border-radius: 12px;
+    border-left: 5px solid var(--ctb-a); font-size: 13px; font-weight: 700;
+    z-index: 999; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.32);
   }
+  .toast.show { display: block; animation: popUp 0.2s ease-out; }
+  .toast.err { border-left-color: #ef4444; }
+  @keyframes popUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-  .toast.show {
-    display: flex;
-  }
+  /* 分享通知橫幅 */
+  .sh-bar { background: #18181b; color: #fff; border-bottom: 2px solid var(--ctb-a); padding: 9px 14px; }
+  .sh-bar-in { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 
-  .toast.error {
-    border-left-color: #EF4444;
-  }
-
-  /* ==================== 主內容容器 ==================== */
-  .container {
-    max-width: 1060px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px 16px 40px;
-    flex: 1;
-  }
-
-  .view-section {
-    display: none;
-  }
-
-  .view-section.active {
-    display: block;
-  }
-
+  /* 主容器與分頁切換 */
+  .wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 18px 14px 40px; flex: 1; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
   .card {
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
-    padding: 24px;
+    background: var(--card); border-radius: 14px; border: 1px solid var(--bdr);
+    padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.05);
   }
+  .qbox { max-width: 840px; margin: 0 auto; }
 
-  .quiz-wrapper {
-    max-width: 760px;
-    margin: 0 auto;
-  }
+  /* 徽章樣式 */
+  .pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; display: inline-block; }
+  .p-kmb { background: var(--kmb); color: #fff; }
+  .p-ctb { background: var(--ctb-a); color: #18181b; }
+  .p-jnt { background: #4f46e5; color: #fff; }
+  .p-blue { background: #dbeafe; color: #1e40af; }
+  .p-purp { background: #f3e8ff; color: #6b21a8; }
+  .p-grn { background: #dcfce7; color: #166534; }
+  .p-amb { background: #fef3c7; color: #92400e; }
+  .p-cy { background: #fce7f3; color: #9d174d; border: 1px solid #fbcfe8; }
+  .save-pill { background: #dcfce7; color: #166534; border: 1px solid #86efac; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
 
-  /* ==================== 標籤與按鈕通用樣式 ==================== */
-  .pill-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 14px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .pill {
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 8px;
-    display: inline-block;
-  }
-
-  .pill-kmb { background: var(--kmb-red); color: #fff; }
-  .pill-ctb { background: var(--ctb-yellow); color: #18181B; }
-  .pill-gray { background: #F4F4F5; color: #3F3F46; }
-  .pill-green { background: var(--success-bg); color: #166534; }
-  .pill-amber { background: #FEF3C7; color: #92400E; }
-
-  .section-title {
-    margin: 0 0 6px;
-    font-size: 24px;
-    font-weight: 900;
-    text-align: center;
-  }
-
-  .section-desc {
-    margin: 0 0 24px;
-    font-size: 14px;
-    color: var(--text-muted);
-    text-align: center;
-  }
-
-  .step-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-
-  .step-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--kmb-red);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 900;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* ==================== 分區選擇網格 ==================== */
-  .category-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  @media (min-width: 600px) {
-    .category-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
+  /* 方向選擇網格 */
+  .cat-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px; }
+  @media (min-width: 640px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
   .cat-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--border-color);
-    background: #fff;
-    color: var(--text-main);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: left;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 13px; border-radius: 12px; border: 2px solid var(--bdr);
+    background: #fff; color: var(--txt); font-size: 13px; font-weight: 700; text-align: left;
   }
+  .cat-btn:hover { border-color: #d4d4d8; background: #fafafa; }
+  .cat-btn.selected { border-color: var(--kmb); background: var(--kmb-l); color: var(--kmb-d); font-weight: 900; }
+  .cat-btn.cy-b.selected { border-color: #be185d; background: #fdf2f8; color: #9d174d; }
+  .cat-num { background: #e4e4e7; color: #27272a; font-size: 12px; font-weight: 900; padding: 2px 9px; border-radius: 999px; flex-shrink: 0; }
+  .cat-btn.selected .cat-num { background: var(--kmb); color: #fff; }
+  .cat-btn.cy-b.selected .cat-num { background: #be185d; color: #fff; }
 
-  .cat-btn:hover {
-    border-color: #FCA5A5;
-    background: #FFFBFB;
-  }
-
-  .cat-btn.selected {
-    border-color: var(--kmb-red);
-    background: var(--kmb-red-light);
-    color: var(--kmb-red-dark);
-    font-weight: 900;
-  }
-
-  .cat-count {
-    background: #E4E4E7;
-    color: #27272A;
-    font-size: 12px;
-    font-weight: 900;
-    padding: 3px 10px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
-
-  .cat-btn.selected .cat-count {
-    background: var(--kmb-red);
-    color: #fff;
-  }
-
-  /* ==================== 難度選擇網格 ==================== */
-  .mode-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  @media (min-width: 600px) {
-    .mode-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
+  /* 作答模式選擇 */
+  .mode-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+  @media (min-width: 740px) { .mode-grid { grid-template-columns: repeat(3, 1fr); } }
   .mode-btn {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 15px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--border-color);
-    background: #fff;
-    text-align: left;
-  }
-
-  .mode-btn:hover {
-    border-color: #FCD34D;
-  }
-
-  .mode-btn.selected {
-    border-color: #F59E0B;
-    background: #FFFBEB;
-  }
-
-  .mode-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: #F4F4F5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .mode-btn.selected .mode-icon {
-    background: var(--ctb-yellow);
-  }
-
-  .mode-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: var(--text-main);
-  }
-
-  .mode-sub {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  /* ==================== 開始按鈕列 ==================== */
-  .start-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  @media (min-width: 600px) {
-    .start-actions {
-      flex-direction: row;
-    }
-  }
-
-  .btn-primary {
-    flex: 2;
-    background: var(--kmb-red);
-    color: #fff;
-    border: none;
-    padding: 16px 20px;
-    border-radius: var(--radius-md);
-    font-size: 16px;
-    font-weight: 900;
-    box-shadow: 0 4px 0 var(--kmb-red-dark);
-  }
-
-  .btn-primary:hover:not(:disabled) {
-    background: #C62828;
-  }
-
-  .btn-secondary {
-    flex: 1;
-    background: #27272A;
-    color: #fff;
-    border: none;
-    padding: 16px 16px;
-    border-radius: var(--radius-md);
-    font-size: 14px;
-    font-weight: 800;
-    box-shadow: 0 4px 0 #09090B;
-  }
-
-  .btn-secondary:hover:not(:disabled) {
-    background: #3F3F46;
-  }
-
-  /* ==================== 遊戲進行中畫面 ==================== */
-  .quiz-topbar {
-    background: #fff;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: var(--shadow-sm);
-  }
-
-  .btn-quit {
-    background: #F4F4F5;
-    border: 1px solid #D4D4D8;
-    color: #3F3F46;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 8px;
-  }
-
-  .btn-quit:hover {
-    background: var(--danger-bg);
-    color: var(--danger);
-    border-color: #FCA5A5;
-  }
-
-  .led-board {
-    background: var(--led-bg);
-    border: 4px solid #3F3F46;
-    border-radius: var(--radius-lg);
-    padding: 24px 20px;
-    margin-bottom: 18px;
-    text-align: center;
-    box-shadow: inset 0 0 24px rgba(0,0,0,0.9), var(--shadow-md);
-  }
-
-  .led-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: #A1A1AA;
-    margin-bottom: 14px;
-  }
-
-  .led-screen {
-    background: #09090B;
-    border: 1px solid #27272A;
-    border-radius: 14px;
-    padding: 22px 16px;
-  }
-
-  .led-prompt {
-    color: var(--led-amber);
-    font-size: 24px;
-    font-weight: 900;
-    text-shadow: 0 0 12px rgba(255, 152, 0, 0.55);
-    line-height: 1.35;
-  }
-
-  @media (min-width: 600px) {
-    .led-prompt {
-      font-size: 30px;
-    }
-  }
-
-  .led-sub {
-    color: #E4E4E7;
-    font-size: 13px;
-    margin-top: 10px;
-    opacity: 0.85;
-  }
-
-  .choices-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .choice-btn {
-    background: #fff;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 18px 12px;
-    text-align: center;
-    box-shadow: 0 3px 0 #E4E4E7;
-  }
-
-  .choice-btn:hover:not(:disabled) {
-    border-color: var(--ctb-yellow);
-    background: #FFFBEB;
-  }
-
-  .choice-btn .route-label {
-    display: block;
-    font-size: 11px;
-    color: #71717A;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .choice-btn .route-num {
-    display: block;
-    font-size: 28px;
-    font-weight: 900;
-    color: #18181B;
-    letter-spacing: 1px;
-  }
-
-  .choice-btn.correct {
-    background: var(--success);
-    border-color: #15803D;
-    box-shadow: 0 3px 0 #15803D;
-  }
-
-  .choice-btn.correct .route-label,
-  .choice-btn.correct .route-num {
-    color: #fff;
-  }
-
-  .choice-btn.wrong {
-    background: var(--danger);
-    border-color: #B91C1C;
-    box-shadow: 0 3px 0 #B91C1C;
-  }
-
-  .choice-btn.wrong .route-label,
-  .choice-btn.wrong .route-num {
-    color: #fff;
-  }
-
-  .input-box-card {
-    background: #fff;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-
-  .input-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .route-text-input {
-    flex: 1;
-    font-size: 24px;
-    font-weight: 900;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 12px;
-    border: 2px solid #D4D4D8;
-    border-radius: 12px;
-    background: #FAFAFA;
-  }
-
-  .route-text-input:focus {
-    outline: none;
-    border-color: var(--kmb-red);
-    background: #fff;
-  }
-
-  /* ==================== 回饋面板 ==================== */
-  .feedback-box {
-    border-radius: var(--radius-md);
-    padding: 18px;
-    margin-bottom: 16px;
-    border: 2px solid transparent;
-  }
-
-  .feedback-box.correct {
-    background: #F0FDF4;
-    border-color: #86EFAC;
-  }
-
-  .feedback-box.wrong {
-    background: #FEF2F2;
-    border-color: #FCA5A5;
-  }
-
-  .feedback-title {
-    margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: 900;
-  }
-
-  .feedback-note {
-    background: #fff;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13px;
-    color: #3F3F46;
-    margin-top: 10px;
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-
-  .btn-next {
-    width: 100%;
-    margin-top: 14px;
-    background: #18181B;
-    color: #fff;
-    border: none;
-    padding: 14px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 900;
-  }
-
-  /* ==================== 結算畫面 ==================== */
-  .rank-banner {
-    background: linear-gradient(135deg, var(--kmb-red) 0%, #880E4F 100%);
-    color: #fff;
-    border-radius: var(--radius-md);
-    padding: 24px 18px;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .stat-card {
-    background: #FAFAFA;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 14px 8px;
-    text-align: center;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 700;
-  }
-
-  .stat-val {
-    font-size: 26px;
-    font-weight: 900;
-    margin-top: 2px;
-  }
-
-  .wrong-review-list {
-    text-align: left;
-    background: #FEF2F2;
-    border: 1px solid #FECACA;
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 20px;
-  }
-
-  .wrong-item {
-    padding: 8px 0;
-    border-bottom: 1px solid #FEE2E2;
-    font-size: 13px;
-  }
-
-  .wrong-item:last-child {
-    border-bottom: none;
-  }
-
-  /* ==================== 路線溫習表 ==================== */
-  .filter-bar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  @media (min-width: 720px) {
-    .filter-bar {
-      grid-template-columns: 2fr 1fr 1fr;
-    }
-  }
-
-  .form-control {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid #D4D4D8;
-    font-size: 14px;
-    background: #FAFAFA;
-    color: var(--text-main);
-  }
-
-  .form-control:focus {
-    outline: none;
-    border-color: var(--kmb-red);
-    background: #fff;
-  }
-
-  .directory-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  @media (min-width: 720px) {
-    .directory-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .route-card {
-    background: #FAFAFA;
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .route-card-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .route-badge-lg {
-    background: #18181B;
-    color: var(--ctb-yellow);
-    font-size: 20px;
-    font-weight: 900;
-    padding: 8px 12px;
-    border-radius: 12px;
-    min-width: 68px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-
-  .route-card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid #E4E4E7;
-    font-size: 12px;
-  }
-
-  /* ==================== 自訂題庫管理與 Undo/Redo ==================== */
-  .manage-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .manage-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn-tool {
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    border: 1px solid #D4D4D8;
-    background: #F4F4F5;
-    color: #27272A;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .btn-tool:hover:not(:disabled) {
-    background: #E4E4E7;
-  }
-
-  .btn-tool-amber {
-    background: var(--ctb-yellow);
-    border-color: #F59E0B;
-    color: #18181B;
-  }
-
-  .btn-tool-dark {
-    background: #18181B;
-    border-color: #18181B;
-    color: #fff;
-  }
-
-  .btn-tool-danger {
-    background: #FEF2F2;
-    border-color: #FECACA;
-    color: #B91C1C;
-  }
-
-  .manage-layout {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  @media (min-width: 860px) {
-    .manage-layout {
-      grid-template-columns: 5fr 7fr;
-      align-items: start;
-    }
-  }
-
-  /* 編輯區正上方的 Undo / Redo 工具列 */
-  .editor-history-bar {
-    background: #F4F4F5;
-    border: 1px solid #D4D4D8;
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .history-btns {
-    display: flex;
-    gap: 8px;
-  }
-
-  .btn-history {
-    background: #fff;
-    border: 1px solid #A1A1AA;
-    color: #18181B;
-    font-size: 12px;
-    font-weight: 900;
-    padding: 7px 12px;
-    border-radius: 9px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-  }
-
-  .btn-history:hover:not(:disabled) {
-    background: #EFF6FF;
-    border-color: #2563EB;
-  }
-
-  .form-group {
-    margin-bottom: 12px;
-  }
-
-  .form-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 800;
-    color: #3F3F46;
-    margin-bottom: 4px;
-  }
-
-  .form-row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .manage-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-height: 680px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
-
-  .manage-item {
-    background: #FAFAFA;
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 12px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .manage-item-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    flex: 1;
-    min-width: 210px;
-  }
-
-  .manage-item-actions {
-    display: flex;
-    gap: 6px;
-  }
-
-  /* ==================== 分享彈窗 Modal ==================== */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.72);
-    z-index: 500;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal-box {
-    background: #fff;
-    border-radius: 22px;
-    max-width: 520px;
-    width: 100%;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .modal-header {
-    background: var(--kmb-red);
-    color: #fff;
-    padding: 16px 20px;
-    border-bottom: 4px solid var(--ctb-yellow);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .modal-body {
-    padding: 20px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .modal-close {
-    background: rgba(0,0,0,0.2);
-    border: none;
-    color: #fff;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 16px;
-    font-weight: 900;
-  }
-
-  .code-box {
-    background: #18181B;
-    color: #fff;
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-
-  .code-textarea {
-    width: 100%;
-    background: #27272A;
-    color: #E4E4E7;
-    border: 1px solid #3F3F46;
-    border-radius: 8px;
-    padding: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    resize: none;
-    margin-top: 6px;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .footer {
-    text-align: center;
-    padding: 18px 16px;
-    font-size: 12px;
-    color: #71717A;
-    border-top: 1px solid var(--border-color);
-    background: #fff;
-  }
+    display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+    border-radius: 12px; border: 2px solid var(--bdr); background: #fff; text-align: left;
+  }
+  .mode-btn.selected { border-color: var(--ctb); background: #fffbeb; }
+  .mode-btn.selected.way-m { border-color: var(--way); background: var(--way-l); }
+
+  .way-sub {
+    background: var(--way-l); border: 1px solid #bfdbfe; border-radius: 11px;
+    padding: 9px 12px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .way-card { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #93c5fd; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .way-chip { background: #fff; border: 1px solid #93c5fd; color: #1e3a8a; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; display: inline-block; margin: 2px; }
+
+  /* 通用按鈕 */
+  .btn-p { background: var(--kmb); color: #fff; border: none; padding: 13px 16px; border-radius: 12px; font-size: 15px; font-weight: 900; box-shadow: 0 3px 0 var(--kmb-d); }
+  .btn-d { background: #27272a; color: #fff; border: none; padding: 13px 16px; border-radius: 12px; font-size: 14px; font-weight: 800; }
+  .btn-t {
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    border: 1px solid #d4d4d8; background: #f4f4f5; color: #27272a;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-ta { background: var(--ctb-a); border-color: var(--ctb); color: #18181b; }
+  .btn-tb { background: var(--way); border-color: #1e40af; color: #fff; }
+  .btn-td { background: #18181b; border-color: #18181b; color: #fff; }
+  .btn-tr { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+  .btn-save { background: #16a34a; border-color: #15803d; color: #fff; }
+  .btn-note { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+
+  /* 測驗電子報站牌與選項 */
+  .led { background: #18181b; border: 4px solid #3f3f46; border-radius: 16px; padding: 16px; margin-bottom: 14px; text-align: center; }
+  .led-in { background: #09090b; border: 1px solid #27272a; border-radius: 11px; padding: 18px 12px; }
+  .led-txt { color: #ff9800; font-size: 20px; font-weight: 900; text-shadow: 0 0 10px rgba(255,152,0,0.45); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .ch-btn { background: #fff; border: 2px solid var(--bdr); border-radius: 12px; padding: 14px 8px; text-align: center; }
+  .ch-btn:hover:not(:disabled) { border-color: var(--kmb); background: var(--kmb-l); }
+  .ch-btn .r-no { display: block; font-size: 24px; font-weight: 900; }
+  .ch-btn.ok { background: var(--ok); border-color: #15803d; color: #fff; }
+  .ch-btn.bad { background: var(--bad); border-color: #b91c1c; color: #fff; }
+
+  .fb { border-radius: 13px; padding: 14px; margin-bottom: 12px; border: 2px solid transparent; }
+  .fb.ok { background: var(--ok-l); border-color: #86efac; }
+  .fb.bad { background: var(--bad-l); border-color: #fca5a5; }
+
+  /* 路線表卡片與巴士號碼牌徽章 */
+  .ref-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+  .ref-chip { display: inline-flex; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; overflow: hidden; font-size: 12px; font-weight: 800; margin: 2px; }
+  .ref-chip a { color: #1d4ed8; text-decoration: none; padding: 4px 9px; }
+  .ref-chip button { border: none; border-left: 1px solid #e2e8f0; background: #f1f5f9; color: #64748b; padding: 4px 7px; font-weight: 900; }
+
+  .batch-bar { background: #fef2f2; border: 2px solid #fca5a5; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .dir-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+  @media (min-width: 720px) { .dir-grid { grid-template-columns: 1fr 1fr; } }
+  .rcard {
+    background: #fafafa; border: 1px solid var(--bdr); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .rcard.picked { border: 2px solid var(--bad); background: #fff1f2; }
+  .rbadge {
+    background: #18181b; color: var(--ctb-a); font-size: 18px; font-weight: 900;
+    padding: 6px 10px; border-radius: 10px; min-width: 64px; text-align: center; flex-shrink: 0;
+  }
+  .rbadge.op-kmb { background: var(--kmb); color: #fff; }
+  .rbadge.op-ctb { background: var(--ctb-a); color: #18181b; }
+  .rbadge.op-jnt { background: #1d4ed8; color: #fff; }
+
+  .unote-box { background: #fefce8; border: 1px solid #fde047; color: #713f12; border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; margin-top: 6px; }
+  .ext-a { display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 7px; padding: 3px 8px; font-size: 12px; font-weight: 800; text-decoration: none; }
+
+  /* 表單與自訂題庫管理 */
+  .inp { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #d4d4d8; font-size: 14px; background: #fafafa; }
+  .inp:focus { outline: none; border-color: var(--kmb); background: #fff; }
+  .m-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 860px) { .m-grid { grid-template-columns: 5fr 7fr; align-items: start; } }
+  .hist-bar { background: #f4f4f5; border: 1px solid #d4d4d8; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .m-list { display: flex; flex-direction: column; gap: 8px; max-height: 680px; overflow-y: auto; }
+  .m-item { background: #fafafa; border: 1px solid var(--bdr); border-radius: 11px; padding: 10px 11px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .m-item.picked { border: 2px solid var(--bad); background: #fff1f2; }
+
+  /* Modal 彈出視窗 */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 500; display: none; align-items: center; justify-content: center; padding: 14px; }
+  .modal.open { display: flex; }
+  .m-card { background: #fff; border-radius: 16px; max-width: 490px; width: 100%; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+  .m-head { background: var(--kmb); color: #fff; padding: 13px 16px; border-bottom: 4px solid var(--ctb-a); display: flex; align-items: center; justify-content: space-between; }
+  .m-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 82vh; overflow-y: auto; }
+  .foot { text-align: center; padding: 15px; font-size: 12px; color: #71717a; border-top: 1px solid var(--bdr); background: #fff; }
 </style>
 </head>
 <body>
 
-  <!-- ==================== 頂部導覽列 ==================== -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <div class="brand" id="brand-home-btn" role="button" tabindex="0">
-        <div class="brand-icon">🚌</div>
-        <div>
-          <div class="brand-title-row">
-            <h1 class="brand-title">龍翔道巴士路線通</h1>
-            <span class="led-badge">LUNG CHEUNG RD</span>
-          </div>
-          <p class="brand-sub">龍翔道全日及半全日巴士路線挑戰 · 支援題庫分享與復原</p>
-        </div>
-      </div>
-
-      <div class="nav-actions">
-        <nav class="nav-tabs" aria-label="主導覽選單">
-          <button type="button" class="nav-tab active" data-tab="quiz">🚌 路線大挑戰</button>
-          <button type="button" class="nav-tab" data-tab="directory">📋 龍翔道路線表</button>
-          <button type="button" class="nav-tab" data-tab="manage">⚙️ 自訂題庫 <span class="tab-badge" id="nav-total-count">0</span></button>
-        </nav>
-        <button type="button" class="btn-share-nav" id="open-share-btn">🔗 分享遊戲</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 收到分享題庫橫幅 ==================== -->
-  <div class="shared-banner hidden" id="shared-deck-banner">
-    <div class="shared-banner-inner">
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand" data-action="go-home">
+      <div class="brand-ic">🚌</div>
       <div>
-        <strong style="color:#FBC02D;">🎁 偵測到朋友分享的題庫連結！</strong>
-        <span id="shared-deck-info">包含自訂路線題目，是否立即載入挑戰？</span>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-tool btn-tool-amber" id="apply-shared-btn">載入朋友題庫</button>
-        <button type="button" class="btn-tool" id="dismiss-shared-btn">略過</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:17px;font-weight:900;">龍翔道及竹園巴士路線通</strong>
+          <span class="led-tag">WONG TAI SIN · CHUK YUEN</span>
+        </div>
+        <div style="font-size:11px;color:#fecdd3;">黃大仙 · 龍翔道 · 竹園｜雙方向＋自由備注＋批量管理</div>
       </div>
     </div>
+    <div class="nav-act">
+      <nav class="tabs">
+        <button type="button" class="tab active" data-action="tab" data-tab="quiz">🚌 路線大挑戰</button>
+        <button type="button" class="tab" data-action="tab" data-tab="directory">📋 龍翔道及竹園路線表</button>
+        <button type="button" class="tab" data-action="tab" data-tab="manage">⚙️ 自訂題庫 <span class="cnt-pill" id="nav-cnt">40</span></button>
+      </nav>
+      <button type="button" class="btn-t btn-save" data-action="save-now" style="padding:8px 11px;border-radius:11px;">💾 儲存題庫</button>
+      <button type="button" class="btn-sh" data-action="open-share">🔗 分享遊戲</button>
+    </div>
   </div>
+</header>
 
-  <!-- ==================== 全域提示 Toast ==================== -->
-  <div class="toast" id="toast-banner" role="status" aria-live="polite">
-    <span id="toast-text">操作完成</span>
+<div class="sh-bar hidden" id="sh-bar">
+  <div class="sh-bar-in">
+    <div><strong style="color:#fbbf24;">🎁 收到朋友分享的黃大仙／龍翔道題庫！</strong> <span id="sh-bar-txt"></span></div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn-t btn-ta" data-action="apply-url-share">載入題庫</button>
+      <button type="button" class="btn-t" data-action="skip-url-share">略過</button>
+    </div>
   </div>
+</div>
 
-  <!-- ==================== 主內容區 ==================== -->
-  <main class="container">
+<div class="toast" id="toast"></div>
 
-    <!-- ==========================================================
-         分頁 1：路線大挑戰 (Quiz)
-    ========================================================== -->
-    <section class="view-section active quiz-wrapper" id="view-quiz">
-
-      <!-- 1A. 遊戲設定大廳 -->
-      <div class="card" id="quiz-setup">
-        <div class="pill-row">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <span class="pill pill-kmb">KMB 九巴</span>
-            <span class="pill pill-ctb">CTB 城巴</span>
-            <span class="pill pill-gray">彩虹・鑽石山・黃大仙・樂富・畢架山</span>
-          </div>
-          <span style="font-size:12px; color:#71717A; font-weight:700;">僅限全日及半全日線（不含純繁時及 N 線）</span>
+<main class="wrap">
+  <!-- 1. 路線大挑戰 -->
+  <section class="tab-panel active qbox" id="view-quiz">
+    <div class="card" id="q-lobby">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--bdr);">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+          <span class="pill p-kmb">KMB 九巴</span>
+          <span class="pill p-ctb">CTB 城巴</span>
+          <span class="pill p-jnt">九巴/城巴</span>
+          <span class="save-pill" id="lobby-save-st">✅ 已永久儲存</span>
         </div>
+        <span style="font-size:12px;color:#71717a;font-weight:700;">全日及半全日線</span>
+      </div>
 
-        <h2 class="section-title">龍翔道巴士路線大挑戰</h2>
-        <p class="section-desc">涵蓋全段<strong>龍翔道</strong>所有全日及半全日巴士路線，考驗你嘅認路實力！</p>
+      <h2 style="margin:0 0 4px;font-size:22px;font-weight:900;text-align:center;">龍翔道及竹園巴士路線大挑戰</h2>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--mut);text-align:center;">涵蓋全段龍翔道（黃大仙、鑽石山、彩虹、畢架山）及竹園邨／翠竹花園主力路線，支援雙方向與 10 分鐘步程問路推介！</p>
 
-        <div class="step-label"><span class="step-num">1</span> 選擇目的地方向：</div>
-        <div class="category-grid" id="category-selector">
-          <button type="button" class="cat-btn selected" data-cat="all">
-            <span>📚 全部龍翔道路線</span>
-            <span class="cat-count" id="count-all">0</span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="nte">
-            <span>⛰️ 新界東（沙田／大埔／北區）</span>
-            <span class="cat-count" id="count-nte">0</span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="ntw">
-            <span>🌉 新界西（荃葵青／屯元天）</span>
-            <span class="cat-count" id="count-ntw">0</span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="kln">
-            <span>🏙️ 九龍區內／將軍澳／西貢</span>
-            <span class="cat-count" id="count-kln">0</span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="xh">
-            <span>⛴️ 過海隧道線（紅隧／東隧）</span>
-            <span class="cat-count" id="count-xh">0</span>
-          </button>
-          <button type="button" class="cat-btn" data-cat="air">
-            <span>✈️ 機場及大嶼山（A/E線）</span>
-            <span class="cat-count" id="count-air">0</span>
-          </button>
-        </div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:6px;">① 選擇目的地方向或竹園專區（自動匹配主方向或第二方向）：</div>
+      <div class="cat-grid">
+        <button type="button" class="cat-btn selected" data-action="pick-cat" data-cat="all"><span>📚 全部龍翔道及竹園路線</span><span class="cat-num" id="c-all">40</span></button>
+        <button type="button" class="cat-btn" data-action="pick-cat" data-cat="nt_east"><span>⛰️ 新界東（沙田／大埔／北區）</span><span class="cat-num" id="c-nte">9</span></button>
+        <button type="button" class="cat-btn" data-action="pick-cat" data-cat="nt_west"><span>🌉 新界西（荃葵青／屯元天）</span><span class="cat-num" id="c-ntw">17</span></button>
+        <button type="button" class="cat-btn" data-action="pick-cat" data-cat="kln_tko"><span>🏙️ 九龍區內／竹園／將軍澳</span><span class="cat-num" id="c-kln">16</span></button>
+        <button type="button" class="cat-btn" data-action="pick-cat" data-cat="cross_harbour"><span>⛴️ 過海隧道線（紅隧／東隧）</span><span class="cat-num" id="c-cht">2</span></button>
+        <button type="button" class="cat-btn" data-action="pick-cat" data-cat="airport"><span>✈️ 機場及大嶼山（A/E線）</span><span class="cat-num" id="c-air">5</span></button>
+        <button type="button" class="cat-btn cy-b" data-action="pick-cat" data-cat="chuk_yuen" style="grid-column:1/-1;"><span>🏘️ 竹園邨／翠竹花園全日路線專區（1, 2B, 7M, 11C, 11K, 103, 211）</span><span class="cat-num" id="c-cy">7</span></button>
+      </div>
 
-        <div class="step-label"><span class="step-num">2</span> 選擇作答模式：</div>
-        <div class="mode-grid" id="mode-selector">
-          <button type="button" class="mode-btn selected" data-mode="choice">
-            <div class="mode-icon">🔘</div>
-            <div>
-              <div class="mode-title">普通乘客（四選一）</div>
-              <div class="mode-sub">提供四個巴士號碼選項，輕鬆考驗記憶。</div>
-            </div>
-          </button>
-          <button type="button" class="mode-btn" data-mode="input">
-            <div class="mode-icon">⌨️</div>
-            <div>
-              <div class="mode-title">資深巴迷（直接輸入車號）</div>
-              <div class="mode-sub">無提示直接輸入！支援多線同時正確（如 290/290A）。</div>
-            </div>
-          </button>
-        </div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:6px;">② 選擇作答模式：</div>
+      <div class="mode-grid">
+        <button type="button" class="mode-btn selected" data-action="pick-mode" data-mode="mc">
+          <div style="font-size:20px;">🔘</div>
+          <div><div style="font-weight:900;font-size:14px;">普通乘客（四選一）</div><div style="font-size:12px;color:var(--mut);">提供四個巴士號碼選項，輕鬆考驗方向記憶。</div></div>
+        </button>
+        <button type="button" class="mode-btn" data-action="pick-mode" data-mode="input">
+          <div style="font-size:20px;">⌨️</div>
+          <div><div style="font-weight:900;font-size:14px;">資深巴迷（直接輸入車號）</div><div style="font-size:12px;color:var(--mut);">無提示直接輸入！支援多線同時正確（如 33/33B）。</div></div>
+        </button>
+        <button type="button" class="mode-btn way-m" data-action="pick-mode" data-mode="wayfinder">
+          <div style="font-size:20px;">🧭</div>
+          <div><div style="font-weight:900;font-size:14px;color:#1e40af;">乘客問路實戰（10分鐘步程直達推介）</div><div style="font-size:12px;color:var(--mut);">幫乘客推介「一程直達、落車行10分鐘內到達」嘅巴士線！</div></div>
+        </button>
+      </div>
 
-        <div class="start-actions">
-          <button type="button" class="btn-primary" id="start-quiz-10-btn">嘟！拍八達通開車（隨機 10 題）→</button>
-          <button type="button" class="btn-secondary" id="start-quiz-all-btn">挑戰該區全部題目</button>
+      <div class="way-sub hidden" id="way-sub">
+        <span style="font-size:12px;font-weight:800;color:#1e3a8a;">🧭 問路實戰作答形式（共 <strong>20</strong> 題情境）：</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-t btn-tb" data-action="way-style" data-style="mc" id="w-mc">🔘 四選一推介</button>
+          <button type="button" class="btn-t" data-action="way-style" data-style="input" id="w-in">⌨️ 直接輸入車號</button>
         </div>
       </div>
 
-      <!-- 1B. 答題進行中 -->
-      <div class="hidden" id="quiz-play">
-        <div class="quiz-topbar">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-quit" id="quit-quiz-btn">← 退出</button>
-            <span class="pill" style="background:#18181B; color:#FBC02D;">第 <span id="q-index">1</span> / <span id="q-total">10</span> 站</span>
-            <span class="pill pill-green" id="q-service-pill">全日服務</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:12px;">
-            <span class="pill pill-amber hidden" id="streak-pill">🔥 <span id="streak-num">0</span> 連勝</span>
-            <div style="text-align:right;">
-              <div style="font-size:11px; color:#71717A; font-weight:700;">得分</div>
-              <div style="font-size:20px; font-weight:900; color:var(--kmb-red); line-height:1.1;" id="score-num">0</div>
-            </div>
-          </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-p" style="flex:2;" data-action="start-quiz" data-all="0">嘟！拍八達通開車（隨機 10 題）→</button>
+        <button type="button" class="btn-d" style="flex:1;" data-action="start-quiz" data-all="1">挑戰該區全部題目</button>
+      </div>
+    </div>
+
+    <!-- 測驗進行中 -->
+    <div class="hidden" id="q-run">
+      <div style="background:#fff;border:1px solid var(--bdr);border-radius:13px;padding:10px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn-t" data-action="quit-quiz">← 退出</button>
+          <span class="pill" style="background:#18181b;color:#fbbf24;">第 <span id="q-cur">1</span> / <span id="q-tot">10</span> 站</span>
+          <span class="pill p-grn" id="q-svc">全日服務</span>
         </div>
-
-        <div class="led-board">
-          <div class="led-header">
-            <span>🟢 LUNG CHEUNG RD 電子報站牌</span>
-            <span class="pill" style="background:#27272A; color:#FCD34D;" id="q-operator">九巴</span>
-          </div>
-          <div style="font-size:12px; color:#A1A1AA; margin-bottom:10px;">請根據以下龍翔道乘車起訖點，選出或輸入對應巴士路線：</div>
-          <div class="led-screen">
-            <div class="led-prompt" id="q-prompt">黃大仙 / 龍翔道 ↔ 沙田（瀝源）</div>
-            <div class="led-sub" id="q-cat-label">方向：新界東（沙田／大埔／北區）</div>
-          </div>
-        </div>
-
-        <!-- 四選一選項區 -->
-        <div class="choices-grid" id="choices-container"></div>
-
-        <!-- 直接輸入車號區 -->
-        <div class="input-box-card hidden" id="input-container">
-          <label for="answer-text-input" class="form-label">請輸入巴士路線編號（支援英文尾碼，例如 89D、290A、E22A）：</label>
-          <div class="input-row">
-            <input type="text" id="answer-text-input" class="route-text-input" placeholder="例如：89" autocomplete="off">
-            <button type="button" class="btn-primary" style="flex:0 0 auto; padding:12px 24px;" id="submit-text-btn">提交</button>
-          </div>
-        </div>
-
-        <!-- 即時解答回饋 -->
-        <div class="feedback-box hidden" id="feedback-box">
-          <h3 class="feedback-title" id="feedback-heading">答啱咗！</h3>
-          <div id="feedback-detail" style="font-size:14px; font-weight:700;"></div>
-          <div class="feedback-note">
-            <strong style="color:#B45309;">ℹ️ 龍翔道途經路段與簡介：</strong>
-            <span id="feedback-note-text"></span>
-          </div>
-          <button type="button" class="btn-next" id="next-question-btn">下一站 →</button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span class="pill p-amb hidden" id="q-st-box">🔥 <span id="q-st">0</span> 連勝</span>
+          <strong style="font-size:17px;color:var(--kmb);"><span id="q-sc">0</span> 分</strong>
         </div>
       </div>
 
-      <!-- 1C. 結算畫面 -->
-      <div class="card hidden" id="quiz-result">
-        <div style="text-align:center;">
-          <span class="pill pill-amber" style="margin-bottom:10px;">終點站已到 • 多謝乘搭</span>
-          <h2 class="section-title">龍翔道路線挑戰成績單</h2>
-          <p class="section-desc" style="margin-bottom:16px;">測試完成！可以分享戰績與題庫俾朋友一齊挑戰：</p>
+      <div class="led" id="led-box">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#a1a1aa;margin-bottom:8px;">
+          <span>🟢 電子報站牌</span>
+          <span class="pill" style="background:#27272a;color:#fde047;" id="q-op">九巴</span>
         </div>
-
-        <div class="rank-banner">
-          <div style="font-size:12px; letter-spacing:1px; color:#FFCDD2; font-weight:800;">獲得稱號</div>
-          <div style="font-size:28px; font-weight:900; color:#FDE047; margin:4px 0;" id="result-rank">🏆 龍翔道車神</div>
-          <div style="font-size:13px; color:#FFEBEE;" id="result-rank-desc">全段龍翔道嘅巴士線你都瞭如指掌！</div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">總得分</div>
-            <div class="stat-val" style="color:var(--kmb-red);" id="res-score">0</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">答對題數</div>
-            <div class="stat-val" id="res-accuracy">0/10</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">最高連勝</div>
-            <div class="stat-val" style="color:#D97706;" id="res-best-streak">0</div>
-          </div>
-        </div>
-
-        <div class="wrong-review-list hidden" id="wrong-review-box">
-          <div style="font-weight:900; color:#991B1B; margin-bottom:6px; font-size:14px;">❌ 答錯題目重溫：</div>
-          <div id="wrong-review-items"></div>
-        </div>
-
-        <div class="start-actions">
-          <button type="button" class="btn-tool btn-tool-amber" style="flex:1; justify-content:center; padding:15px; font-size:15px; border-radius:14px;" id="share-result-btn">🔗 分享戰績與題庫</button>
-          <button type="button" class="btn-primary" style="flex:1;" id="replay-btn">🔄 再玩一局</button>
-          <button type="button" class="btn-secondary" style="flex:1;" id="back-lobby-btn">返回大廳</button>
+        <div class="led-in">
+          <div class="led-txt" id="q-txt">載入中...</div>
+          <div style="color:#d4d4d8;font-size:12px;margin-top:6px;" id="q-cat-txt"></div>
         </div>
       </div>
 
-    </section>
-
-    <!-- ==========================================================
-         分頁 2：龍翔道路線表 (Reference Directory)
-    ========================================================== -->
-    <section class="view-section" id="view-directory">
-      <div class="card">
-        <div class="manage-header" style="border-bottom:1px solid var(--border-color); padding-bottom:14px;">
-          <div>
-            <h2 style="margin:0; font-size:22px; font-weight:900;">📋 龍翔道全日及半全日路線表</h2>
-            <p style="margin:4px 0 0; font-size:13px; color:var(--text-muted);">收錄全段龍翔道（彩虹、鑽石山、黃大仙、樂富至畢架山／呈祥道連接段）恆常路線</p>
-          </div>
-          <button type="button" class="btn-tool btn-tool-amber" id="dir-goto-manage-btn">➕ 新增 / 修改路線</button>
+      <div class="way-card hidden" id="way-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="pill p-blue">🧭 乘客問路實戰推介</span>
+          <span style="font-size:12px;font-weight:800;color:#1e40af;" id="way-cat"></span>
         </div>
-
-        <div class="filter-bar">
-          <input type="text" id="dir-search-input" class="form-control" placeholder="🔍 搜尋路線編號、總站、地區或備註（如：89、290A、沙田、機場...）">
-          <select id="dir-cat-select" class="form-control">
-            <option value="all">全部方向（龍翔道全線）</option>
-            <option value="nte">新界東（沙田／大埔／北區）</option>
-            <option value="ntw">新界西（荃葵青／屯元天）</option>
-            <option value="kln">九龍區內／將軍澳／西貢</option>
-            <option value="xh">過海隧道線（紅隧／東隧）</option>
-            <option value="air">機場及大嶼山（A/E線）</option>
-          </select>
-          <select id="dir-service-select" class="form-control">
-            <option value="all">全部服務時段</option>
-            <option value="全日服務">只看全日服務</option>
-            <option value="半全日服務">只看半全日服務</option>
-          </select>
+        <div style="margin-bottom:8px;">
+          <span class="way-chip">📍 上車：<strong id="way-from"></strong></span>
+          <span class="way-chip">🎯 目的地：<strong id="way-to"></strong></span>
+          <span class="way-chip">🚶 10分鐘步程內 · 一程直達</span>
         </div>
-
-        <div class="directory-grid" id="directory-grid"></div>
+        <div style="font-size:16px;font-weight:900;color:#0f172a;background:#fff;padding:11px 13px;border-radius:11px;border:1px solid #bfdbfe;" id="way-q"></div>
       </div>
-    </section>
 
-    <!-- ==========================================================
-         分頁 3：自訂題庫管理與 Undo / Redo (Editor)
-    ========================================================== -->
-    <section class="view-section" id="view-manage">
-      <div class="card" style="margin-bottom:20px;">
-        <div class="manage-header" style="margin-bottom:0;">
-          <div>
-            <h2 style="margin:0; font-size:22px; font-weight:900;">⚙️ 自訂題庫與答案管理</h2>
-            <p style="margin:4px 0 0; font-size:13px; color:var(--text-muted);">
-              目前共有 <strong style="color:var(--kmb-red);" id="manage-total-count">0</strong> 條題目（預設 <span id="manage-default-count">0</span> 條 + 自訂 <span id="manage-custom-count">0</span> 條）
-            </p>
-          </div>
-          <div class="manage-tools">
-            <button type="button" class="btn-tool btn-tool-amber" id="manage-share-btn">🔗 分享題庫</button>
-            <button type="button" class="btn-tool btn-tool-dark" id="export-json-btn">⬇️ 匯出 JSON</button>
-            <label class="btn-tool" style="cursor:pointer;">
-              ⬆️ 匯入 JSON
-              <input type="file" id="import-json-file" accept=".json" class="hidden">
-            </label>
-            <button type="button" class="btn-tool btn-tool-danger" id="reset-db-prompt-btn">♻️ 還原預設題庫</button>
-          </div>
-        </div>
+      <div class="choices" id="mc-box"></div>
 
-        <!-- 還原預設確認列（取代 confirm 彈窗） -->
-        <div class="hidden" id="reset-confirm-bar" style="margin-top:14px; padding:12px 14px; background:#FEF2F2; border:2px solid #FCA5A5; border-radius:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <span style="font-size:13px; font-weight:800; color:#991B1B;">⚠️ 確定要將題庫還原為初始的龍翔道全線預設題庫嗎？（還原後仍可按 Undo 復原）</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-tool" style="background:var(--danger); color:#fff; border-color:var(--danger);" id="reset-db-confirm-btn">確定還原</button>
-            <button type="button" class="btn-tool" id="reset-db-cancel-btn">取消</button>
-          </div>
+      <div class="card hidden" id="in-box" style="margin-bottom:12px;">
+        <label style="font-size:13px;font-weight:800;display:block;margin-bottom:6px;">輸入推介／正確的直達巴士路線編號（如 89、290A、A28）：</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="txt-ans" class="inp" style="font-size:21px;font-weight:900;text-align:center;text-transform:uppercase;" placeholder="例如：290">
+          <button type="button" class="btn-p" data-action="submit-input">提交</button>
         </div>
       </div>
 
-      <div class="manage-layout">
-        <!-- 左側：新增 / 編輯題目表單 -->
-        <div class="card" id="editor-card">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-            <h3 style="margin:0; font-size:18px; font-weight:900;" id="editor-heading">➕ 新增／編輯題目</h3>
-            <button type="button" class="btn-tool hidden" id="cancel-edit-btn">取消編輯</button>
-          </div>
-
-          <!-- 編輯內容正上方：醒目的 Undo / Redo 工具列 -->
-          <div class="editor-history-bar" aria-label="編輯歷史復原與重做工具列">
-            <div style="font-size:12px; font-weight:800; color:#3F3F46;">
-              🕒 可復原：<strong id="undo-steps-text">0</strong> 步 ｜ 可重做：<strong id="redo-steps-text">0</strong> 步
-            </div>
-            <div class="history-btns">
-              <button type="button" class="btn-history" id="editor-undo-btn" disabled title="復原上一步 (Ctrl+Z)">↩️ Undo (復原)</button>
-              <button type="button" class="btn-history" id="editor-redo-btn" disabled title="重做下一步 (Ctrl+Y)">↪️ Redo (重做)</button>
-            </div>
-          </div>
-
-          <form id="question-editor-form">
-            <input type="hidden" id="edit-question-id" value="">
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="field-category">目的地方向</label>
-                <select id="field-category" class="form-control">
-                  <option value="nte">新界東（沙田／大埔／北區）</option>
-                  <option value="ntw">新界西（荃葵青／屯元天）</option>
-                  <option value="kln">九龍區內／將軍澳／西貢</option>
-                  <option value="xh">過海隧道線（紅隧／東隧）</option>
-                  <option value="air">機場及大嶼山（A/E線）</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="field-service">服務性質</label>
-                <select id="field-service" class="form-control">
-                  <option value="全日服務">全日服務</option>
-                  <option value="半全日服務">半全日服務</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="field-question">問題描述 *</label>
-              <input type="text" id="field-question" class="form-control" required placeholder="例如：黃大仙 / 龍翔道 ↔ 沙田（瀝源）">
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="field-answer">標準路線編號 *</label>
-                <input type="text" id="field-answer" class="form-control" required placeholder="例如：89" style="font-weight:900; text-transform:uppercase;">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="field-acceptable">可接受答案 (逗號或 / 分隔)</label>
-                <input type="text" id="field-acceptable" class="form-control" placeholder="例如：89, 89B" style="text-transform:uppercase;">
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="field-operator">營辦商</label>
-                <select id="field-operator" class="form-control">
-                  <option value="九巴">九巴</option>
-                  <option value="城巴">城巴</option>
-                  <option value="九巴 / 城巴">九巴 / 城巴</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="field-termini">官方總站</label>
-                <input type="text" id="field-termini" class="form-control" placeholder="例如：瀝源 ↔ 觀塘站">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="field-note">龍翔道途經路段與備註</label>
-              <textarea id="field-note" class="form-control" rows="2" placeholder="輸入龍翔道車站、途經隧道或服務備註..."></textarea>
-            </div>
-
-            <div style="display:flex; gap:8px; margin-top:14px;">
-              <button type="submit" class="btn-primary" style="flex:2; padding:13px;" id="save-question-btn">💾 儲存題目</button>
-              <button type="button" class="btn-tool" style="flex:1; justify-content:center; padding:13px;" id="clear-form-btn">清空表單</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- 右側：現有題庫列表 -->
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
-            <h3 style="margin:0; font-size:18px; font-weight:900;">現有題庫列表</h3>
-            <input type="text" id="manage-search-input" class="form-control" style="max-width:240px;" placeholder="🔍 篩選題目或路線號...">
-          </div>
-          <div class="manage-list" id="manage-list"></div>
-        </div>
+      <div class="fb hidden" id="fb-box">
+        <h3 style="margin:0 0 5px;font-size:17px;" id="fb-t"></h3>
+        <div id="fb-d" style="font-size:14px;font-weight:700;"></div>
+        <div class="hidden" id="fb-w" style="background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:800;margin-top:7px;"></div>
+        <div class="unote-box hidden" id="fb-un"></div>
+        <div style="background:#fff;padding:9px;border-radius:8px;font-size:13px;margin-top:7px;border:1px solid rgba(0,0,0,0.06);" id="fb-n"></div>
+        <button type="button" class="btn-d" style="width:100%;margin-top:10px;" data-action="next-q" id="btn-next">下一站 →</button>
       </div>
-    </section>
+    </div>
 
-  </main>
-
-  <!-- ==================== 分享遊戲彈窗 Modal ==================== -->
-  <div class="modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
-    <div class="modal-box">
-      <div class="modal-header">
-        <strong style="font-size:17px;" id="share-modal-title">🔗 分享《龍翔道巴士路線通》</strong>
-        <button type="button" class="modal-close" id="close-share-modal-btn" aria-label="關閉">✕</button>
+    <!-- 結算 -->
+    <div class="card hidden" id="q-end" style="text-align:center;">
+      <span class="pill p-amb">終點站已到 • 多謝乘搭</span>
+      <h2 style="margin:6px 0;font-size:22px;font-weight:900;">黃大仙／龍翔道挑戰成績單</h2>
+      <div style="background:linear-gradient(135deg,var(--kmb),#880e4f);color:#fff;border-radius:13px;padding:16px;margin:12px 0;">
+        <div style="font-size:12px;color:#fecdd3;">獲得稱號</div>
+        <div style="font-size:24px;font-weight:900;color:#fde047;margin:3px 0;" id="r-rank">🏆 龍翔道及竹園活地圖車神</div>
+        <div style="font-size:13px;" id="r-desc"></div>
       </div>
-      <div class="modal-body">
-        <div style="background:#F4F4F5; padding:12px; border-radius:12px; display:flex; flex-direction:column; gap:8px;">
-          <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; cursor:pointer;">
-            <input type="checkbox" id="share-opt-deck" checked>
-            <span>包含目前完整題庫（含你新增或修改嘅題目）</span>
-          </label>
-          <label id="share-opt-score-row" class="hidden" style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; cursor:pointer;">
-            <input type="checkbox" id="share-opt-score" checked>
-            <span>包含最新挑戰戰績（<span id="share-score-preview">0 分</span>）</span>
-          </label>
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;">
+        <div style="background:#fafafa;border:1px solid var(--bdr);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--mut);">總得分</div><div style="font-size:22px;font-weight:900;color:var(--kmb);" id="r-sc">0</div></div>
+        <div style="background:#fafafa;border:1px solid var(--bdr);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--mut);">答對題數</div><div style="font-size:22px;font-weight:900;" id="r-acc">0/10</div></div>
+        <div style="background:#fafafa;border:1px solid var(--bdr);border-radius:11px;padding:10px;"><div style="font-size:12px;color:var(--mut);">最高連勝</div><div style="font-size:22px;font-weight:900;color:#d97706;" id="r-st">0</div></div>
+      </div>
+      <div class="hidden" id="w-box" style="text-align:left;background:#fef2f2;border:1px solid #fecaca;border-radius:11px;padding:10px;margin-bottom:14px;">
+        <strong style="color:#991b1b;font-size:13px;">❌ 答錯題目重溫：</strong>
+        <div id="w-list" style="font-size:13px;margin-top:5px;"></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-t btn-ta" style="flex:1;justify-content:center;padding:13px;font-size:14px;" data-action="open-share">🔗 分享戰績與題庫</button>
+        <button type="button" class="btn-p" style="flex:1;" data-action="start-quiz" data-all="0">🔄 再玩一局</button>
+        <button type="button" class="btn-d" style="flex:1;" data-action="quit-quiz">返回大廳</button>
+      </div>
+    </div>
+  </section>
 
+  <!-- 2. 龍翔道及竹園路線表 -->
+  <section class="tab-panel" id="view-directory">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--bdr);padding-bottom:10px;margin-bottom:12px;">
         <div>
-          <label class="form-label">1. 分享連結（#share= 格式）：</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="share-url-output" class="form-control" readonly style="font-family:monospace; font-size:12px;">
-            <button type="button" class="btn-tool btn-tool-dark" style="white-space:nowrap;" id="copy-share-url-btn">📋 複製分享連結</button>
+          <h2 style="margin:0;font-size:20px;font-weight:900;">📋 龍翔道及竹園全日／半全日巴士路線表</h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--mut);">顯示純粹來回方向、雙方向標籤，支援每條路線自由「📝 加備注／改備注」及「🔗 加連結」</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-t btn-tr" data-action="tog-batch-dir" id="dir-batch-tog">☑️ 批量勾選刪除</button>
+          <button type="button" class="btn-t" data-action="undo" id="dir-undo" disabled>↩️ Undo</button>
+          <button type="button" class="btn-t" data-action="redo" id="dir-redo" disabled>↪️ Redo</button>
+          <button type="button" class="btn-t btn-save" data-action="save-now">💾 儲存題庫</button>
+          <button type="button" class="btn-t btn-tb" data-action="copy-perm-link">🔗 產生永久保存連結</button>
+          <button type="button" class="btn-t btn-ta" data-action="tab" data-tab="manage">➕ 新增／修改路線</button>
+        </div>
+      </div>
+
+      <div id="sandbox-tip" class="hidden" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:8px 11px;border-radius:10px;font-size:12px;margin-bottom:10px;">
+        💡 <strong>提示：</strong> 喺 GitHub Pages 網站開啟時，按 <strong>「💾 儲存題庫」</strong> 或任何修改都會 100% 永久寫入瀏覽器；若在預覽視窗測試，亦可按 <strong>「🔗 產生永久保存連結」</strong> 或 <strong>「⬇️ 下載 JSON」</strong> 備份。
+      </div>
+
+      <div class="batch-bar hidden" id="dir-batch-bar">
+        <span style="font-size:13px;font-weight:900;color:#991b1b;">☑️ 批量刪除模式：點擊下方路線卡片即可勾選（已選 <strong id="dir-sel-cnt">0</strong> 條）</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-t" data-action="batch-sel-all">全選目前顯示</button>
+          <button type="button" class="btn-t" data-action="batch-clr">取消全選</button>
+          <button type="button" class="btn-t" style="background:var(--bad);color:#fff;border-color:var(--bad);" data-action="batch-del" id="dir-batch-del-btn">🗑️ 刪除已勾選 (0 條)</button>
+          <button type="button" class="btn-t" data-action="tog-batch-dir">完成退出</button>
+        </div>
+      </div>
+
+      <div class="ref-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;">
+          <strong style="font-size:12px;">🔗 路線表常用參考連結：</strong>
+          <button type="button" class="btn-t btn-td" data-action="tog-ref-form">➕ 新增路線表連結</button>
+        </div>
+        <div id="ref-list"></div>
+        <div class="hidden" id="ref-form" style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1;">
+          <input type="text" id="ref-t" class="inp" placeholder="連結標題（如：九巴官網）">
+          <input type="url" id="ref-u" class="inp" placeholder="網址（如：https://www.kmb.hk）">
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-t btn-ta" data-action="save-ref-link">💾 儲存連結</button>
+            <button type="button" class="btn-t" data-action="tog-ref-form">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:14px;">
+        <input type="text" id="d-kw" class="inp" placeholder="🔍 搜尋路線編號、來回方向或自訂備注...">
+        <select id="d-cat" class="inp">
+          <option value="all">全部方向（龍翔道及竹園全線）</option>
+          <option value="chuk_yuen">🏘️ 竹園專區（1, 2B, 7M, 11C, 11K, 103, 211）</option>
+          <option value="nt_east">⛰️ 新界東（沙田／大埔／北區）</option>
+          <option value="nt_west">🌉 新界西（荃葵青／屯元天／290系／214）</option>
+          <option value="kln_tko">🏙️ 九龍區內／竹園／將軍澳（含 A28, E22A）</option>
+          <option value="cross_harbour">⛴️ 過海隧道線（紅隧／東隧）</option>
+          <option value="airport">✈️ 機場及大嶼山（A/E線）</option>
+        </select>
+        <select id="d-svc" class="inp">
+          <option value="all">全部服務時段</option>
+          <option value="全日服務">只看全日服務</option>
+          <option value="半全日服務">只看半全日服務</option>
+        </select>
+      </div>
+
+      <div class="dir-grid" id="dir-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. 自訂題庫 -->
+  <section class="tab-panel" id="view-manage">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <h2 style="margin:0;font-size:20px;font-weight:900;">⚙️ 黃大仙／龍翔道自訂題庫、備注與雙方向管理</h2>
+            <span class="save-pill" id="man-save-st">✅ 已永久儲存</span>
+          </div>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--mut);">目前共有 <strong style="color:var(--kmb);" id="m-tot">40</strong> 條路線（支援 GitHub Pages 永久儲存、Undo/Redo、產生保存連結及 JSON 匯出／匯入）</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn-t btn-save" data-action="save-now">💾 儲存題庫</button>
+          <button type="button" class="btn-t btn-tb" data-action="copy-perm-link">🔗 產生永久保存連結</button>
+          <button type="button" class="btn-t" data-action="copy-json-clip">📋 複製 JSON 備份</button>
+          <button type="button" class="btn-t" data-action="exp-json">⬇️ 下載 JSON</button>
+          <button type="button" class="btn-t" data-action="imp-json-click">📤 匯入 JSON</button>
+          <input type="file" id="imp-file" accept=".json,application/json" class="hidden">
+          <button type="button" class="btn-t btn-ta" data-action="open-share">🔗 分享題庫</button>
+          <button type="button" class="btn-t btn-tr" data-action="ask-reset">♻️ 還原預設</button>
+        </div>
+      </div>
+      <div class="hidden" id="rst-box" style="margin-top:10px;padding:9px 11px;background:#fef2f2;border:1px solid #fca5a5;border-radius:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="font-size:12px;font-weight:800;color:#991b1b;">⚠️ 確定還原為預設 40 條黃大仙／龍翔道及竹園路線？（還原後仍可按 Undo 復原）</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-t" style="background:var(--bad);color:#fff;border-color:var(--bad);" data-action="do-reset">確定還原</button>
+          <button type="button" class="btn-t" data-action="cancel-reset">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-grid">
+      <div class="card" id="ed-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:16px;font-weight:900;" id="ed-t">➕ 新增／編輯龍翔道及竹園路線</h3>
+          <button type="button" class="btn-t hidden" data-action="cancel-edit" id="ed-can">取消編輯</button>
+        </div>
+
+        <div class="hist-bar">
+          <span style="font-size:12px;font-weight:800;color:#3f3f46;">復原：<strong id="u-cnt">0</strong> 步 ｜ 重做：<strong id="r-cnt">0</strong> 步</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn-t" data-action="undo" id="btn-undo" disabled>↩️ Undo (復原)</button>
+            <button type="button" class="btn-t" data-action="redo" id="btn-redo" disabled>↪️ Redo (重做)</button>
           </div>
         </div>
 
-        <div class="code-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <span style="font-size:12px; font-weight:900; color:#FBC02D;">2. 獨立分享碼（LCRSHARE:...，任何環境貼上即載入）：</span>
-            <button type="button" class="btn-tool btn-tool-amber" id="copy-share-code-btn">📋 複製分享碼</button>
+        <div id="ed-form" style="display:flex;flex-direction:column;gap:8px;">
+          <input type="hidden" id="ed-id">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <div><label style="font-size:12px;font-weight:800;">標準路線編號 *</label><input type="text" id="ed-rt" class="inp" placeholder="例如：290" style="font-weight:900;text-transform:uppercase;"></div>
+            <div><label style="font-size:12px;font-weight:800;">可接受答案 (逗號分隔)</label><input type="text" id="ed-ac" class="inp" placeholder="例如：33, 33B" style="text-transform:uppercase;"></div>
           </div>
-          <textarea id="share-code-output" class="code-textarea" rows="3" readonly></textarea>
+          <div><label style="font-size:12px;font-weight:800;">路線來回方向（起點 ↔ 終點，路線表主標題）*</label><input type="text" id="ed-stops" class="inp" placeholder="例如：將軍澳（彩明） ↔ 荃灣西站"></div>
+          <div><label style="font-size:12px;font-weight:800;">問答挑戰題目 *</label><input type="text" id="ed-q" class="inp" placeholder="例如：黃大仙 / 龍翔道 ↔ 將軍澳（彩明 / 坑口 / 寶琳） / 荃灣西"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f8fafc;padding:8px;border-radius:10px;border:1px solid #e2e8f0;">
+            <div>
+              <label style="font-size:12px;font-weight:900;color:var(--kmb);">主方向 (Direction 1) *</label>
+              <select id="ed-cat" class="inp">
+                <option value="nt_east">新界東（沙田／大埔／北區）</option>
+                <option value="nt_west">新界西（荃葵青／屯元天）</option>
+                <option value="kln_tko">九龍區內／竹園／將軍澳</option>
+                <option value="cross_harbour">過海隧道線（紅隧／東隧）</option>
+                <option value="airport">機場及大嶼山（A/E線）</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:900;color:#6b21a8;">第二方向 (Direction 2 選填)</label>
+              <select id="ed-cat2" class="inp">
+                <option value="">（無第二方向）</option>
+                <option value="nt_east">新界東（沙田／大埔／北區）</option>
+                <option value="nt_west">新界西（荃葵青／屯元天）</option>
+                <option value="kln_tko">九龍區內／竹園／將軍澳</option>
+                <option value="cross_harbour">過海隧道線（紅隧／東隧）</option>
+                <option value="airport">機場及大嶼山（A/E線）</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:#fdf2f8;padding:8px;border-radius:10px;border:1px solid #fbcfe8;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#9d174d;cursor:pointer;">
+              <input type="checkbox" id="ed-cy"> 🏘️ 納入「竹園邨／翠竹花園全日路線專區」
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+            <div>
+              <label style="font-size:12px;font-weight:800;">服務時段</label>
+              <select id="ed-svc" class="inp">
+                <option value="全日服務">全日服務</option>
+                <option value="半全日服務">半全日服務</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:800;">營辦商</label>
+              <select id="ed-op" class="inp">
+                <option value="九巴">九巴</option>
+                <option value="城巴">城巴</option>
+                <option value="九巴/城巴">九巴/城巴</option>
+              </select>
+            </div>
+          </div>
+
+          <div><label style="font-size:12px;font-weight:900;color:#854d0e;">📝 路線自訂備注（選填，支援隨時補充轉乘／落車站心得）</label><textarea id="ed-un" class="inp" rows="2" placeholder="例如：黃大仙中心龍翔道上車；或轉乘優惠提示..." style="background:#fefce8;border-color:#fde047;"></textarea></div>
+          <div><label style="font-size:12px;font-weight:800;">外部連結 (選填，https://...)</label><input type="url" id="ed-lk" class="inp" placeholder="https://..."></div>
+          <div><label style="font-size:12px;font-weight:800;">官方路線介紹與途經路段</label><textarea id="ed-desc" class="inp" rows="2" placeholder="輸入途經路段或詳情..."></textarea></div>
+          <div style="display:flex;gap:7px;margin-top:3px;">
+            <button type="button" class="btn-p" style="flex:2;" data-action="save-editor-route">💾 儲存此路線修改</button>
+            <button type="button" class="btn-t" style="flex:1;justify-content:center;" data-action="cancel-edit">清空</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:16px;font-weight:900;">現有黃大仙／龍翔道題庫列表</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <button type="button" class="btn-t btn-tr" data-action="tog-batch-man" id="man-batch-tog">☑️ 批量勾選刪除</button>
+            <input type="text" id="m-kw" class="inp" style="max-width:185px;" placeholder="🔍 搜尋題目、車號或備注...">
+          </div>
         </div>
 
-        <div style="background:#FFFBEB; border:1px solid #FDE68A; padding:12px; border-radius:12px;">
-          <label class="form-label" for="paste-share-input">📥 貼上朋友嘅分享碼（LCRSHARE:...）或連結載入：</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="paste-share-input" class="form-control" placeholder="貼上 LCRSHARE:... 或整條 #share= 連結">
-            <button type="button" class="btn-tool btn-tool-dark" style="white-space:nowrap;" id="load-pasted-share-btn">載入</button>
+        <div class="batch-bar hidden" id="man-batch-bar">
+          <span style="font-size:12px;font-weight:900;color:#991b1b;">已勾選 <strong id="man-sel-cnt">0</strong> 條</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" class="btn-t" data-action="batch-sel-all">全選顯示</button>
+            <button type="button" class="btn-t" data-action="batch-clr">取消全選</button>
+            <button type="button" class="btn-t" style="background:var(--bad);color:#fff;border-color:var(--bad);" data-action="batch-del" id="man-batch-del-btn">🗑️ 刪除已勾選 (0 條)</button>
           </div>
+        </div>
+
+        <div class="m-list" id="m-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 分享彈窗 -->
+<div class="modal" id="sh-modal">
+  <div class="m-card">
+    <div class="m-head">
+      <strong style="font-size:15px;">🔗 分享《龍翔道及竹園巴士路線通》</strong>
+      <button type="button" style="background:rgba(0,0,0,0.25);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-weight:900;" data-action="close-share">✕</button>
+    </div>
+    <div class="m-body">
+      <div>
+        <label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">1. 分享連結（#share= 格式，包含最新路線、備注與連結）：</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="sh-url" class="inp" readonly style="font-family:monospace;font-size:11px;">
+          <button type="button" class="btn-t btn-td" data-action="cp-share-url">📋 複製連結</button>
+        </div>
+      </div>
+      <div style="background:#18181b;color:#fff;padding:11px;border-radius:11px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span style="font-size:12px;font-weight:900;color:#fbbf24;">2. 獨立分享碼（LCRSHARE:...）：</span>
+          <button type="button" class="btn-t btn-ta" data-action="cp-share-code">📋 複製分享碼</button>
+        </div>
+        <textarea id="sh-code" rows="3" readonly style="width:100%;background:#27272a;color:#e4e4e7;border:1px solid #3f3f46;border-radius:7px;padding:6px;font-size:11px;font-family:monospace;"></textarea>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:11px;border-radius:11px;">
+        <label style="font-size:12px;font-weight:800;display:block;margin-bottom:4px;">📥 貼上朋友嘅分享碼或連結載入：</label>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="pa-sh" class="inp" placeholder="貼上 LCRSHARE:... 或整條連結">
+          <button type="button" class="btn-t btn-td" data-action="load-share-input">載入</button>
         </div>
       </div>
     </div>
   </div>
+</div>
 
-  <footer class="footer">
-    <strong>龍翔道巴士路線通 · Lung Cheung Road Bus Quiz</strong> — 涵蓋彩虹、鑽石山、黃大仙、樂富至畢架山段全日及半全日巴士路線
-  </footer>
+<footer class="foot"><strong>龍翔道及竹園巴士路線通 · Lung Cheung Road & Chuk Yuen Bus Quiz</strong> — 黃大仙 · 龍翔道 · 竹園｜雙方向＋自由備注＋批量刪除＋Undo/Redo</footer>
 
 <script>
-(function() {
-  "use strict";
+(function(){
+"use strict";
 
-  var STORAGE_KEY = "lcr_bus_quiz_data_v3";
-  var MAX_HISTORY = 30;
+var KEY = "lcr_bus_quiz_v8_wongtaisin_pro";
+var RKEY = "lcr_bus_ref_v8_wongtaisin_pro";
+var WNAME_PREFIX = "LCR_BUS_STATE_V8:";
 
-  var CATEGORY_NAMES = {
-    all: "全部龍翔道路線",
-    nte: "新界東（沙田／大埔／北區）",
-    ntw: "新界西（荃葵青／屯元天）",
-    kln: "九龍區內／將軍澳／西貢",
-    xh: "過海隧道線（紅隧／東隧）",
-    air: "機場及大嶼山（A/E線）"
+var CATS = {
+  nt_east: "新界東（沙田／大埔／北區）",
+  nt_west: "新界西（荃葵青／屯元天）",
+  kln_tko: "九龍區內／竹園／將軍澳",
+  cross_harbour: "過海隧道線（紅隧／東隧）",
+  airport: "機場及大嶼山（A/E線）"
+};
+
+var DEF_REFS = [
+  {id:"r1",title:"九巴 KMB 官網",url:"https://www.kmb.hk"},
+  {id:"r2",title:"城巴 Citybus 官網",url:"https://www.citybus.com.hk"},
+  {id:"r3",title:"香港出行易 HKeMobility",url:"https://www.hkemobility.gov.hk"}
+];
+
+// 嚴格收錄 40 條黃大仙／龍翔道／竹園主力全日及半全日巴士路線
+// [id, num, accept, op, type, dir, dir2, isChukYuen, stops, q, desc]
+var RAW = [
+  // 竹園全日路線 (7 條，isChukYuen: true)
+  ["cy-1","1",["1"],"九巴","全日服務","kln_tko","",true,"竹園邨 ↔ 尖沙咀碼頭","竹園邨 ↔ 尖沙咀碼頭（經九龍城、旺角、油麻地及佐敦）","竹園邨主力全日路線，經黃大仙（東頭村道）、九龍城、太子、旺角及佐敦直達尖沙咀碼頭。"],
+  ["cy-2b","2B",["2B"],"九巴","全日服務","kln_tko","nt_west",true,"竹園邨 ↔ 長沙灣","竹園邨 / 龍翔道 ↔ 長沙灣（經歌和老街、石硤尾及深水埗）","由竹園邨開出，途經竹園道、龍翔道（天馬苑）、歌和老街、九龍塘及深水埗往長沙灣。"],
+  ["cy-7m","7M",["7M"],"九巴","全日服務","kln_tko","",true,"竹園邨 ↔ 樂富 [循環線]","竹園邨 ↔ 樂富（循環線，接駁黃大仙站及樂富站）","竹園邨全日港鐵接駁循環線，途經黃大仙站、龍翔道（天馬苑）往返樂富站及竹園北邨。"],
+  ["cy-11c","11C",["11C"],"九巴","全日服務","kln_tko","",true,"竹園邨 ↔ 上秀茂坪","竹園邨 / 黃大仙龍翔道 ↔ 上秀茂坪（經鑽石山、牛頭角及觀塘）","由竹園邨開出後經龍翔道（黃大仙站、鑽石山、彩虹）往九龍灣、觀塘及上秀茂坪。"],
+  ["cy-11k","11K",["11K"],"九巴","全日服務","kln_tko","",true,"竹園邨 ↔ 紅磡站","竹園邨 ↔ 紅磡站（經九龍城、馬頭圍及土瓜灣）","由竹園邨開出，途經黃大仙、九龍城、馬頭圍、土瓜灣下路及紅磡直達紅磡站。"],
+  ["cy-211","211",["211"],"九巴","全日服務","kln_tko","",true,"翠竹花園 ↔ 黃大仙站 [循環線]","翠竹花園 ↔ 黃大仙站（循環線，途經竹園北邨及鵬程苑）","服務竹園翠竹花園、鵬程苑及竹園北邨的全日接駁循環線，直達黃大仙站。"],
+  ["xhc-103","103",["103"],"九巴/城巴","全日服務","cross_harbour","",true,"竹園邨 ↔ 蒲飛路","竹園邨 / 龍翔道 ↔ 灣仔 / 金鐘 / 薄扶林蒲飛路（經紅隧）","從竹園邨開出後經龍翔道（天馬苑）、窩打老道及紅隧前往灣仔、金鐘、半山及蒲飛路。"],
+
+  // 新界東方向 (9 條)
+  ["nte-74a","74A",["74A"],"九巴","全日服務","nt_east","",false,"太和 ↔ 啟業","黃大仙 / 鑽石山龍翔道 ↔ 大埔（太和 / 大埔墟 / 廣福）","途經大埔公路（馬料水／沙田）、獅子山隧道及龍翔道（天馬苑、黃大仙、鑽石山、彩虹）往啟業。"],
+  ["nte-74x","74X",["74X"],"九巴","全日服務","nt_east","",false,"大埔中心 ↔ 觀塘碼頭","彩虹 / 鑽石山龍翔道 ↔ 大埔（大埔中心 / 廣福）","途經龍翔道東段（彩虹／鑽石山）及大老山隧道特快往返大埔中心與觀塘碼頭。"],
+  ["nte-75x","75X",["75X"],"九巴","全日服務","nt_east","",false,"富善邨 ↔ 九龍城碼頭","鑽石山 / 彩虹龍翔道 ↔ 大埔（富善邨 / 大埔中心）","途經龍翔道（鑽石山／彩虹段）及大老山隧道特快往大埔中心及富善邨。"],
+  ["nte-80","80",["80"],"九巴","全日服務","nt_east","",false,"美林 ↔ 觀塘碼頭","黃大仙 / 龍翔道 ↔ 沙田（大圍 / 美林邨）","途經全段龍翔道及獅子山隧道，連接東九龍與大圍及美林邨。"],
+  ["nte-82x","82X",["82X"],"九巴","全日服務","nt_east","",false,"濱景花園 ↔ 黃大仙 [循環線]","鑽石山 / 黃大仙龍翔道 ↔ 沙田（第一城 / 濱景花園）","途經龍翔道（黃大仙、鑽石山）及大老山隧道往返沙田第一城及濱景花園。"],
+  ["nte-84m","84M",["84M"],"九巴","全日服務","nt_east","",false,"富安花園 ↔ 樂富","鑽石山 / 黃大仙龍翔道 ↔ 馬鞍山（富安花園 / 亞公角）","途經龍翔道（樂富、黃大仙、鑽石山）及大老山隧道往石門及富安花園。"],
+  ["nte-85m","85M",["85M"],"九巴","全日服務","nt_east","",false,"錦英苑 ↔ 黃大仙 [循環線]","鑽石山 / 黃大仙龍翔道 ↔ 馬鞍山（耀安 / 新港城 / 錦英苑）","途經龍翔道（黃大仙、鑽石山）及大老山隧道特快往返馬鞍山耀安、新港城及錦英苑。"],
+  ["nte-89","89",["89","280X"],"九巴","全日服務","nt_east","",false,"瀝源 ↔ 觀塘站","黃大仙 / 龍翔道 ↔ 沙田（沙田市中心 / 瀝源邨）","途經全段龍翔道及獅子山隧道直達沙田市中心及瀝源邨。"],
+  ["nte-280x","280X",["280X","89"],"九巴","全日服務","nt_east","",false,"穗禾苑 ↔ 尖沙咀東(麼地道)","畢架山龍翔道 ↔ 沙田（沙田市中心 / 穗禾苑）","途經龍翔道西段（畢架山）及青沙公路特快往沙田市中心及穗禾苑。"],
+
+  // 新界西方向 (12 條)
+  ["ntw-33","33",["33","33B"],"九巴","全日服務","nt_west","",false,"油塘 ↔ 荃灣西站","黃大仙 / 鑽石山龍翔道 ↔ 荃灣西站（經呈祥道及荃灣路）","途經觀塘繞道、龍翔道（彩虹、鑽石山、黃大仙）及呈祥道直達荃灣西站。"],
+  ["ntw-38","38",["38"],"九巴","全日服務","nt_west","",false,"葵盛(東) ↔ 平田","黃大仙 / 龍翔道 ↔ 葵涌（葵興 / 葵盛東）","途經全段龍翔道及呈祥道，連接東九龍與葵興及葵盛邨。"],
+  ["ntw-40","40",["40"],"九巴","全日服務","nt_west","",false,"荃灣(麗城花園) ↔ 麗港城","黃大仙 / 龍翔道 ↔ 荃灣（荃灣市中心 / 麗城花園）","途經全段龍翔道及呈祥道往美孚、葵涌道及荃灣麗城花園。"],
+  ["ntw-40p","40P",["40P"],"九巴","半全日服務","nt_west","",false,"荃灣(如心廣場) ↔ 觀塘碼頭","黃大仙 / 龍翔道 ↔ 荃灣（梨木樹 / 象山 / 如心廣場）","半全日路線，途經全段龍翔道、呈祥道及象鼻山路往返荃灣如心廣場。"],
+  ["ntw-42c","42C",["42C","X42C"],"九巴","全日服務","nt_west","",false,"青衣(長亨) ↔ 藍田站","黃大仙 / 龍翔道 ↔ 青衣（青衣邨 / 長安 / 長亨）","途經全段龍翔道及呈祥道往青衣南、青衣邨、長安及長亨邨。"],
+  ["ntw-x42c","X42C",["X42C","42C"],"九巴","半全日服務","nt_west","",false,"青衣(長亨) ↔ 油塘","黃大仙 / 鑽石山龍翔道 ↔ 青衣（長亨 / 長安，特快線）","半全日特快路線，途經觀塘繞道、龍翔道及呈祥道直達青衣長安及長亨。"],
+  ["ntw-61x","61X",["61X","62X"],"九巴","全日服務","nt_west","",false,"屯門市中心 ↔ 九龍城碼頭","黃大仙 / 龍翔道 ↔ 屯門（屯門市中心 / 安定 / 友愛）","途經龍翔道（彩虹至畢架山段）、呈祥道及屯門公路往屯門市中心。"],
+  ["ntw-62x","62X",["62X","61X"],"九巴","全日服務","nt_west","",false,"兆康站(南) ↔ 鯉魚門邨","黃大仙 / 龍翔道 ↔ 屯門（屯門市中心 / 紅橋 / 兆康站）","途經全段龍翔道、呈祥道及屯門公路往屯門市中心及兆康站。"],
+  ["ntw-258d","258D",["258D"],"九巴","全日服務","nt_west","",false,"寶田 ↔ 藍田站","黃大仙 / 龍翔道 ↔ 屯門西北（良景 / 建生 / 寶田）","途經全段龍翔道、呈祥道及屯門公路特快往大興、良景及寶田。"],
+  ["ntw-259d","259D",["259D"],"九巴","全日服務","nt_west","",false,"龍門居 ↔ 鯉魚門邨","黃大仙 / 龍翔道 ↔ 屯門南（蝴蝶邨 / 美樂花園 / 龍門居）","途經全段龍翔道、呈祥道及屯門公路往屯門碼頭區及龍門居。"],
+  ["ntw-268c","268C",["268C"],"九巴","全日服務","nt_west","",false,"朗屏站 ↔ 觀塘碼頭","黃大仙 / 龍翔道 ↔ 元朗（元朗大馬路 / 朗屏站）","途經全段龍翔道、呈祥道及大欖隧道特快往返元朗市中心及朗屏站。"],
+  ["ntw-269c","269C",["269C"],"九巴","全日服務","nt_west","",false,"天水圍市中心 ↔ 觀塘碼頭","黃大仙 / 龍翔道 ↔ 天水圍（天耀 / 天瑞 / 天水圍市中心）","途經全段龍翔道、呈祥道及大欖隧道特快往返天水圍南及市中心。"],
+
+  // 九龍區內 / 竹園 / 將軍澳方向 (除上述 6 條竹園線外再加 6 條)
+  ["kln-2f","2F",["2F"],"九巴","全日服務","kln_tko","nt_west",false,"慈雲山(北) ↔ 長沙灣","黃大仙 / 畢架山龍翔道 ↔ 長沙灣（經石硤尾及深水埗）","途經龍翔道（黃大仙至畢架山花園段），落南昌街往石硤尾、深水埗及長沙灣。"],
+  ["kln-3c","3C",["3C"],"九巴","全日服務","kln_tko","",false,"慈雲山(北) ↔ 中港碼頭","黃大仙 / 龍翔官立中學 ↔ 尖沙咀（中港碼頭）","途經龍翔道（黃大仙站至天馬苑段），轉入竹園道、窩打老道及彌敦道往尖沙咀。"],
+  ["kln-214","214",["214"],"九巴","全日服務","kln_tko","nt_west",false,"油塘 ↔ 長沙灣(甘泉街)","黃大仙 / 畢架山龍翔道 ↔ 油塘（經安達邨、安泰邨） / 長沙灣","途經全段龍翔道（畢架山、黃大仙、鑽石山、彩虹），東行上安達臣道往油塘，西行往長沙灣。"],
+  ["kln-290","290",["290","290A","290X"],"九巴","全日服務","kln_tko","nt_west",false,"將軍澳(彩明) ↔ 荃灣西站","黃大仙 / 龍翔道 ↔ 將軍澳（調景嶺彩明 / 尚德 / 坑口 / 寶琳） / 荃灣西","途經全段龍翔道，東行往寶琳、坑口及調景嶺彩明；西行經葵芳往荃灣市中心及荃灣西站。"],
+  ["kln-290a","290A",["290A","290","290X"],"九巴","全日服務","kln_tko","nt_west",false,"將軍澳(彩明) ↔ 荃灣西站","黃大仙 / 龍翔道 ↔ 將軍澳（寶琳 / 坑口 / 彩明，經秀茂坪） / 荃灣西","途經龍翔道（畢架山至彩虹段），東行經秀茂坪、寶達往將軍澳；西行往荃灣西站。"],
+  ["kln-290x","290X",["290X","290","290A"],"九巴","半全日服務","kln_tko","nt_west",false,"日出康城 ↔ 荃灣西站","黃大仙 / 龍翔道 ↔ 將軍澳（日出康城 / 坑口 / 寶琳） / 荃灣西特快","半全日特快支線，途經全段龍翔道，東行往寶琳、坑口及日出康城；西行特快往荃灣西站。"],
+
+  // 過海隧道線 (除 103 外再加 1 條)
+  ["xhc-113","113",["113"],"九巴/城巴","全日服務","cross_harbour","",false,"彩虹 ↔ 堅尼地城(卑路乍灣)","彩虹 / 鑽石山龍翔道 ↔ 中環 / 堅尼地城（經紅隧）","途經龍翔道東段（彩虹、鑽石山）、九龍城、紅隧、灣仔、金鐘、中環及上環往堅尼地城。"],
+
+  // 機場及大嶼山 (5 條)
+  ["air-a28","A28",["A28"],"城巴","全日服務","airport","kln_tko",false,"日出康城 ↔ 機場(地面運輸中心)","彩虹 / 黃大仙龍翔道 ↔ 將軍澳（日出康城 / 將軍澳南） / 機場","服務日出康城、將軍澳南及調景嶺的全日城巴機場快線，經將軍澳隧道及全段龍翔道直達機場。"],
+  ["air-a29","A29",["A29"],"城巴","全日服務","airport","kln_tko",false,"將軍澳(寶琳) ↔ 機場(地面運輸中心)","彩虹 / 黃大仙龍翔道 ↔ 香港國際機場（寶琳開出）","城巴皇牌機場快線，途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山）特快直達機場。"],
+  ["air-e22","E22",["E22","E22A"],"城巴","全日服務","airport","",false,"藍田(北) ↔ 機場博覽館","彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（藍田北開出）","途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山）、九龍塘及青衣連接東涌及機場。"],
+  ["air-e22a","E22A",["E22A","E22"],"城巴","全日服務","airport","kln_tko",false,"將軍澳(康盛花園) ↔ 機場博覽館","彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（康盛花園 / 寶琳 / 坑口開出）","途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山），服務將軍澳往返東涌及機場。"],
+  ["air-e22c","E22C",["E22C"],"城巴","半全日服務","airport","kln_tko",false,"調景嶺站 ↔ 飛機維修區","彩虹 / 黃大仙龍翔道 ↔ 飛機維修區（調景嶺站 / 尚德開出）","半全日路線，途經調景嶺、尚德、將軍澳隧道及全段龍翔道前往東涌及機場飛機維修區。"]
+];
+
+var DEF_ROUTES = RAW.map(function(x){
+  return {
+    id: x[0],
+    num: x[1],
+    accept: x[2],
+    op: x[3],
+    type: x[4],
+    dir: x[5],
+    dir2: x[6] || "",
+    isChukYuen: !!x[7],
+    stops: x[8],
+    q: x[9],
+    desc: x[10],
+    note: "",
+    link: ""
   };
+});
 
-  /* 48 條真實龍翔道全日及半全日巴士路線資料庫（13 + 13 + 12 + 3 + 7 = 48） */
-  var DEFAULT_QUESTIONS = [
-    // ================= 1. 新界東 nte (13 條) =================
-    {
-      id: "nte-89",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 沙田（瀝源）",
-      answer: "89",
-      acceptableAnswers: ["89"],
-      termini: "瀝源 ↔ 觀塘站",
-      operator: "九巴",
-      note: "途經彩虹、鑽石山、黃大仙（龍翔道）及獅子山隧道直達沙田新城市廣場及瀝源邨。",
-      isCustom: false
-    },
-    {
-      id: "nte-89b",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 沙田圍 / 博康邨",
-      answer: "89B",
-      acceptableAnswers: ["89B"],
-      termini: "沙田圍 ↔ 牛頭角",
-      operator: "九巴",
-      note: "途經彩虹、龍翔道（黃大仙站）及獅子山隧道，服務沙田圍、乙明邨及博康邨。",
-      isCustom: false
-    },
-    {
-      id: "nte-80",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 大圍（美林邨 / 顯徑）",
-      answer: "80",
-      acceptableAnswers: ["80"],
-      termini: "美林 ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "途經彩虹、龍翔道（黃大仙站）及獅子山隧道，連接大圍美林、顯徑與東九龍。",
-      isCustom: false
-    },
-    {
-      id: "nte-80x",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 沙田（秦石 / 乙明邨）",
-      answer: "80X",
-      acceptableAnswers: ["80X"],
-      termini: "秦石 ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，特快往返沙田頭、秦石及乙明邨。",
-      isCustom: false
-    },
-    {
-      id: "nte-83x",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 沙田（水泉澳 / 黃泥頭）",
-      answer: "83X",
-      acceptableAnswers: ["83X"],
-      termini: "水泉澳 ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，全日服務水泉澳邨、廣源及黃泥頭。",
-      isCustom: false
-    },
-    {
-      id: "nte-88",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 大圍站 / 沙田市中心",
-      answer: "88",
-      acceptableAnswers: ["88"],
-      termini: "中秀茂坪 ↔ 大圍站",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，直達沙田市中心及港鐵大圍站。",
-      isCustom: false
-    },
-    {
-      id: "nte-89c",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 馬鞍山（恆安 / 錦英苑）",
-      answer: "89C",
-      acceptableAnswers: ["89C"],
-      termini: "恆安 ↔ 觀塘(翠屏道)",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，經沙田第一城及亞公角往返馬鞍山。",
-      isCustom: false
-    },
-    {
-      id: "nte-89d",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 馬鞍山（烏溪沙站特快）",
-      answer: "89D",
-      acceptableAnswers: ["89D"],
-      termini: "烏溪沙站 ↔ 藍田站",
-      operator: "九巴",
-      note: "馬鞍山皇牌路線，途經龍翔道（鑽石山／彩虹段）及大老山隧道特快直達馬鞍山。",
-      isCustom: false
-    },
-    {
-      id: "nte-89x",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 沙田站（經沙田第一城）",
-      answer: "89X",
-      acceptableAnswers: ["89X"],
-      termini: "沙田站 ↔ 觀塘(翠屏道)",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，經沙田第一城直達沙田火車站。",
-      isCustom: false
-    },
-    {
-      id: "nte-84m",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "樂富 / 黃大仙龍翔道 ↔ 馬鞍山（富安花園）",
-      answer: "84M",
-      acceptableAnswers: ["84M"],
-      termini: "富安花園 ↔ 樂富",
-      operator: "九巴",
-      note: "途經樂富、龍翔道（黃大仙／鑽石山）及大老山隧道，直達濱景及富安花園。",
-      isCustom: false
-    },
-    {
-      id: "nte-85m",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 馬鞍山（錦英苑循環線）",
-      answer: "85M",
-      acceptableAnswers: ["85M"],
-      termini: "錦英苑 ↺ 黃大仙",
-      operator: "九巴",
-      note: "以黃大仙總站折返，途經龍翔道及大老山隧道往返馬鞍山耀安及錦英苑。",
-      isCustom: false
-    },
-    {
-      id: "nte-75x",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 大埔（富善邨）",
-      answer: "75X",
-      acceptableAnswers: ["75X"],
-      termini: "富善邨 ↔ 九龍城碼頭",
-      operator: "九巴",
-      note: "途經龍翔道（鑽石山／彩虹段）及大老山隧道，連接九龍城、龍翔道與大埔中心及富善。",
-      isCustom: false
-    },
-    {
-      id: "nte-277e-x",
-      category: "nte",
-      serviceType: "全日服務",
-      question: "鑽石山 / 龍翔道 ↔ 上水天平 / 粉嶺聯和墟",
-      answer: "277X",
-      acceptableAnswers: ["277X", "277E"],
-      termini: "粉嶺(聯和墟) / 上水(天平) ↔ 藍田站",
-      operator: "九巴",
-      note: "277X（粉嶺聯和墟）及 277E（上水天平）均途經龍翔道（鑽石山／彩虹段）及大老山隧道往北區。",
-      isCustom: false
-    },
+// 20 題黃大仙／龍翔道／竹園乘客問路實戰（10 分鐘步程可接受 + 必須一程直達，全部對應現有 40 條路線）
+var WAY_LIST = [
+  {cat:"nt_east",cat2:"",from:"黃大仙中心（龍翔道）",to:"沙田新城市廣場／沙田市中心",q:"「唔該，我想由黃大仙龍翔道去沙田新城市廣場行街，落車後行10分鐘內都可以，最緊要一程直達唔使轉車，應該搭幾號？」",rt:"89",acc:["89","280X"],walk:"📍 落車站：沙田市中心總站 / 文化博物館（89）或 沙田市中心（280X）｜🚶 步行約 3–5 分鐘即達",note:"89 及 280X 均由龍翔道直達沙田市中心，落車行幾分鐘就到新城市廣場。"},
+  {cat:"nt_east",cat2:"",from:"鑽石山站／黃大仙（龍翔道）",to:"馬鞍山廣場／新港城中心",q:"「請問喺黃大仙或鑽石山龍翔道有冇直達車去馬鞍山新港城中心？行10分鐘以內都接受到，唔想轉鐵。」",rt:"85M",acc:["85M","84M"],walk:"📍 落車站：新港城中心 / 馬鞍山市中心（85M）｜🚶 步行約 2–4 分鐘即達商場",note:"85M 由黃大仙開出經大老山隧道特快直達馬鞍山新港城中心。"},
+  {cat:"nt_east",cat2:"",from:"鑽石山／彩虹（龍翔道）",to:"大埔超級城／大埔中心",q:"「我想喺鑽石山或彩虹龍翔道一程車直達大埔超級城，落車行5至10分鐘冇問題，邊條線最快？」",rt:"74X",acc:["74X","75X"],walk:"📍 落車站：大埔中心巴士總站｜🚶 步行約 3 分鐘即達大埔超級城",note:"74X 及 75X 均經大老山隧道及吐露港公路特快直達大埔中心總站，上電梯即係大埔超級城。"},
+  {cat:"nt_east",cat2:"",from:"黃大仙（龍翔道）",to:"港鐵大圍站／圍方 The Wai",q:"「由黃大仙龍翔道出發去大圍商場『圍方』，希望一程巴士直達，落車行10分鐘內就得，搭邊架？」",rt:"80",acc:["80"],walk:"📍 落車站：大圍站公共交通交匯處 / 積運街｜🚶 步行約 3–6 分鐘即達圍方",note:"80 線經獅子山隧道後直入大圍站，落車行幾分鐘就到圍方。"},
+  {cat:"nt_east",cat2:"",from:"黃大仙（龍翔道）",to:"沙田第一城／濱景花園",q:"「我想由黃大仙龍翔道去沙田第一城或濱景花園，唔轉車一程直達，行10分鐘內可接受，有邊條線？」",rt:"82X",acc:["82X"],walk:"📍 落車站：沙田第一城 / 濱景花園總站｜🚶 步行約 2–5 分鐘即達",note:"82X 由黃大仙開出，經大老山隧道直達沙田第一城及濱景花園。"},
+  {cat:"nt_west",cat2:"kln_tko",from:"黃大仙／鑽石山（龍翔道）",to:"荃灣海之戀／如心廣場（荃灣西）",q:"「請問由黃大仙龍翔道去荃灣海之戀商場，落車行10分鐘以內，有冇一程直達巴士？」",rt:"33",acc:["33","290","290A","290X"],walk:"📍 落車站：荃灣西站巴士總站｜🚶 步行約 2–5 分鐘直達海之戀及如心廣場",note:"33、290、290A 及 290X 均由龍翔道直達荃灣西站總站，上蓋就係海之戀商場。"},
+  {cat:"nt_west",cat2:"kln_tko",from:"黃大仙（龍翔道）",to:"荃灣千色匯／眾安街",q:"「我想喺黃大仙龍翔道搭一程直達巴士去荃灣眾安街千色匯食飯，落車行10分鐘內都可以，邊條線啱？」",rt:"40",acc:["40","290","290A"],walk:"📍 落車站：荃灣眾安街（青山公路）｜🚶 步行約 2–4 分鐘即達千色匯",note:"40、290 及 290A 均途經荃灣眾安街站，落車行兩分鐘就到千色匯。"},
+  {cat:"nt_west",cat2:"",from:"黃大仙（龍翔道）",to:"青衣長亨商場／長安邨",q:"「由黃大仙龍翔道去青衣長亨或長安邨一帶，要一程直達唔轉車，落車行10分鐘內接受，搭邊條線？」",rt:"42C",acc:["42C","X42C"],walk:"📍 落車站：長安邨安湄樓 / 長亨巴士總站｜🚶 步行約 2–6 分鐘到達",note:"42C（全日）及 X42C（半全日）直達青衣長安及長亨邨。"},
+  {cat:"nt_west",cat2:"",from:"黃大仙（龍翔道）",to:"屯門市廣場／屯門時代廣場",q:"「唔該，由黃大仙龍翔道去屯門市廣場行街，想一程巴士直達唔轉車，落車行10分鐘內就得，搭幾號？」",rt:"61X",acc:["61X","62X"],walk:"📍 落車站：屯門市中心巴士總站 / 屯仁街｜🚶 步行約 3–5 分鐘直達屯門市廣場",note:"61X 及 62X 均經屯門公路直達屯門市中心。"},
+  {cat:"nt_west",cat2:"",from:"黃大仙（龍翔道）",to:"屯門碼頭海濱長廊／啟豐商場",q:"「我想由黃大仙龍翔道一程直達屯門碼頭吹海風，落車行10分鐘內都可以，邊架巴士直達？」",rt:"259D",acc:["259D"],walk:"📍 落車站：美樂花園 / 蝴蝶邨蝶心樓 / 龍門居｜🚶 步行約 5–8 分鐘即達屯門碼頭海濱",note:"259D 服務屯門南（蝴蝶邨、美樂花園、龍門居），落車行幾分鐘就到屯門碼頭。"},
+  {cat:"nt_west",cat2:"",from:"黃大仙（龍翔道）",to:"元朗形點 YOHO MALL／元朗大馬路",q:"「請問由黃大仙龍翔道去元朗 YOHO MALL 或大馬路，一程直達唔轉車，落車行10分鐘內可接受，搭邊條？」",rt:"268C",acc:["268C"],walk:"📍 落車站：形點 I / 又新街 / 朗屏站總站｜🚶 步行約 2–5 分鐘即達 YOHO MALL",note:"268C 經大欖隧道特快直達元朗形點 I 及元朗大馬路。"},
+  {cat:"nt_west",cat2:"",from:"黃大仙（龍翔道）",to:"天水圍嘉湖銀座（+WOO 嘉湖）",q:"「由黃大仙龍翔道去天水圍 +WOO 嘉湖商場，有冇一程直達巴士？落車行10分鐘內都冇問題。」",rt:"269C",acc:["269C"],walk:"📍 落車站：天水圍公園 / 景湖居 / 天水圍市中心總站｜🚶 步行約 3–6 分鐘即達 +WOO 嘉湖",note:"269C 經大欖隧道直達天水圍市中心總站，商場就喺隔離。"},
+  {cat:"kln_tko",cat2:"chuk_yuen",from:"竹園邨",to:"尖沙咀海港城／天星碼頭",q:"「我住竹園邨，想去尖沙咀海港城行街，唔想行去黃大仙搭地鐵，有冇一程直達巴士落車行10分鐘內到？」",rt:"1",acc:["1"],walk:"📍 落車站：尖沙咀碼頭巴士總站 / 北京道｜🚶 步行約 2–5 分鐘即達海港城",note:"1 號線由竹園邨總站開出，一程直達尖沙咀碼頭總站，隔離就係海港城。"},
+  {cat:"kln_tko",cat2:"chuk_yuen",from:"竹園邨",to:"香港體育館（紅館）／港鐵紅磡站",q:"「今晚要去紅館睇演唱會，我喺竹園邨出發，想一程直達落車行10分鐘內入場，搭邊條線？」",rt:"11K",acc:["11K"],walk:"📍 落車站：紅磡站巴士總站｜🚶 步行約 3 分鐘經天橋直達紅館",note:"11K 由竹園邨直達紅磡站總站，行天橋 3 分鐘就到紅館。"},
+  {cat:"kln_tko",cat2:"chuk_yuen",from:"竹園邨",to:"深水埗黃金電腦商場／鴨寮街",q:"「我喺竹園邨想去深水埗黃金電腦商場買嘢，希望一程直達唔轉車，落車行10分鐘內到，邊架車？」",rt:"2B",acc:["2B"],walk:"📍 落車站：深水埗北河街 / 欽州街（長沙灣道）｜🚶 步行約 3–5 分鐘即達黃金商場",note:"2B 由竹園邨開出，經石硤尾落深水埗，落車行幾分鐘就到黃金商場。"},
+  {cat:"kln_tko",cat2:"airport",from:"黃大仙（龍翔道）",to:"將軍澳康城商場（The LOHAS 康城）",q:"「請問喺黃大仙龍翔道有冇一程直達巴士去日出康城『The LOHAS 康城』商場？行10分鐘內接受。」",rt:"290X",acc:["290X","A28"],walk:"📍 落車站：康城站公共運輸交匯處（290X / A28）｜🚶 步行約 2 分鐘上電梯即達 The LOHAS 康城",note:"290X（半全日）及 A28（全日）均由龍翔道一程直達日出康城總站，上蓋就係商場。"},
+  {cat:"kln_tko",cat2:"nt_west",from:"黃大仙（龍翔道）",to:"將軍澳新都城中心（寶琳）",q:"「由黃大仙龍翔道去寶琳新都城中心食飯，想一程直達唔轉車，落車行10分鐘內都可以，搭邊架？」",rt:"290",acc:["290","290A","290X"],walk:"📍 落車站：寶林公共運輸交匯處 / 景林邨｜🚶 步行約 2–5 分鐘即達新都城中心",note:"290、290A 及 290X 全部途經寶琳，落車行幾分鐘即到新都城中心。"},
+  {cat:"cross_harbour",cat2:"chuk_yuen",from:"竹園邨／天馬苑",to:"香港大學／薄扶林道（蒲飛路）",q:"「我喺竹園邨出發去港島薄扶林道／香港大學一帶，希望一程過海巴士直達，行10分鐘內到，搭幾號？」",rt:"103",acc:["103"],walk:"📍 落車站：香港大學西閘 / 蒲飛路總站｜🚶 步行約 2–6 分鐘到達",note:"103 由竹園邨總站開出，經紅隧、灣仔、金鐘及半山直達香港大學及蒲飛路。"},
+  {cat:"cross_harbour",cat2:"",from:"彩虹／鑽石山（龍翔道）",to:"中環街市／上環港澳碼頭",q:"「請問由鑽石山龍翔道過海去中環街市或上環信德中心，一程巴士直達唔轉車，行10分鐘內到，搭邊條？」",rt:"113",acc:["113"],walk:"📍 落車站：中環街市（德輔道中）/ 港澳碼頭（干諾道中）｜🚶 步行約 2–5 分鐘到達",note:"113 經龍翔道東段及紅隧直達灣仔、金鐘、中環德輔道中及上環。"},
+  {cat:"airport",cat2:"kln_tko",from:"黃大仙中心（龍翔道）",to:"香港國際機場一號客運大樓（離境大堂）",q:"「我拖住行李喺黃大仙龍翔道出發去機場一號客運大樓，要一程直達落車行10分鐘內到，邊幾條 A 線直達？」",rt:"A29",acc:["A29","A28"],walk:"📍 落車站：機場（1號客運大樓）離境大堂落客區｜🚶 步行約 2–3 分鐘直入登機櫃位",note:"A29 及 A28（全日）均停靠黃大仙龍翔道並直達機場一號客運大樓離境層。"}
+];
 
-    // ================= 2. 新界西 ntw (13 條) =================
-    {
-      id: "ntw-38",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 葵盛（東）",
-      answer: "38",
-      acceptableAnswers: ["38"],
-      termini: "葵盛(東) ↔ 平田",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山）及呈祥道往返葵興及葵盛。",
-      isCustom: false
-    },
-    {
-      id: "ntw-40",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 荃灣（麗城花園）",
-      answer: "40",
-      acceptableAnswers: ["40"],
-      termini: "荃灣(麗城花園) ↔ 麗港城",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）、呈祥道、葵涌及大窩口往返麗城花園。",
-      isCustom: false
-    },
-    {
-      id: "ntw-40p",
-      category: "ntw",
-      serviceType: "半全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 荃灣（如心廣場，經梨木樹）",
-      answer: "40P",
-      acceptableAnswers: ["40P"],
-      termini: "荃灣(如心廣場) ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "提供半全日（早上至晚上）服務，途經龍翔道及呈祥道往返石圍角、象山及如心廣場。",
-      isCustom: false
-    },
-    {
-      id: "ntw-42c",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 青衣（長亨邨）",
-      answer: "42C",
-      acceptableAnswers: ["42C"],
-      termini: "青衣(長亨) ↔ 藍田站",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）、呈祥道及青衣大橋往返青衣各邨。",
-      isCustom: false
-    },
-    {
-      id: "ntw-61x",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 屯門市中心（經悅湖山莊）",
-      answer: "61X",
-      acceptableAnswers: ["61X"],
-      termini: "屯門市中心 ↔ 九龍城碼頭",
-      operator: "九巴",
-      note: "途經龍翔道（黃大仙至畢架山段）、呈祥道及屯門公路往返屯門東南及市中心。",
-      isCustom: false
-    },
-    {
-      id: "ntw-62x",
-      category: "ntw",
-      serviceType: "半全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 屯門（兆康站南）",
-      answer: "62X",
-      acceptableAnswers: ["62X"],
-      termini: "兆康站(南) ↔ 鯉魚門邨",
-      operator: "九巴",
-      note: "半全日服務（早上至晚上），途經全段龍翔道及屯門公路往返屯門市中心及兆康。",
-      isCustom: false
-    },
-    {
-      id: "ntw-258d",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 屯門（寶田 / 良景 / 大興）",
-      answer: "258D",
-      acceptableAnswers: ["258D"],
-      termini: "寶田 ↔ 藍田站",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）及屯門公路往返屯門西北屋邨。",
-      isCustom: false
-    },
-    {
-      id: "ntw-259d",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 屯門（龍門居 / 屯門碼頭）",
-      answer: "259D",
-      acceptableAnswers: ["259D"],
-      termini: "屯門(龍門居) ↔ 鯉魚門邨",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）及屯門公路直達屯門碼頭區。",
-      isCustom: false
-    },
-    {
-      id: "ntw-268c",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 元朗（朗屏站）",
-      answer: "268C",
-      acceptableAnswers: ["268C"],
-      termini: "朗屏站 ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）、呈祥道及大欖隧道直達元朗大馬路及朗屏。",
-      isCustom: false
-    },
-    {
-      id: "ntw-269c",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 天水圍市中心",
-      answer: "269C",
-      acceptableAnswers: ["269C"],
-      termini: "天水圍市中心 ↔ 觀塘碼頭",
-      operator: "九巴",
-      note: "途經全段龍翔道（彩虹、黃大仙、畢架山）及大欖隧道直達天水圍各屋邨。",
-      isCustom: false
-    },
-    {
-      id: "ntw-290",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 荃灣西站（經順天、葵芳）",
-      answer: "290",
-      acceptableAnswers: ["290", "290A", "290X"],
-      termini: "將軍澳(彩明) ↔ 荃灣西站",
-      operator: "九巴",
-      note: "290、290A 及 290X 均途經龍翔道（彩虹、鑽石山、黃大仙、畢架山）往返荃灣西站。",
-      isCustom: false
-    },
-    {
-      id: "ntw-290a",
-      category: "ntw",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 荃灣西站（經秀茂坪、葵芳）",
-      answer: "290A",
-      acceptableAnswers: ["290A", "290"],
-      termini: "將軍澳(彩明) ↔ 荃灣西站",
-      operator: "九巴",
-      note: "途經龍翔道（畢架山至彩虹段），服務秀茂坪、寶達邨及荃灣市中心。",
-      isCustom: false
-    },
-    {
-      id: "ntw-290x",
-      category: "ntw",
-      serviceType: "半全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 荃灣西站（特快不經葵芳）",
-      answer: "290X",
-      acceptableAnswers: ["290X", "290", "290A"],
-      termini: "康城站 ↔ 荃灣西站",
-      operator: "九巴",
-      note: "半全日服務特快支線，途經龍翔道及呈祥道後經荃灣路直達荃灣西站。",
-      isCustom: false
-    },
+var S = {
+  routes: [],
+  refs: [],
+  qLinkId: null,
+  qNoteId: null,
+  undo: [],
+  redo: [],
+  batchDir: false,
+  batchMan: false,
+  selIds: {},
+  cat: "all",
+  mode: "mc",
+  wStyle: "mc",
+  list: [],
+  idx: 0,
+  sc: 0,
+  ok: 0,
+  st: 0,
+  bst: 0,
+  ans: false,
+  wrongs: [],
+  lastRes: null,
+  pendSh: null
+};
 
-    // ================= 3. 九龍區內 / 將軍澳 / 西貢 kln (12 條) =================
-    {
-      id: "kln-2f",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "黃大仙 / 畢架山龍翔道 ↔ 長沙灣（經深水埗）",
-      answer: "2F",
-      acceptableAnswers: ["2F"],
-      termini: "慈雲山(北) ↔ 長沙灣",
-      operator: "九巴",
-      note: "途經龍翔道（黃大仙至畢架山花園段），落南昌街往石硤尾、深水埗及長沙灣。",
-      isCustom: false
-    },
-    {
-      id: "kln-3c",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔官立中學 ↔ 尖沙咀（中港碼頭）",
-      answer: "3C",
-      acceptableAnswers: ["3C"],
-      termini: "慈雲山(北) ↔ 中港碼頭",
-      operator: "九巴",
-      note: "途經龍翔道（黃大仙站至天馬苑段），轉入竹園道、窩打老道及彌敦道往尖沙咀。",
-      isCustom: false
-    },
-    {
-      id: "kln-11c",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "黃大仙 / 鑽石山龍翔道 ↔ 上秀茂坪（經觀塘）",
-      answer: "11C",
-      acceptableAnswers: ["11C"],
-      termini: "竹園邨 ↔ 上秀茂坪",
-      operator: "九巴",
-      note: "由竹園開出後經龍翔道（黃大仙站、鑽石山、彩虹）往九龍灣、觀塘及上秀茂坪。",
-      isCustom: false
-    },
-    {
-      id: "kln-91",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "鑽石山 / 彩虹龍翔道 ↔ 清水灣（經香港科技大學）",
-      answer: "91",
-      acceptableAnswers: ["91"],
-      termini: "清水灣 ↔ 鑽石山站",
-      operator: "九巴",
-      note: "途經龍翔道東段（鑽石山站、彩虹邨）及清水灣道，經科大直達清水灣。",
-      isCustom: false
-    },
-    {
-      id: "kln-91m",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "鑽石山 / 彩虹龍翔道 ↔ 將軍澳寶琳（經科大）",
-      answer: "91M",
-      acceptableAnswers: ["91M"],
-      termini: "寶林 ↔ 鑽石山站",
-      operator: "九巴",
-      note: "途經龍翔道東段（鑽石山站、彩虹邨）、清水灣道、科大及坑口直達寶林。",
-      isCustom: false
-    },
-    {
-      id: "kln-92",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "鑽石山 / 彩虹龍翔道 ↔ 西貢市中心",
-      answer: "92",
-      acceptableAnswers: ["92"],
-      termini: "西貢 ↔ 鑽石山站",
-      operator: "九巴",
-      note: "途經龍翔道東段（鑽石山站、彩虹邨）、清水灣道及西貢公路直達西貢市中心。",
-      isCustom: false
-    },
-    {
-      id: "kln-95",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "彩虹 / 龍翔道東段 ↔ 佐敦（西九龍站）（經翠林、康盛）",
-      answer: "95",
-      acceptableAnswers: ["95"],
-      termini: "翠林 ↔ 佐敦(西九龍站)",
-      operator: "九巴",
-      note: "途經彩虹交匯處及龍翔道東段往返將軍澳山上（翠林、康盛花園）與九龍城、佐敦。",
-      isCustom: false
-    },
-    {
-      id: "kln-98c",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "彩虹 / 龍翔道東段 ↔ 將軍澳坑口（北）（經旺角、美孚）",
-      answer: "98C",
-      acceptableAnswers: ["98C"],
-      termini: "坑口(北) ↔ 美孚",
-      operator: "九巴",
-      note: "途經彩虹交匯處連接龍翔道東段，橫貫將軍澳、九龍城、旺角及美孚。",
-      isCustom: false
-    },
-    {
-      id: "kln-214",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "黃大仙 / 畢架山龍翔道 ↔ 油塘（經安達邨、安泰邨）",
-      answer: "214",
-      acceptableAnswers: ["214"],
-      termini: "油塘 ↔ 長沙灣(甘泉街)",
-      operator: "九巴",
-      note: "途經全段龍翔道（畢架山、黃大仙、鑽石山、彩虹），上安達臣道發展區直達油塘。",
-      isCustom: false
-    },
-    {
-      id: "kln-290-tko",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "黃大仙 / 龍翔道 ↔ 將軍澳（寶琳 / 坑口 / 調景嶺彩明）",
-      answer: "290",
-      acceptableAnswers: ["290", "290A"],
-      termini: "將軍澳(彩明) ↔ 荃灣西站",
-      operator: "九巴",
-      note: "290（經順天）及 290A（經秀茂坪）均途經龍翔道（黃大仙、鑽石山、彩虹）往將軍澳。",
-      isCustom: false
-    },
-    {
-      id: "kln-296c",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "彩虹 / 龍翔道東段 ↔ 將軍澳尚德（經深水埗、旺角）",
-      answer: "296C",
-      acceptableAnswers: ["296C"],
-      termini: "尚德 ↔ 長沙灣(海盈邨)",
-      operator: "九巴",
-      note: "途經彩虹交匯處連接龍翔道東段，經將軍澳隧道特快往返尚德與西九龍。",
-      isCustom: false
-    },
-    {
-      id: "kln-297",
-      category: "kln",
-      serviceType: "全日服務",
-      question: "彩虹 / 龍翔道東段 ↔ 將軍澳坑口（北）（經紅磡）",
-      answer: "297",
-      acceptableAnswers: ["297"],
-      termini: "坑口(北) ↔ 紅磡(紅鸞道)",
-      operator: "九巴",
-      note: "途經彩虹交匯處及龍翔道東段，經將軍澳隧道及土瓜灣往返坑口與紅磡。",
-      isCustom: false
-    },
+function cl(o){ return JSON.parse(JSON.stringify(o)); }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function nUrl(u){ var s=(u||"").trim(); if(!s)return ""; return /^https?:\/\//i.test(s)?s:("https://"+s); }
 
-    // ================= 4. 過海隧道線 xh (3 條) =================
-    {
-      id: "xh-113",
-      category: "xh",
-      serviceType: "全日服務",
-      question: "彩虹 / 鑽石山龍翔道 ↔ 中環 / 堅尼地城（經紅隧）",
-      answer: "113",
-      acceptableAnswers: ["113"],
-      termini: "彩虹 ↔ 堅尼地城(卑路乍灣)",
-      operator: "九巴 / 城巴",
-      note: "途經龍翔道東段（彩虹、鑽石山）、九龍城、紅隧、灣仔、金鐘、中環及上環往堅尼地城。",
-      isCustom: false
-    },
-    {
-      id: "xh-116",
-      category: "xh",
-      serviceType: "全日服務",
-      question: "黃大仙 / 鑽石山龍翔道 ↔ 銅鑼灣 / 鰂魚涌（經紅隧）",
-      answer: "116",
-      acceptableAnswers: ["116"],
-      termini: "慈雲山(中) ↔ 鰂魚涌",
-      operator: "九巴 / 城巴",
-      note: "途經龍翔道（黃大仙站、鑽石山）、九龍城、紅隧、銅鑼灣及北角直達鰂魚涌。",
-      isCustom: false
-    },
-    {
-      id: "xh-671",
-      category: "xh",
-      serviceType: "全日服務",
-      question: "黃大仙 / 鑽石山龍翔道 ↔ 香港仔 / 鴨脷洲（經東隧）",
-      answer: "671",
-      acceptableAnswers: ["671"],
-      termini: "鴨脷洲(利樂街) ↔ 鑽石山站",
-      operator: "九巴 / 城巴",
-      note: "途經龍翔道（黃大仙站、鑽石山）、東區海底隧道、銅鑼灣及香港仔隧道直達鴨脷洲。",
-      isCustom: false
-    },
+var tTmr=null;
+function toast(m,err){
+  var e=document.getElementById("toast");
+  e.textContent=m;
+  e.className="toast show"+(err?" err":"");
+  clearTimeout(tTmr);
+  tTmr=setTimeout(function(){ e.className="toast"; }, 3000);
+}
 
-    // ================= 5. 機場及大嶼山 air (7 條) =================
-    {
-      id: "air-a26",
-      category: "air",
-      serviceType: "半全日服務",
-      question: "黃大仙 / 畢架山龍翔道 ↔ 香港國際機場（油塘開出）",
-      answer: "A26",
-      acceptableAnswers: ["A26"],
-      termini: "油塘 ↔ 機場(地面運輸中心)",
-      operator: "城巴",
-      note: "城巴機場快線，途經安達臣道、龍翔道（鑽石山、黃大仙、畢架山）及青嶼幹線直達機場。",
-      isCustom: false
-    },
-    {
-      id: "air-a29",
-      category: "air",
-      serviceType: "全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 香港國際機場（寶琳開出）",
-      answer: "A29",
-      acceptableAnswers: ["A29"],
-      termini: "將軍澳(寶琳) ↔ 機場(地面運輸中心)",
-      operator: "城巴",
-      note: "城巴皇牌機場快線，途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山）特快直達機場。",
-      isCustom: false
-    },
-    {
-      id: "air-e22",
-      category: "air",
-      serviceType: "全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（藍田北開出）",
-      answer: "E22",
-      acceptableAnswers: ["E22", "E22A"],
-      termini: "藍田(北) ↔ 機場博覽館",
-      operator: "城巴",
-      note: "途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山）、九龍塘及青衣連接東涌及機場。",
-      isCustom: false
-    },
-    {
-      id: "air-e22a",
-      category: "air",
-      serviceType: "全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（康盛花園開出）",
-      answer: "E22A",
-      acceptableAnswers: ["E22A", "E22"],
-      termini: "將軍澳(康盛花園) ↔ 機場博覽館",
-      operator: "城巴",
-      note: "途經全段龍翔道（彩虹、鑽石山、黃大仙、畢架山），服務將軍澳及東九龍往返東涌及機場。",
-      isCustom: false
-    },
-    {
-      id: "air-e22p",
-      category: "air",
-      serviceType: "半全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（油塘特快不經九龍塘）",
-      answer: "E22P",
-      acceptableAnswers: ["E22P"],
-      termini: "油塘 ↔ 機場博覽館",
-      operator: "城巴",
-      note: "特快支線，途經龍翔道（彩虹、鑽石山、黃大仙、畢架山）後經呈祥道直上青嶼幹線。",
-      isCustom: false
-    },
-    {
-      id: "air-e22s",
-      category: "air",
-      serviceType: "半全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 東涌滿東邨（將軍澳特快）",
-      answer: "E22S",
-      acceptableAnswers: ["E22S"],
-      termini: "東涌(滿東邨) ↔ 將軍澳(寶琳)",
-      operator: "城巴",
-      note: "途經將軍澳隧道、龍翔道（彩虹、鑽石山、黃大仙、畢架山）及青嶼幹線往返東涌滿東邨。",
-      isCustom: false
-    },
-    {
-      id: "air-e22x",
-      category: "air",
-      serviceType: "半全日服務",
-      question: "彩虹 / 黃大仙龍翔道 ↔ 機場博覽館（油塘經觀塘特快）",
-      answer: "E22X",
-      acceptableAnswers: ["E22X"],
-      termini: "油塘 ↔ 機場博覽館",
-      operator: "城巴",
-      note: "經觀塘道、龍翔道（彩虹、鑽石山、黃大仙、畢架山）及呈祥道特快往返機場。",
-      isCustom: false
-    }
-  ];
+function updSaveBadge(ok, ts){
+  var txt = ok ? ("✅ 已永久儲存" + (ts ? " ("+ts+")" : "")) : "⚠️ 尚未儲存";
+  var b1 = document.getElementById("lobby-save-st");
+  var b2 = document.getElementById("man-save-st");
+  if(b1) b1.textContent = txt;
+  if(b2) b2.textContent = txt;
+}
 
-  /* ==================== 狀態管理 ==================== */
-  var state = {
-    questions: [],
-    undoStack: [],
-    redoStack: [],
-    selectedCat: "all",
-    selectedMode: "choice",
-    quizPool: [],
-    quizIndex: 0,
-    score: 0,
-    correctCount: 0,
-    streak: 0,
-    bestStreak: 0,
-    answered: false,
-    wrongItems: [],
-    lastResult: null,
-    pendingSharedDeck: null,
-    toastTimer: null
+function normRoute(r){
+  var numStr = String(r.num || r.route || "").toUpperCase();
+  var accArr = Array.isArray(r.accept) && r.accept.length ? r.accept : (Array.isArray(r.accepted) && r.accepted.length ? r.accepted : [numStr]);
+  var d1 = r.dir || r.cat || "kln_tko";
+  if(d1 === "cross") d1 = "cross_harbour";
+  var d2 = r.dir2 || r.cat2 || "";
+  if(d2 === "cross") d2 = "cross_harbour";
+  var isCy = typeof r.isChukYuen === "boolean" ? r.isChukYuen : (d1 === "chukyuen" || d2 === "chukyuen" || ((r.stops||r.direction||"").indexOf("竹園") !== -1) || ((r.stops||r.direction||"").indexOf("翠竹") !== -1));
+  if(d1 === "chukyuen") d1 = "kln_tko";
+  if(d2 === "chukyuen") d2 = "";
+  return {
+    id: r.id || ("c-" + Math.random().toString(36).slice(2,7)),
+    num: numStr,
+    accept: accArr,
+    op: r.op || r.operator || "九巴",
+    type: r.type || r.serviceType || "全日服務",
+    dir: d1,
+    dir2: d2,
+    isChukYuen: isCy,
+    stops: r.stops || r.direction || "",
+    q: r.q || r.question || (r.stops || ""),
+    desc: r.desc || r.description || "",
+    note: r.note || r.userNote || "",
+    link: r.link || ""
   };
+}
 
-  function cloneData(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function shuffle(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+function load(){
+  var loadedUser = false;
+  try{
+    if(window.location.hash.indexOf("#saved=") === 0){
+      var hObj = parseSh(window.location.hash.replace("#saved=", "#share="));
+      if(hObj && Array.isArray(hObj.r) && hObj.r.length){
+        S.routes = hObj.r.map(normRoute);
+        if(Array.isArray(hObj.l) && hObj.l.length) S.refs = hObj.l;
+        loadedUser = true;
+        updSaveBadge(true, "網址狀態已載入");
+      }
     }
-    return copy;
+  }catch(e){}
+
+  if(!loadedUser){
+    try{
+      var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+      if(raw && raw.userModified && Array.isArray(raw.routes) && raw.routes.length){
+        S.routes = raw.routes.map(normRoute);
+        loadedUser = true;
+        updSaveBadge(true, raw.savedAt || "");
+      }
+    }catch(e){}
   }
 
-  function showToast(message, isError) {
-    var banner = document.getElementById("toast-banner");
-    var textEl = document.getElementById("toast-text");
-    if (!banner || !textEl) return;
-
-    textEl.textContent = message;
-    if (isError) {
-      banner.classList.add("error");
-    } else {
-      banner.classList.remove("error");
-    }
-    banner.classList.add("show");
-
-    if (state.toastTimer) clearTimeout(state.toastTimer);
-    state.toastTimer = setTimeout(function() {
-      banner.classList.remove("show");
-    }, 3200);
-  }
-
-  /* ==================== LocalStorage 讀寫 ==================== */
-  function loadQuestions() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          state.questions = parsed;
-          return;
+  if(!loadedUser){
+    try{
+      if(window.name && window.name.indexOf(WNAME_PREFIX) === 0){
+        var wRaw = JSON.parse(window.name.slice(WNAME_PREFIX.length));
+        if(wRaw && Array.isArray(wRaw.routes) && wRaw.routes.length){
+          S.routes = wRaw.routes.map(normRoute);
+          loadedUser = true;
+          updSaveBadge(true, wRaw.savedAt || "暫存還原");
         }
       }
-    } catch (err) {
-      console.warn("LocalStorage read skipped:", err);
+    }catch(e){}
+  }
+
+  if(!loadedUser || !S.routes.length){
+    S.routes = cl(DEF_ROUTES);
+    save(false);
+  }
+  try{
+    var f = JSON.parse(localStorage.getItem(RKEY) || "null");
+    if(Array.isArray(f) && f.length) S.refs = f;
+  }catch(e){}
+  if(!S.refs.length){
+    S.refs = cl(DEF_REFS);
+    saveRefs();
+  }
+
+  try{
+    if(window.self !== window.top || window.location.protocol === "about:" || window.location.protocol === "data:"){
+      var tip = document.getElementById("sandbox-tip");
+      if(tip) tip.classList.remove("hidden");
     }
-    state.questions = cloneData(DEFAULT_QUESTIONS);
-    saveQuestions();
+  }catch(e){
+    var tip2 = document.getElementById("sandbox-tip");
+    if(tip2) tip2.classList.remove("hidden");
   }
+}
 
-  function saveQuestions() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.questions));
-    } catch (err) {
-      console.warn("LocalStorage write failed:", err);
-    }
-    updateAllCounters();
-  }
+function save(manual){
+  var now = new Date();
+  var ts = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0") + ":" + String(now.getSeconds()).padStart(2,"0");
+  var payload = {
+    version: 3,
+    userModified: true,
+    savedAt: ts,
+    routes: S.routes,
+    customLinks: S.refs
+  };
+  var lsOk = false;
+  try{
+    localStorage.setItem(KEY, JSON.stringify(payload));
+    lsOk = true;
+  }catch(e){}
+  try{
+    window.name = WNAME_PREFIX + JSON.stringify(payload);
+  }catch(e){}
+  try{
+    var code = btoa(encodeURIComponent(JSON.stringify({ r: S.routes, l: S.refs })));
+    window.history.replaceState(null, "", "#saved=" + code);
+  }catch(e){}
 
-  /* ==================== 更新所有計數標籤 ==================== */
-  function updateAllCounters() {
-    var total = state.questions.length;
-    var counts = { all: total, nte: 0, ntw: 0, kln: 0, xh: 0, air: 0 };
-    var customCount = 0;
-
-    for (var i = 0; i < state.questions.length; i++) {
-      var q = state.questions[i];
-      if (counts.hasOwnProperty(q.category)) {
-        counts[q.category]++;
-      }
-      if (q.isCustom) customCount++;
-    }
-
-    var elAll = document.getElementById("count-all");
-    var elNte = document.getElementById("count-nte");
-    var elNtw = document.getElementById("count-ntw");
-    var elKln = document.getElementById("count-kln");
-    var elXh = document.getElementById("count-xh");
-    var elAir = document.getElementById("count-air");
-
-    if (elAll) elAll.textContent = counts.all;
-    if (elNte) elNte.textContent = counts.nte;
-    if (elNtw) elNtw.textContent = counts.ntw;
-    if (elKln) elKln.textContent = counts.kln;
-    if (elXh) elXh.textContent = counts.xh;
-    if (elAir) elAir.textContent = counts.air;
-
-    var navBadge = document.getElementById("nav-total-count");
-    var manTotal = document.getElementById("manage-total-count");
-    var manDef = document.getElementById("manage-default-count");
-    var manCus = document.getElementById("manage-custom-count");
-
-    if (navBadge) navBadge.textContent = total;
-    if (manTotal) manTotal.textContent = total;
-    if (manDef) manDef.textContent = Math.max(0, total - customCount);
-    if (manCus) manCus.textContent = customCount;
-  }
-
-  /* ==================== 分頁導覽切換 ==================== */
-  function switchTab(tabName) {
-    var tabs = document.querySelectorAll(".nav-tab");
-    for (var i = 0; i < tabs.length; i++) {
-      if (tabs[i].getAttribute("data-tab") === tabName) {
-        tabs[i].classList.add("active");
-      } else {
-        tabs[i].classList.remove("active");
-      }
-    }
-
-    var views = document.querySelectorAll(".view-section");
-    for (var j = 0; j < views.length; j++) {
-      views[j].classList.remove("active");
-    }
-
-    var target = document.getElementById("view-" + tabName);
-    if (target) target.classList.add("active");
-
-    if (tabName === "directory") renderDirectory();
-    if (tabName === "manage") renderManageList();
-  }
-
-  /* ==================== Undo / Redo 歷史引擎 ==================== */
-  function pushHistory(label) {
-    state.undoStack.push({
-      snapshot: cloneData(state.questions),
-      label: label
-    });
-    if (state.undoStack.length > MAX_HISTORY) {
-      state.undoStack.shift();
-    }
-    state.redoStack = [];
-    updateHistoryUI();
-  }
-
-  function performUndo() {
-    if (state.undoStack.length === 0) return;
-    var entry = state.undoStack.pop();
-    state.redoStack.push({
-      snapshot: cloneData(state.questions),
-      label: entry.label
-    });
-    state.questions = entry.snapshot;
-    saveQuestions();
-    resetEditorForm();
-    renderManageList();
-    renderDirectory();
-    updateHistoryUI();
-    showToast("↩️ 已復原：" + entry.label);
-  }
-
-  function performRedo() {
-    if (state.redoStack.length === 0) return;
-    var entry = state.redoStack.pop();
-    state.undoStack.push({
-      snapshot: cloneData(state.questions),
-      label: entry.label
-    });
-    state.questions = entry.snapshot;
-    saveQuestions();
-    resetEditorForm();
-    renderManageList();
-    renderDirectory();
-    updateHistoryUI();
-    showToast("↪️ 已重做：" + entry.label);
-  }
-
-  function updateHistoryUI() {
-    var undoBtn = document.getElementById("editor-undo-btn");
-    var redoBtn = document.getElementById("editor-redo-btn");
-    var undoText = document.getElementById("undo-steps-text");
-    var redoText = document.getElementById("redo-steps-text");
-
-    if (undoBtn) undoBtn.disabled = state.undoStack.length === 0;
-    if (redoBtn) redoBtn.disabled = state.redoStack.length === 0;
-    if (undoText) undoText.textContent = state.undoStack.length;
-    if (redoText) redoText.textContent = state.redoStack.length;
-  }
-
-  /* ==================== 問答遊戲核心邏輯 ==================== */
-  function startQuiz(playAllInCat) {
-    var pool = state.questions.filter(function(q) {
-      return state.selectedCat === "all" || q.category === state.selectedCat;
-    });
-
-    if (pool.length === 0) {
-      showToast("所選方向暫無題目，請轉用其他分類或新增題目！", true);
-      return;
-    }
-
-    var shuffled = shuffle(pool);
-    state.quizPool = playAllInCat ? shuffled : shuffled.slice(0, 10);
-    state.quizIndex = 0;
-    state.score = 0;
-    state.correctCount = 0;
-    state.streak = 0;
-    state.bestStreak = 0;
-    state.wrongItems = [];
-
-    document.getElementById("q-total").textContent = state.quizPool.length;
-    document.getElementById("score-num").textContent = "0";
-    updateStreakUI();
-
-    document.getElementById("quiz-setup").classList.add("hidden");
-    document.getElementById("quiz-result").classList.add("hidden");
-    document.getElementById("quiz-play").classList.remove("hidden");
-
-    renderCurrentQuestion();
-  }
-
-  function quitQuiz() {
-    document.getElementById("quiz-play").classList.add("hidden");
-    document.getElementById("quiz-result").classList.add("hidden");
-    document.getElementById("quiz-setup").classList.remove("hidden");
-  }
-
-  function renderCurrentQuestion() {
-    state.answered = false;
-    var q = state.quizPool[state.quizIndex];
-
-    document.getElementById("q-index").textContent = state.quizIndex + 1;
-    var svcPill = document.getElementById("q-service-pill");
-    svcPill.textContent = q.serviceType || "全日服務";
-    svcPill.className = "pill " + ((q.serviceType || "").indexOf("半全日") !== -1 ? "pill-amber" : "pill-green");
-
-    document.getElementById("q-operator").textContent = q.operator || "九巴";
-    document.getElementById("q-prompt").textContent = q.question;
-    document.getElementById("q-cat-label").textContent = "方向：" + (CATEGORY_NAMES[q.category] || q.category);
-
-    document.getElementById("feedback-box").classList.add("hidden");
-
-    var choicesContainer = document.getElementById("choices-container");
-    var inputContainer = document.getElementById("input-container");
-
-    if (state.selectedMode === "choice") {
-      choicesContainer.classList.remove("hidden");
-      inputContainer.classList.add("hidden");
-      renderChoices(q);
+  updSaveBadge(true, ts + (lsOk ? "" : " · 網址備援"));
+  if(manual){
+    if(lsOk){
+      toast("💾 已永久儲存目前 " + S.routes.length + " 條路線與備注！（" + ts + "）");
     } else {
-      choicesContainer.classList.add("hidden");
-      inputContainer.classList.remove("hidden");
-      var inp = document.getElementById("answer-text-input");
-      inp.value = "";
-      inp.disabled = false;
-      document.getElementById("submit-text-btn").disabled = false;
-      setTimeout(function() { inp.focus(); }, 60);
+      toast("💾 已寫入網址狀態！跨視窗請按「🔗 產生永久保存連結」或「⬇️ 下載 JSON」。");
     }
   }
+  cnts();
+}
 
-  function renderChoices(q) {
-    var container = document.getElementById("choices-container");
-    container.innerHTML = "";
+function saveRefs(){
+  try{ localStorage.setItem(RKEY, JSON.stringify(S.refs)); }catch(e){}
+}
 
-    var validUpper = q.acceptableAnswers.map(function(a) { return a.toUpperCase(); });
-    var allRoutes = [];
-    for (var i = 0; i < state.questions.length; i++) {
-      var ans = state.questions[i].answer.toUpperCase();
-      if (validUpper.indexOf(ans) === -1 && allRoutes.indexOf(ans) === -1) {
-        allRoutes.push(ans);
-      }
-    }
+function matchCat(r, target){
+  if(target === "all") return true;
+  if(target === "chuk_yuen") return !!r.isChukYuen;
+  return r.dir === target || r.dir2 === target;
+}
 
-    var backups = ["89", "89D", "290A", "258D", "268C", "214", "116", "A29"];
-    for (var b = 0; b < backups.length; b++) {
-      if (validUpper.indexOf(backups[b]) === -1 && allRoutes.indexOf(backups[b]) === -1) {
-        allRoutes.push(backups[b]);
-      }
-    }
-
-    var distractors = shuffle(allRoutes).slice(0, 3);
-    var options = shuffle([q.answer].concat(distractors));
-
-    for (var k = 0; k < options.length; k++) {
-      var opt = options[k];
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "choice-btn";
-      btn.setAttribute("data-route", opt);
-      btn.innerHTML = '<span class="route-label">巴士路線</span><span class="route-num">' + escapeHtml(opt) + '</span>';
-      container.appendChild(btn);
-    }
+function cnts(){
+  var c = { all: S.routes.length, nt_east:0, nt_west:0, kln_tko:0, cross_harbour:0, airport:0, chuk_yuen:0 };
+  var keys = ["nt_east","nt_west","kln_tko","cross_harbour","airport","chuk_yuen"];
+  for(var i=0; i<S.routes.length; i++){
+    for(var k=0; k<keys.length; k++) if(matchCat(S.routes[i], keys[k])) c[keys[k]]++;
   }
+  document.getElementById("c-all").textContent = c.all;
+  document.getElementById("c-nte").textContent = c.nt_east;
+  document.getElementById("c-ntw").textContent = c.nt_west;
+  document.getElementById("c-kln").textContent = c.kln_tko;
+  document.getElementById("c-cht").textContent = c.cross_harbour;
+  document.getElementById("c-air").textContent = c.airport;
+  document.getElementById("c-cy").textContent = c.chuk_yuen;
+  document.getElementById("nav-cnt").textContent = c.all;
+  document.getElementById("m-tot").textContent = c.all;
+}
 
-  function handleChoiceSelection(selectedRoute, btnEl) {
-    if (state.answered) return;
-    state.answered = true;
+function goTab(t){
+  var ts = document.querySelectorAll(".tab");
+  for(var i=0; i<ts.length; i++) ts[i].classList.toggle("active", ts[i].getAttribute("data-tab") === t);
+  var vs = document.querySelectorAll(".tab-panel");
+  for(var j=0; j<vs.length; j++) vs[j].classList.toggle("active", vs[j].id === "view-" + t);
+  if(t === "directory") renderDir();
+  if(t === "manage") renderMan();
+}
 
-    var q = state.quizPool[state.quizIndex];
-    var validUpper = q.acceptableAnswers.map(function(a) { return a.toUpperCase(); });
-    var isCorrect = validUpper.indexOf(selectedRoute.toUpperCase()) !== -1;
+function pushU(lbl){
+  S.undo.push({ d: cl(S.routes), l: lbl });
+  if(S.undo.length > 30) S.undo.shift();
+  S.redo = [];
+  updHist();
+}
+function doUndo(){
+  if(!S.undo.length) return;
+  var x = S.undo.pop();
+  S.redo.push({ d: cl(S.routes), l: x.l });
+  S.routes = x.d;
+  save(false); rstEd(); renderMan(); renderDir(); updHist();
+  toast("↩️ 已復原：" + x.l);
+}
+function doRedo(){
+  if(!S.redo.length) return;
+  var x = S.redo.pop();
+  S.undo.push({ d: cl(S.routes), l: x.l });
+  S.routes = x.d;
+  save(false); rstEd(); renderMan(); renderDir(); updHist();
+  toast("↪️ 已重做：" + x.l);
+}
+function updHist(){
+  var hasU = S.undo.length > 0, hasR = S.redo.length > 0;
+  document.getElementById("btn-undo").disabled = !hasU;
+  document.getElementById("btn-redo").disabled = !hasR;
+  var du = document.getElementById("dir-undo"), dr = document.getElementById("dir-redo");
+  if(du) du.disabled = !hasU;
+  if(dr) dr.disabled = !hasR;
+  document.getElementById("u-cnt").textContent = S.undo.length;
+  document.getElementById("r-cnt").textContent = S.redo.length;
+}
 
-    var btns = document.querySelectorAll("#choices-container .choice-btn");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].disabled = true;
-      var r = btns[i].getAttribute("data-route").toUpperCase();
-      if (r === q.answer.toUpperCase()) {
-        btns[i].classList.add("correct");
-      } else if (btns[i] === btnEl && !isCorrect) {
-        btns[i].classList.add("wrong");
-      }
-    }
-
-    evaluateAnswer(isCorrect, selectedRoute, q);
+function shuf(a){
+  var b = a.slice();
+  for(var i=b.length-1; i>0; i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = b[i]; b[i] = b[j]; b[j] = t;
   }
-
-  function handleTextSubmit() {
-    if (state.answered) return;
-    var inp = document.getElementById("answer-text-input");
-    var val = inp.value.trim().toUpperCase().replace(/\s+/g, "");
-    if (!val) {
-      showToast("請先輸入巴士路線編號！", true);
-      inp.focus();
-      return;
-    }
-
-    state.answered = true;
-    inp.disabled = true;
-    document.getElementById("submit-text-btn").disabled = true;
-
-    var q = state.quizPool[state.quizIndex];
-    var validUpper = q.acceptableAnswers.map(function(a) { return a.toUpperCase(); });
-    var isCorrect = validUpper.indexOf(val) !== -1;
-
-    evaluateAnswer(isCorrect, val, q);
-  }
-
-  function evaluateAnswer(isCorrect, userAnswer, q) {
-    var box = document.getElementById("feedback-box");
-    var heading = document.getElementById("feedback-heading");
-    var detail = document.getElementById("feedback-detail");
-    var noteText = document.getElementById("feedback-note-text");
-    var nextBtn = document.getElementById("next-question-btn");
-
-    if (isCorrect) {
-      state.correctCount++;
-      state.streak++;
-      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-      var basePoints = state.selectedMode === "input" ? 150 : 100;
-      state.score += basePoints + (state.streak - 1) * 20;
-
-      box.className = "feedback-box correct";
-      heading.style.color = "#166534";
-      heading.textContent = state.streak >= 3 ? ("🔥 太犀利喇！" + state.streak + " 連勝答中！") : "✅ 答啱咗！準時上車！";
-    } else {
-      state.streak = 0;
-      state.wrongItems.push({
-        question: q.question,
-        userAnswer: userAnswer,
-        correctAnswer: q.answer,
-        termini: q.termini
-      });
-
-      box.className = "feedback-box wrong";
-      heading.style.color = "#991B1B";
-      heading.textContent = "❌ 搭錯車喇！睇下正確路線：";
-    }
-
-    var alts = q.acceptableAnswers.filter(function(a) { return a.toUpperCase() !== q.answer.toUpperCase(); });
-    var altBadge = alts.length > 0 ? ' <span class="pill pill-amber">其他接受答案：' + escapeHtml(alts.join(" / ")) + '</span>' : "";
-
-    detail.innerHTML = '標準路線：<span class="pill" style="background:#18181B; color:#FBC02D; font-size:15px;">' + escapeHtml(q.answer) + '</span>' +
-      altBadge +
-      '<div style="font-size:12px; color:#52525B; margin-top:4px;">官方總站：' + escapeHtml(q.termini || "未設定") + '（' + escapeHtml(q.serviceType || "全日服務") + '）</div>';
-
-    noteText.textContent = q.note || "途經龍翔道的全日或半全日巴士路線。";
-
-    document.getElementById("score-num").textContent = state.score;
-    updateStreakUI();
-
-    nextBtn.textContent = (state.quizIndex === state.quizPool.length - 1)
-      ? "🏁 抵達終點站 • 查看成績單 →"
-      : "下一站 →";
-
-    box.classList.remove("hidden");
-  }
-
-  function updateStreakUI() {
-    var pill = document.getElementById("streak-pill");
-    var num = document.getElementById("streak-num");
-    if (state.streak >= 2) {
-      pill.classList.remove("hidden");
-      num.textContent = state.streak;
-    } else {
-      pill.classList.add("hidden");
-    }
-  }
-
-  function goNextQuestion() {
-    state.quizIndex++;
-    if (state.quizIndex < state.quizPool.length) {
-      renderCurrentQuestion();
-    } else {
-      showQuizResults();
-    }
-  }
-
-  function showQuizResults() {
-    document.getElementById("quiz-play").classList.add("hidden");
-    document.getElementById("quiz-result").classList.remove("hidden");
-
-    var total = state.quizPool.length;
-    var ratio = total > 0 ? (state.correctCount / total) : 0;
-
-    state.lastResult = {
-      score: state.score,
-      correct: state.correctCount,
-      total: total
-    };
-
-    document.getElementById("res-score").textContent = state.score;
-    document.getElementById("res-accuracy").textContent = state.correctCount + "/" + total;
-    document.getElementById("res-best-streak").textContent = state.bestStreak;
-
-    var rankEl = document.getElementById("result-rank");
-    var rankDescEl = document.getElementById("result-rank-desc");
-
-    if (ratio === 1) {
-      rankEl.textContent = "🏆 龍翔道殿堂級巴迷車神";
-      rankDescEl.textContent = "100% 全中！由彩虹到畢架山所有龍翔道全日線你都瞭如指掌！";
-    } else if (ratio >= 0.7) {
-      rankEl.textContent = "🚌 龍翔道資深老司機";
-      rankDescEl.textContent = "好犀利！絕大部分途經龍翔道嘅巴士線都難唔到你！";
-    } else if (ratio >= 0.4) {
-      rankEl.textContent = "💳 東九龍通勤常客";
-      rankDescEl.textContent = "成績唔錯！可以去「龍翔道路線表」再溫習下其他方向路線！";
-    } else {
-      rankEl.textContent = "🗺️ 龍翔道轉車新手";
-      rankDescEl.textContent = "平時搭港鐵觀塘線多過搭巴士？熟習下龍翔道路線再挑戰吧！";
-    }
-
-    var wrongBox = document.getElementById("wrong-review-box");
-    var wrongList = document.getElementById("wrong-review-items");
-    if (state.wrongItems.length > 0) {
-      wrongBox.classList.remove("hidden");
-      wrongList.innerHTML = state.wrongItems.map(function(w) {
-        return '<div class="wrong-item"><strong>' + escapeHtml(w.question) + '</strong>：你答咗 <span style="color:#DC2626; font-weight:800;">' +
-          escapeHtml(w.userAnswer) + '</span>，正確係 <span style="color:#16A34A; font-weight:900;">' + escapeHtml(w.correctAnswer) + '</span></div>';
-      }).join("");
-    } else {
-      wrongBox.classList.add("hidden");
-    }
-  }
-
-  /* ==================== 路線溫習表渲染 ==================== */
-  function renderDirectory() {
-    var kw = (document.getElementById("dir-search-input").value || "").trim().toLowerCase();
-    var cat = document.getElementById("dir-cat-select").value;
-    var svc = document.getElementById("dir-service-select").value;
-    var grid = document.getElementById("directory-grid");
-
-    var filtered = state.questions.filter(function(q) {
-      if (cat !== "all" && q.category !== cat) return false;
-      if (svc !== "all" && q.serviceType !== svc) return false;
-      if (!kw) return true;
-      return q.answer.toLowerCase().indexOf(kw) !== -1 ||
-        q.question.toLowerCase().indexOf(kw) !== -1 ||
-        (q.termini && q.termini.toLowerCase().indexOf(kw) !== -1) ||
-        (q.note && q.note.toLowerCase().indexOf(kw) !== -1);
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:32px; color:#71717A; font-weight:700;">搵唔到符合條件嘅龍翔道巴士路線</div>';
-      return;
-    }
-
-    grid.innerHTML = filtered.map(function(q) {
-      var isSemi = (q.serviceType || "").indexOf("半全日") !== -1;
-      var pillClass = isSemi ? "pill-amber" : "pill-green";
-      var customBadge = q.isCustom ? '<span class="pill" style="background:#F3E8FF; color:#7E22CE;">自訂</span>' : "";
-      return '<div class="route-card">' +
-        '<div>' +
-          '<div class="route-card-top">' +
-            '<div class="route-badge-lg">' + escapeHtml(q.answer) + '</div>' +
-            '<div>' +
-              '<div style="font-weight:900; font-size:15px;">' + escapeHtml(q.question) + '</div>' +
-              '<div style="font-size:12px; color:#52525B; margin-top:2px;">總站：' + escapeHtml(q.termini || "未填寫") + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div style="font-size:12px; color:#3F3F46; background:#fff; padding:8px 10px; border-radius:10px; margin-top:10px; border:1px solid #F4F4F5;">' +
-            escapeHtml(q.note || "途經龍翔道的全日或半全日巴士路線。") +
-          '</div>' +
-        '</div>' +
-        '<div class="route-card-footer">' +
-          '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
-            '<span class="pill ' + pillClass + '">' + escapeHtml(q.serviceType || "全日服務") + '</span>' +
-            '<span style="color:#52525B; font-weight:700;">' + escapeHtml(q.operator || "九巴") + '</span>' +
-            customBadge +
-          '</div>' +
-          '<button type="button" class="btn-tool" data-edit-dir-id="' + escapeHtml(q.id) + '">✏️ 修改</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-  }
-
-  /* ==================== 自訂題庫管理與編輯 ==================== */
-  function renderManageList() {
-    var kw = (document.getElementById("manage-search-input").value || "").trim().toLowerCase();
-    var container = document.getElementById("manage-list");
-
-    var filtered = state.questions.filter(function(q) {
-      if (!kw) return true;
-      return q.answer.toLowerCase().indexOf(kw) !== -1 ||
-        q.question.toLowerCase().indexOf(kw) !== -1 ||
-        (q.termini && q.termini.toLowerCase().indexOf(kw) !== -1);
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = '<div style="text-align:center; padding:24px; color:#71717A; font-weight:700;">搵唔到相關題目</div>';
-      return;
-    }
-
-    container.innerHTML = filtered.map(function(q) {
-      var isSemi = (q.serviceType || "").indexOf("半全日") !== -1;
-      var alts = q.acceptableAnswers.length > 1
-        ? '<span class="pill pill-gray">多答案: ' + escapeHtml(q.acceptableAnswers.join("/")) + '</span>'
-        : "";
-      var cus = q.isCustom ? '<span class="pill" style="background:#F3E8FF; color:#7E22CE;">自訂</span>' : "";
-      return '<div class="manage-item">' +
-        '<div class="manage-item-left">' +
-          '<div style="background:#18181B; color:#FBC02D; font-weight:900; font-size:15px; padding:6px 10px; border-radius:10px; min-width:56px; text-align:center;">' + escapeHtml(q.answer) + '</div>' +
-          '<div>' +
-            '<div style="font-weight:800; font-size:14px;">' + escapeHtml(q.question) + '</div>' +
-            '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">' +
-              '<span class="pill ' + (isSemi ? "pill-amber" : "pill-green") + '">' + escapeHtml(q.serviceType || "全日服務") + '</span>' +
-              alts + cus +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="manage-item-actions">' +
-          '<button type="button" class="btn-tool" data-action="edit" data-id="' + escapeHtml(q.id) + '">✏️ 編輯</button>' +
-          '<button type="button" class="btn-tool btn-tool-danger" data-action="delete" data-id="' + escapeHtml(q.id) + '">🗑️ 刪除</button>' +
-        '</div>' +
-      '</div>';
-    }).join("");
-  }
-
-  function loadQuestionIntoEditor(id) {
-    var item = null;
-    for (var i = 0; i < state.questions.length; i++) {
-      if (state.questions[i].id === id) {
-        item = state.questions[i];
-        break;
-      }
-    }
-    if (!item) return;
-
-    document.getElementById("edit-question-id").value = item.id;
-    document.getElementById("field-category").value = item.category || "nte";
-    document.getElementById("field-service").value = item.serviceType || "全日服務";
-    document.getElementById("field-question").value = item.question;
-    document.getElementById("field-answer").value = item.answer;
-    document.getElementById("field-acceptable").value = item.acceptableAnswers.join(", ");
-    document.getElementById("field-operator").value = item.operator || "九巴";
-    document.getElementById("field-termini").value = item.termini || "";
-    document.getElementById("field-note").value = item.note || "";
-
-    document.getElementById("editor-heading").textContent = "✏️ 正在編輯：" + item.answer + " 號線";
-    document.getElementById("cancel-edit-btn").classList.remove("hidden");
-    document.getElementById("save-question-btn").textContent = "💾 儲存修改";
-    document.getElementById("editor-card").style.borderColor = "#F59E0B";
-    document.getElementById("editor-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-
-  function resetEditorForm() {
-    document.getElementById("question-editor-form").reset();
-    document.getElementById("edit-question-id").value = "";
-    document.getElementById("editor-heading").textContent = "➕ 新增／編輯題目";
-    document.getElementById("cancel-edit-btn").classList.add("hidden");
-    document.getElementById("save-question-btn").textContent = "💾 儲存題目";
-    document.getElementById("editor-card").style.borderColor = "var(--border-color)";
-  }
-
-  function handleSaveQuestionForm(e) {
-    e.preventDefault();
-    var editId = document.getElementById("edit-question-id").value;
-    var category = document.getElementById("field-category").value;
-    var serviceType = document.getElementById("field-service").value;
-    var questionText = document.getElementById("field-question").value.trim();
-    var answerText = document.getElementById("field-answer").value.trim().toUpperCase().replace(/\s+/g, "");
-    var acceptableRaw = document.getElementById("field-acceptable").value.trim();
-    var operator = document.getElementById("field-operator").value;
-    var termini = document.getElementById("field-termini").value.trim();
-    var note = document.getElementById("field-note").value.trim();
-
-    if (!questionText || !answerText) {
-      showToast("請填寫問題描述及標準路線編號！", true);
-      return;
-    }
-
-    var acceptableList = [answerText];
-    if (acceptableRaw) {
-      var parts = acceptableRaw.split(/[,，/]/);
-      for (var i = 0; i < parts.length; i++) {
-        var clean = parts[i].trim().toUpperCase().replace(/\s+/g, "");
-        if (clean && acceptableList.indexOf(clean) === -1) {
-          acceptableList.push(clean);
-        }
-      }
-    }
-
-    if (editId) {
-      var idx = -1;
-      for (var j = 0; j < state.questions.length; j++) {
-        if (state.questions[j].id === editId) {
-          idx = j;
-          break;
-        }
-      }
-      if (idx !== -1) {
-        pushHistory("修改路線「" + answerText + "」");
-        state.questions[idx] = {
-          id: editId,
-          category: category,
-          serviceType: serviceType,
-          question: questionText,
-          answer: answerText,
-          acceptableAnswers: acceptableList,
-          termini: termini,
-          operator: operator,
-          note: note,
-          isCustom: state.questions[idx].isCustom
-        };
-        showToast("✅ 已儲存修改：" + answerText + " 號線");
-      }
-    } else {
-      pushHistory("新增路線「" + answerText + "」");
-      state.questions.unshift({
-        id: "custom-" + Date.now(),
-        category: category,
-        serviceType: serviceType,
-        question: questionText,
-        answer: answerText,
-        acceptableAnswers: acceptableList,
-        termini: termini,
-        operator: operator,
-        note: note,
-        isCustom: true
-      });
-      showToast("✅ 已新增題目：" + answerText + " 號線");
-    }
-
-    saveQuestions();
-    resetEditorForm();
-    renderManageList();
-    renderDirectory();
-  }
-
-  function deleteQuestionById(id) {
-    if (state.questions.length <= 1) {
-      showToast("題庫最少需要保留 1 條題目！", true);
-      return;
-    }
-    var target = null;
-    for (var i = 0; i < state.questions.length; i++) {
-      if (state.questions[i].id === id) {
-        target = state.questions[i];
-        break;
-      }
-    }
-    if (!target) return;
-
-    pushHistory("刪除路線「" + target.answer + "」");
-    state.questions = state.questions.filter(function(q) { return q.id !== id; });
-    if (document.getElementById("edit-question-id").value === id) {
-      resetEditorForm();
-    }
-    saveQuestions();
-    renderManageList();
-    renderDirectory();
-    showToast("🗑️ 已刪除「" + target.answer + " 號線」（可按 Undo 復原）");
-  }
-
-  /* ==================== JSON 匯出與匯入 ==================== */
-  function exportJsonFile() {
-    try {
-      var jsonStr = JSON.stringify(state.questions, null, 2);
-      var blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "lung_cheung_rd_bus_quiz.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("⬇️ 已匯出 JSON 題庫檔案！");
-    } catch (err) {
-      showToast("匯出失敗：" + err.message, true);
-    }
-  }
-
-  function importJsonFile(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(evt) {
-      try {
-        var parsed = JSON.parse(evt.target.result);
-        if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].question || !parsed[0].answer) {
-          throw new Error("格式不符");
-        }
-        pushHistory("匯入 JSON 題庫");
-        state.questions = parsed.map(function(item, i) {
-          var ans = String(item.answer).toUpperCase();
-          return {
-            id: item.id || ("imp-" + Date.now() + "-" + i),
-            category: item.category || "nte",
-            serviceType: item.serviceType || "全日服務",
-            question: String(item.question),
-            answer: ans,
-            acceptableAnswers: Array.isArray(item.acceptableAnswers) ? item.acceptableAnswers : [ans],
-            termini: item.termini || "",
-            operator: item.operator || "九巴",
-            note: item.note || "",
-            isCustom: Boolean(item.isCustom)
-          };
-        });
-        saveQuestions();
-        renderManageList();
-        renderDirectory();
-        showToast("✅ 成功匯入 " + state.questions.length + " 條題目！");
-      } catch (err) {
-        showToast("匯入失敗：請確認選擇正確的 JSON 檔案！", true);
-      }
-      e.target.value = "";
-    };
-    reader.readAsText(file);
-  }
-
-  /* ==================== 分享功能（URL Hash + LCRSHARE 分享碼） ==================== */
-  function utf8ToBase64(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = "";
-    for (var i = 0; i < bytes.length; i++) {
-      bin += String.fromCharCode(bytes[i]);
-    }
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-
-  function base64ToUtf8(b64) {
-    var norm = b64.replace(/-/g, "+").replace(/_/g, "/");
-    while (norm.length % 4 !== 0) {
-      norm += "=";
-    }
-    var bin = atob(norm);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) {
-      bytes[i] = bin.charCodeAt(i);
-    }
-    return new TextDecoder().decode(bytes);
-  }
-
-  function buildSharePayload() {
-    var includeDeck = document.getElementById("share-opt-deck").checked;
-    var includeScore = document.getElementById("share-opt-score").checked && state.lastResult !== null;
-
-    var payload = {};
-    if (includeScore) {
-      payload.s = state.lastResult.score;
-      payload.c = state.lastResult.correct + "/" + state.lastResult.total;
-    }
-    if (includeDeck) {
-      payload.d = state.questions.map(function(q) {
-        return {
-          i: q.id,
-          g: q.category,
-          v: q.serviceType,
-          q: q.question,
-          a: q.answer,
-          aa: q.acceptableAnswers,
-          t: q.termini,
-          o: q.operator,
-          n: q.note,
-          u: q.isCustom ? 1 : 0
-        };
-      });
-    }
-    return payload;
-  }
-
-  function updateShareModalOutputs() {
-    var scoreRow = document.getElementById("share-opt-score-row");
-    if (state.lastResult !== null) {
-      scoreRow.classList.remove("hidden");
-      document.getElementById("share-score-preview").textContent = state.lastResult.score + " 分 (" + state.lastResult.correct + "/" + state.lastResult.total + ")";
-    } else {
-      scoreRow.classList.add("hidden");
-    }
-
-    var payload = buildSharePayload();
-    var encoded = utf8ToBase64(JSON.stringify(payload));
-    var shareCode = "LCRSHARE:" + encoded;
-    var baseUrl = window.location.href.split("#")[0];
-    var shareUrl = baseUrl + "#share=" + encoded;
-
-    document.getElementById("share-url-output").value = shareUrl;
-    document.getElementById("share-code-output").value = shareCode;
-  }
-
-  function openShareModal() {
-    updateShareModalOutputs();
-    document.getElementById("share-modal").classList.add("open");
-  }
-
-  function closeShareModal() {
-    document.getElementById("share-modal").classList.remove("open");
-  }
-
-  function copyStringToClipboard(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-    } catch (err) {
-      console.warn("execCommand copy failed:", err);
-    }
-    document.body.removeChild(ta);
-  }
-
-  function decodeShareInput(rawInput) {
-    var str = (rawInput || "").trim();
-    if (!str) return null;
-
-    var hashMatch = str.match(/#share=([A-Za-z0-9\-_]+)/);
-    if (hashMatch) {
-      str = hashMatch[1];
-    } else if (str.indexOf("LCRSHARE:") === 0) {
-      str = str.slice(9);
-    }
-
-    var jsonStr = base64ToUtf8(str);
-    var data = JSON.parse(jsonStr);
-    if (!data || typeof data !== "object") return null;
-
-    var mappedDeck = null;
-    if (Array.isArray(data.d) && data.d.length > 0) {
-      mappedDeck = data.d.map(function(item, idx) {
-        var ans = String(item.a || item.answer || "").toUpperCase();
-        return {
-          id: item.i || ("shared-" + Date.now() + "-" + idx),
-          category: item.g || item.category || "nte",
-          serviceType: item.v || item.serviceType || "全日服務",
-          question: String(item.q || item.question || ""),
-          answer: ans,
-          acceptableAnswers: Array.isArray(item.aa) ? item.aa : [ans],
-          termini: item.t || item.termini || "",
-          operator: item.o || item.operator || "九巴",
-          note: item.n || item.note || "",
-          isCustom: Boolean(item.u || item.isCustom)
-        };
-      });
-    }
-
-    return {
-      deck: mappedDeck,
-      score: typeof data.s === "number" ? data.s : null,
-      correct: data.c || null
-    };
-  }
-
-  function checkStartupUrlHash() {
-    try {
-      var hash = window.location.hash || "";
-      if (hash.indexOf("#share=") === 0) {
-        var parsed = decodeShareInput(hash);
-        if (parsed) {
-          if (parsed.deck && parsed.deck.length > 0) {
-            state.pendingSharedDeck = parsed.deck;
-            var info = "包含 " + parsed.deck.length + " 條龍翔道題目";
-            if (parsed.score !== null) {
-              info += "（朋友戰績：" + parsed.score + " 分 / " + (parsed.correct || "") + "）";
-            }
-            info += "，是否立即載入遊玩？";
-            document.getElementById("shared-deck-info").textContent = info;
-            document.getElementById("shared-deck-banner").classList.remove("hidden");
-          } else if (parsed.score !== null) {
-            showToast("🏆 收到朋友戰績挑戰：" + parsed.score + " 分（" + (parsed.correct || "") + "）！");
-          }
-        }
-      }
-    } catch (err) {
-      console.warn("Hash parse skipped:", err);
-    }
-  }
-
-  function applyPendingSharedDeck() {
-    if (!state.pendingSharedDeck) return;
-    pushHistory("載入朋友分享的題庫");
-    state.questions = state.pendingSharedDeck;
-    state.pendingSharedDeck = null;
-    saveQuestions();
-    renderManageList();
-    renderDirectory();
-    document.getElementById("shared-deck-banner").classList.add("hidden");
-    try {
-      window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    } catch (e) {}
-    showToast("✅ 已載入朋友分享的 " + state.questions.length + " 條題目！");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  /* ==================== 綁定所有事件監聽器 ==================== */
-  function bindAllEvents() {
-    // 導覽列分頁切換
-    document.querySelector(".nav-tabs").addEventListener("click", function(e) {
-      var btn = e.target.closest(".nav-tab");
-      if (!btn) return;
-      switchTab(btn.getAttribute("data-tab"));
-    });
-
-    document.getElementById("brand-home-btn").addEventListener("click", function() {
-      switchTab("quiz");
-      quitQuiz();
-    });
-
-    // 分享彈窗按鈕
-    document.getElementById("open-share-btn").addEventListener("click", openShareModal);
-    document.getElementById("manage-share-btn").addEventListener("click", openShareModal);
-    document.getElementById("share-result-btn").addEventListener("click", openShareModal);
-    document.getElementById("close-share-modal-btn").addEventListener("click", closeShareModal);
-
-    document.getElementById("share-modal").addEventListener("click", function(e) {
-      if (e.target === this) closeShareModal();
-    });
-
-    document.getElementById("share-opt-deck").addEventListener("change", updateShareModalOutputs);
-    document.getElementById("share-opt-score").addEventListener("change", updateShareModalOutputs);
-
-    document.getElementById("copy-share-url-btn").addEventListener("click", function() {
-      copyStringToClipboard(document.getElementById("share-url-output").value);
-      showToast("✅ 已複製分享連結！");
-    });
-
-    document.getElementById("copy-share-code-btn").addEventListener("click", function() {
-      copyStringToClipboard(document.getElementById("share-code-output").value);
-      showToast("✅ 已複製 LCRSHARE 分享碼！");
-    });
-
-    document.getElementById("load-pasted-share-btn").addEventListener("click", function() {
-      var raw = document.getElementById("paste-share-input").value;
-      try {
-        var parsed = decodeShareInput(raw);
-        if (!parsed || (!parsed.deck && parsed.score === null)) {
-          throw new Error("無效分享碼");
-        }
-        if (parsed.deck && parsed.deck.length > 0) {
-          pushHistory("載入貼上的分享題庫");
-          state.questions = parsed.deck;
-          saveQuestions();
-          renderManageList();
-          renderDirectory();
-          showToast("✅ 已載入分享題庫（共 " + state.questions.length + " 條題目）！");
-        }
-        if (parsed.score !== null) {
-          showToast("🏆 朋友戰績：" + parsed.score + " 分（" + (parsed.correct || "") + "）！");
-        }
-        document.getElementById("paste-share-input").value = "";
-        closeShareModal();
-      } catch (err) {
-        showToast("分享碼或連結格式唔啱，請確認複製完整！", true);
-      }
-    });
-
-    document.getElementById("apply-shared-btn").addEventListener("click", applyPendingSharedDeck);
-    document.getElementById("dismiss-shared-btn").addEventListener("click", function() {
-      state.pendingSharedDeck = null;
-      document.getElementById("shared-deck-banner").classList.add("hidden");
-    });
-
-    // 大廳方向分類選擇（事件委派）
-    document.getElementById("category-selector").addEventListener("click", function(e) {
-      var btn = e.target.closest(".cat-btn");
-      if (!btn) return;
-      state.selectedCat = btn.getAttribute("data-cat");
-      var allBtns = document.querySelectorAll("#category-selector .cat-btn");
-      for (var i = 0; i < allBtns.length; i++) {
-        allBtns[i].classList.toggle("selected", allBtns[i] === btn);
-      }
-    });
-
-    // 大廳作答模式選擇（事件委派）
-    document.getElementById("mode-selector").addEventListener("click", function(e) {
-      var btn = e.target.closest(".mode-btn");
-      if (!btn) return;
-      state.selectedMode = btn.getAttribute("data-mode");
-      var allBtns = document.querySelectorAll("#mode-selector .mode-btn");
-      for (var i = 0; i < allBtns.length; i++) {
-        allBtns[i].classList.toggle("selected", allBtns[i] === btn);
-      }
-    });
-
-    // 開始與退出問答按鈕
-    document.getElementById("start-quiz-10-btn").addEventListener("click", function() { startQuiz(false); });
-    document.getElementById("start-quiz-all-btn").addEventListener("click", function() { startQuiz(true); });
-    document.getElementById("quit-quiz-btn").addEventListener("click", quitQuiz);
-    document.getElementById("replay-btn").addEventListener("click", function() { startQuiz(false); });
-    document.getElementById("back-lobby-btn").addEventListener("click", quitQuiz);
-
-    // 四選一選項點擊（事件委派）
-    document.getElementById("choices-container").addEventListener("click", function(e) {
-      var btn = e.target.closest(".choice-btn");
-      if (!btn || btn.disabled) return;
-      handleChoiceSelection(btn.getAttribute("data-route"), btn);
-    });
-
-    // 直接輸入車號提交與 Enter 鍵支援
-    document.getElementById("submit-text-btn").addEventListener("click", handleTextSubmit);
-    document.getElementById("answer-text-input").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (!state.answered) {
-          handleTextSubmit();
-        } else {
-          goNextQuestion();
-        }
-      }
-    });
-
-    document.getElementById("next-question-btn").addEventListener("click", goNextQuestion);
-
-    // 路線表篩選與前往編輯
-    document.getElementById("dir-search-input").addEventListener("input", renderDirectory);
-    document.getElementById("dir-cat-select").addEventListener("change", renderDirectory);
-    document.getElementById("dir-service-select").addEventListener("change", renderDirectory);
-    document.getElementById("dir-goto-manage-btn").addEventListener("click", function() {
-      switchTab("manage");
-    });
-
-    document.getElementById("directory-grid").addEventListener("click", function(e) {
-      var btn = e.target.closest("[data-edit-dir-id]");
-      if (!btn) return;
-      var id = btn.getAttribute("data-edit-dir-id");
-      switchTab("manage");
-      loadQuestionIntoEditor(id);
-    });
-
-    // 自訂題庫管理與 Undo / Redo
-    document.getElementById("editor-undo-btn").addEventListener("click", performUndo);
-    document.getElementById("editor-redo-btn").addEventListener("click", performRedo);
-    document.getElementById("question-editor-form").addEventListener("submit", handleSaveQuestionForm);
-    document.getElementById("cancel-edit-btn").addEventListener("click", resetEditorForm);
-    document.getElementById("clear-form-btn").addEventListener("click", resetEditorForm);
-    document.getElementById("manage-search-input").addEventListener("input", renderManageList);
-
-    document.getElementById("manage-list").addEventListener("click", function(e) {
-      var btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      var action = btn.getAttribute("data-action");
-      var id = btn.getAttribute("data-id");
-      if (action === "edit") loadQuestionIntoEditor(id);
-      if (action === "delete") deleteQuestionById(id);
-    });
-
-    document.getElementById("export-json-btn").addEventListener("click", exportJsonFile);
-    document.getElementById("import-json-file").addEventListener("change", importJsonFile);
-
-    document.getElementById("reset-db-prompt-btn").addEventListener("click", function() {
-      document.getElementById("reset-confirm-bar").classList.remove("hidden");
-    });
-    document.getElementById("reset-db-cancel-btn").addEventListener("click", function() {
-      document.getElementById("reset-confirm-bar").classList.add("hidden");
-    });
-    document.getElementById("reset-db-confirm-btn").addEventListener("click", function() {
-      pushHistory("還原預設龍翔道題庫");
-      state.questions = cloneData(DEFAULT_QUESTIONS);
-      saveQuestions();
-      resetEditorForm();
-      renderManageList();
-      renderDirectory();
-      document.getElementById("reset-confirm-bar").classList.add("hidden");
-      showToast("♻️ 已還原為預設龍翔道全線題庫！");
-    });
-
-    // 鍵盤快捷鍵支援 Undo (Ctrl/Cmd+Z) 與 Redo (Ctrl/Cmd+Y)
-    document.addEventListener("keydown", function(e) {
-      var isMod = e.ctrlKey || e.metaKey;
-      if (!isMod) return;
-      var activeView = document.getElementById("view-manage");
-      if (!activeView || !activeView.classList.contains("active")) return;
-
-      var tag = (document.activeElement && document.activeElement.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-
-      if (e.key.toLowerCase() === "z" && !e.shiftKey) {
-        e.preventDefault();
-        performUndo();
-      } else if (e.key.toLowerCase() === "y" || (e.key.toLowerCase() === "z" && e.shiftKey)) {
-        e.preventDefault();
-        performRedo();
-      }
-    });
-  }
-
-  /* ==================== 應用程式啟動入口 ==================== */
-  function initApp() {
-    loadQuestions();
-    bindAllEvents();
-    updateAllCounters();
-    updateHistoryUI();
-    renderDirectory();
-    renderManageList();
-    checkStartupUrlHash();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initApp);
+  return b;
+}
+function getByNo(rt){
+  var u = (rt||"").toUpperCase();
+  for(var i=0; i<S.routes.length; i++) if(S.routes[i].num.toUpperCase() === u) return S.routes[i];
+  return null;
+}
+
+function startQ(all){
+  var isW = (S.mode === "wayfinder");
+  var src = isW ? WAY_LIST : S.routes;
+  var pool = src.filter(function(x){
+    if(S.cat === "all") return true;
+    if(isW) return x.cat === S.cat || x.cat2 === S.cat;
+    return matchCat(x, S.cat);
+  });
+  if(!pool.length){ toast("此方向或專區暫無題目，請揀選「全部龍翔道及竹園路線」！", true); return; }
+  var ls = shuf(pool);
+  S.list = all ? ls : ls.slice(0, 10);
+  S.idx = 0; S.sc = 0; S.ok = 0; S.st = 0; S.bst = 0; S.wrongs = [];
+  document.getElementById("q-tot").textContent = S.list.length;
+  document.getElementById("q-sc").textContent = "0";
+  document.getElementById("q-st-box").classList.add("hidden");
+  document.getElementById("q-lobby").classList.add("hidden");
+  document.getElementById("q-end").classList.add("hidden");
+  document.getElementById("q-run").classList.remove("hidden");
+  renderQ();
+}
+function quitQ(){
+  document.getElementById("q-run").classList.add("hidden");
+  document.getElementById("q-end").classList.add("hidden");
+  document.getElementById("q-lobby").classList.remove("hidden");
+}
+
+function renderQ(){
+  S.ans = false;
+  var q = S.list[S.idx], isW = (S.mode === "wayfinder");
+  document.getElementById("q-cur").textContent = S.idx + 1;
+  document.getElementById("fb-box").classList.add("hidden");
+  var led = document.getElementById("led-box"), way = document.getElementById("way-box");
+  if(isW){
+    led.classList.add("hidden"); way.classList.remove("hidden");
+    document.getElementById("q-svc").textContent = "🧭 10分鐘步程直達推介";
+    document.getElementById("way-cat").textContent = CATS[q.cat] || (q.cat === "chuk_yuen" ? "竹園專區" : "");
+    document.getElementById("way-from").textContent = q.from;
+    document.getElementById("way-to").textContent = q.to;
+    document.getElementById("way-q").textContent = q.q;
   } else {
-    initApp();
+    way.classList.add("hidden"); led.classList.remove("hidden");
+    document.getElementById("q-svc").textContent = q.type || "全日服務";
+    document.getElementById("q-op").textContent = q.op || "九巴";
+    document.getElementById("q-txt").textContent = q.q;
+    var dStr = (CATS[q.dir] || "") + (q.dir2 && CATS[q.dir2] ? " ＋ " + CATS[q.dir2] : "") + (q.isChukYuen ? " ｜ 🏘️ 竹園專區" : "");
+    document.getElementById("q-cat-txt").textContent = "所屬方向：" + dStr;
   }
+  var sty = isW ? S.wStyle : S.mode, mc = document.getElementById("mc-box"), ib = document.getElementById("in-box");
+  var ansRt = isW ? q.rt : q.num, accList = isW ? q.acc : q.accept;
+  if(sty === "mc"){
+    mc.classList.remove("hidden"); ib.classList.add("hidden");
+    var val = accList.map(function(z){ return z.toUpperCase(); }), oth = [];
+    for(var i=0; i<S.routes.length; i++){
+      var r = S.routes[i].num.toUpperCase();
+      if(val.indexOf(r) === -1 && oth.indexOf(r) === -1) oth.push(r);
+    }
+    var opts = shuf([ansRt].concat(shuf(oth).slice(0, 3)));
+    mc.innerHTML = opts.map(function(o){
+      return '<button type="button" class="ch-btn" data-action="pick-opt" data-opt="'+esc(o)+'"><span style="font-size:11px;color:#71717a;">'+(isW?"推介路線":"巴士路線")+'</span><span class="r-no">'+esc(o)+'</span></button>';
+    }).join("");
+  } else {
+    mc.classList.add("hidden"); ib.classList.remove("hidden");
+    var inp = document.getElementById("txt-ans");
+    inp.value = ""; inp.disabled = false;
+    setTimeout(function(){ inp.focus(); }, 50);
+  }
+}
+
+function checkAns(uAns, btn){
+  if(S.ans) return;
+  S.ans = true;
+  var q = S.list[S.idx], isW = (S.mode === "wayfinder"), sty = isW ? S.wStyle : S.mode;
+  var ansRt = isW ? q.rt : q.num, accList = isW ? q.acc : q.accept;
+  var val = accList.map(function(z){ return z.toUpperCase(); });
+  var ok = val.indexOf(uAns.toUpperCase()) !== -1;
+
+  if(sty === "mc"){
+    var bs = document.querySelectorAll("#mc-box .ch-btn");
+    for(var i=0; i<bs.length; i++){
+      bs[i].disabled = true;
+      var o = bs[i].getAttribute("data-opt").toUpperCase();
+      if(o === ansRt.toUpperCase()) bs[i].classList.add("ok");
+      else if(bs[i] === btn && !ok) bs[i].classList.add("bad");
+    }
+  } else {
+    document.getElementById("txt-ans").disabled = true;
+  }
+
+  var fb = document.getElementById("fb-box"), ft = document.getElementById("fb-t");
+  if(ok){
+    S.ok++; S.st++; if(S.st > S.bst) S.bst = S.st;
+    S.sc += (sty === "input" ? 150 : 100) + (S.st - 1) * 20;
+    fb.className = "fb ok"; ft.style.color = "#166534";
+    ft.textContent = isW ? "✅ 推介正確！乘客一程直達！" : "✅ 答啱咗！準時上車！";
+  } else {
+    S.st = 0;
+    S.wrongs.push({ q: isW ? (q.from + " → " + q.to) : q.q, u: uAns, a: accList.join(" / ") });
+    fb.className = "fb bad"; ft.style.color = "#991b1b";
+    ft.textContent = isW ? "❌ 呢架唔啱路線！最佳直達推介：" : "❌ 搭錯車喇！正確路線係：";
+  }
+
+  document.getElementById("q-sc").textContent = S.sc;
+  var sb = document.getElementById("q-st-box");
+  if(S.st >= 2){ sb.classList.remove("hidden"); document.getElementById("q-st").textContent = S.st; } else sb.classList.add("hidden");
+
+  var inf = getByNo(ansRt);
+  var dirStr = inf ? inf.stops : "";
+  var acT = accList.length > 1 ? ("（同時接受：" + accList.join(" / ") + "）") : "";
+  document.getElementById("fb-d").innerHTML = '建議路線：<span class="pill" style="background:#18181b;color:#fbbf24;font-size:14px;">'+esc(ansRt)+'</span> '+(dirStr?'（'+esc(dirStr)+'）':'')+' <span style="font-size:12px;color:#52525b;">'+esc(acT)+'</span>';
+
+  var fw = document.getElementById("fb-w");
+  if(isW && q.walk){ fw.textContent = q.walk; fw.classList.remove("hidden"); } else fw.classList.add("hidden");
+
+  var fun = document.getElementById("fb-un");
+  if(inf && inf.note){ fun.textContent = "📝 你的自訂備注：" + inf.note; fun.classList.remove("hidden"); } else fun.classList.add("hidden");
+
+  document.getElementById("fb-n").textContent = isW ? (q.note || "") : (q.desc || "");
+  document.getElementById("btn-next").textContent = (S.idx === S.list.length - 1) ? "🏁 查看成績單 →" : "下一站 →";
+  fb.classList.remove("hidden");
+}
+
+function endQ(){
+  document.getElementById("q-run").classList.add("hidden");
+  document.getElementById("q-end").classList.remove("hidden");
+  var tot = S.list.length, pct = Math.round((S.ok / tot) * 100);
+  S.lastRes = { sc: S.sc, ok: S.ok, tot: tot };
+  var rk = "🚌 龍翔道新乘客", ds = "多睇下路線表同自己加嘅備注，好快變車神！";
+  if(pct >= 90){ rk = "🏆 龍翔道及竹園活地圖車神"; ds = "黃大仙、龍翔道同竹園所有線你都瞭如指掌！"; }
+  else if(pct >= 70){ rk = "🥇 黃大仙資深站長"; ds = "對龍翔道跨區及竹園巴士網絡非常熟悉！"; }
+  else if(pct >= 50){ rk = "🎫 熟路常客"; ds = "大部分主力直達線都難唔到你！"; }
+  document.getElementById("r-rank").textContent = rk;
+  document.getElementById("r-desc").textContent = ds;
+  document.getElementById("r-sc").textContent = S.sc;
+  document.getElementById("r-acc").textContent = S.ok + "/" + tot;
+  document.getElementById("r-st").textContent = S.bst;
+
+  var wb = document.getElementById("w-box");
+  if(S.wrongs.length){
+    wb.classList.remove("hidden");
+    document.getElementById("w-list").innerHTML = S.wrongs.map(function(w){
+      return '<div style="padding:3px 0;border-bottom:1px solid #fee2e2;">• '+esc(w.q)+' → 你答 <strong style="color:#dc2626;">'+esc(w.u)+'</strong>，正確：<strong style="color:#16a34a;">'+esc(w.a)+'</strong></div>';
+    }).join("");
+  } else wb.classList.add("hidden");
+}
+
+function renderRefs(){
+  var b = document.getElementById("ref-list");
+  b.innerHTML = S.refs.length ? S.refs.map(function(l){
+    return '<span class="ref-chip"><a href="'+esc(l.url)+'" target="_blank" rel="noopener">🔗 '+esc(l.title)+' ↗</a><button type="button" data-action="del-ref" data-id="'+esc(l.id)+'">✕</button></span>';
+  }).join("") : '<span style="font-size:12px;color:#64748b;">暫無參考連結</span>';
+}
+
+function tagsHtml(r){
+  var h = "";
+  if(r.isChukYuen) h += '<span class="pill p-cy">🏘️ 竹園專區</span> ';
+  h += '<span class="pill p-blue">'+esc(CATS[r.dir]||r.dir)+'</span>';
+  if(r.dir2 && CATS[r.dir2] && r.dir2 !== r.dir) h += ' <span class="pill p-purp">+ '+esc(CATS[r.dir2])+'</span>';
+  return h;
+}
+
+function badgeCls(op){
+  if(op === "九巴") return "rbadge op-kmb";
+  if(op === "城巴") return "rbadge op-ctb";
+  return "rbadge op-jnt";
+}
+
+function updBatchCounts(){
+  var cnt = Object.keys(S.selIds).length;
+  var el1 = document.getElementById("dir-sel-cnt");
+  var el2 = document.getElementById("man-sel-cnt");
+  var b1 = document.getElementById("dir-batch-del-btn");
+  var b2 = document.getElementById("man-batch-del-btn");
+  if(el1) el1.textContent = cnt;
+  if(el2) el2.textContent = cnt;
+  if(b1) b1.textContent = "🗑️ 刪除已勾選 (" + cnt + " 條)";
+  if(b2) b2.textContent = "🗑️ 刪除已勾選 (" + cnt + " 條)";
+}
+
+function getFilteredDir(){
+  var kw = (document.getElementById("d-kw").value||"").trim().toLowerCase();
+  var cat = document.getElementById("d-cat").value;
+  var svc = document.getElementById("d-svc").value;
+  return S.routes.filter(function(r){
+    if(!matchCat(r, cat)) return false;
+    if(svc !== "all" && r.type.indexOf(svc) === -1) return false;
+    if(!kw) return true;
+    return r.num.toLowerCase().indexOf(kw) !== -1 || r.stops.toLowerCase().indexOf(kw) !== -1 || (r.desc||"").toLowerCase().indexOf(kw) !== -1 || (r.note||"").toLowerCase().indexOf(kw) !== -1;
+  });
+}
+
+function renderDir(){
+  renderRefs();
+  var ls = getFilteredDir();
+  var g = document.getElementById("dir-grid");
+  updBatchCounts();
+  if(!ls.length){
+    g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#71717a;">搵唔到符合條件嘅路線</div>';
+    return;
+  }
+  g.innerHTML = ls.map(function(r){
+    var picked = !!S.selIds[r.id];
+    var dirTitle = esc(r.stops);
+    var un = r.note ? '<div class="unote-box">📝 <strong>備注：</strong>'+esc(r.note)+'</div>' : "";
+    var lk = r.link ? '<div style="margin-top:5px;"><a class="ext-a" href="'+esc(r.link)+'" target="_blank" rel="noopener">🔗 路線詳情／外部連結 ↗</a></div>' : "";
+    var qnBox = (S.qNoteId === r.id) ? '<div style="margin-top:7px;padding:8px;background:#fefce8;border:1px solid #fde047;border-radius:8px;"><label style="font-size:11px;font-weight:900;color:#854d0e;display:block;margin-bottom:3px;">📝 編輯「'+esc(r.num)+' 號線」自訂備注（留空儲存可清除）：</label><textarea class="inp" rows="2" id="qn-'+esc(r.id)+'" placeholder="輸入轉乘提示、落車站或個人心得...">'+esc(r.note||"")+'</textarea><div style="display:flex;gap:5px;margin-top:5px;"><button type="button" class="btn-t btn-save" data-action="save-qnote" data-id="'+esc(r.id)+'">💾 儲存備注</button><button type="button" class="btn-t" data-action="cancel-qnote">取消</button></div></div>' : "";
+    var qlBox = (S.qLinkId === r.id) ? '<div style="margin-top:7px;padding:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;"><input type="url" class="inp" id="ql-'+esc(r.id)+'" value="'+esc(r.link||"")+'" placeholder="輸入 https://...（留空儲存可移除）"><div style="display:flex;gap:5px;margin-top:5px;"><button type="button" class="btn-t btn-ta" data-action="save-qlink" data-id="'+esc(r.id)+'">💾 儲存連結</button><button type="button" class="btn-t" data-action="cancel-qlink">取消</button></div></div>' : "";
+    var chkIcon = S.batchDir ? ('<span style="font-size:20px;margin-right:4px;line-height:1;">'+(picked?"☑️":"⬜")+'</span>') : "";
+    return '<div class="rcard'+(picked?" picked":"")+'" '+(S.batchDir?('data-action="toggle-pick" data-id="'+esc(r.id)+'" style="cursor:pointer;"'):"")+'><div><div style="display:flex;gap:9px;align-items:flex-start;">'+chkIcon+'<div class="'+badgeCls(r.op)+'">'+esc(r.num)+'</div><div><div style="font-weight:900;font-size:15px;">'+dirTitle+'</div><div style="margin-top:4px;">'+tagsHtml(r)+'</div></div></div><div style="font-size:12px;color:#3f3f46;background:#fff;padding:7px;border-radius:8px;margin-top:7px;border:1px solid #f4f4f5;">'+esc(r.desc)+'</div>'+un+lk+qnBox+qlBox+'</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;padding-top:7px;border-top:1px solid #e4e4e7;font-size:12px;"><div style="display:flex;gap:5px;align-items:center;"><span class="pill '+(r.type.indexOf("半")!==-1?"p-amb":"p-grn")+'">'+esc(r.type)+'</span><span style="font-weight:700;color:#52525b;">'+esc(r.op)+'</span></div><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="btn-t btn-note" data-action="open-qnote" data-id="'+esc(r.id)+'">📝 '+(r.note?"改備注":"加備注")+'</button><button type="button" class="btn-t" data-action="open-qlink" data-id="'+esc(r.id)+'">🔗 '+(r.link?"改連結":"加連結")+'</button><button type="button" class="btn-t" data-action="edit-from-dir" data-id="'+esc(r.id)+'">✏️ 修改</button></div></div></div>';
+  }).join("");
+}
+
+function getFilteredMan(){
+  var kw = (document.getElementById("m-kw").value||"").trim().toLowerCase();
+  return S.routes.filter(function(r){
+    if(!kw) return true;
+    return r.num.toLowerCase().indexOf(kw) !== -1 || r.stops.toLowerCase().indexOf(kw) !== -1 || r.q.toLowerCase().indexOf(kw) !== -1 || (r.note||"").toLowerCase().indexOf(kw) !== -1;
+  });
+}
+
+function renderMan(){
+  var ls = getFilteredMan();
+  updBatchCounts();
+  document.getElementById("m-list").innerHTML = ls.map(function(r){
+    var picked = !!S.selIds[r.id];
+    var dirTitle = esc(r.stops);
+    var un = r.note ? '<div style="font-size:11px;color:#854d0e;background:#fefce8;padding:2px 6px;border-radius:5px;margin-top:2px;">📝 備注：'+esc(r.note)+'</div>' : "";
+    var chk = S.batchMan ? ('<span style="font-size:20px;margin-right:4px;line-height:1;">'+(picked?"☑️":"⬜")+'</span>') : "";
+    return '<div class="m-item'+(picked?" picked":"")+'" '+(S.batchMan?('data-action="toggle-pick" data-id="'+esc(r.id)+'" style="cursor:pointer;"'):"")+'><div style="display:flex;gap:9px;align-items:center;flex:1;min-width:190px;">'+chk+'<span style="background:#18181b;color:#fbbf24;font-weight:900;padding:4px 8px;border-radius:7px;min-width:52px;text-align:center;">'+esc(r.num)+'</span><div><div style="font-weight:900;font-size:13px;">'+dirTitle+'</div><div style="margin:2px 0;">'+tagsHtml(r)+'</div>'+un+'</div></div><div style="display:flex;gap:5px;"><button type="button" class="btn-t" data-action="edit-route" data-id="'+esc(r.id)+'">✏️ 編輯</button><button type="button" class="btn-t btn-tr" data-action="del-route" data-id="'+esc(r.id)+'">🗑️ 刪除</button></div></div>';
+  }).join("");
+}
+
+function loadEd(id){
+  var r = S.routes.filter(function(x){ return x.id === id; })[0];
+  if(!r) return;
+  document.getElementById("ed-id").value = r.id;
+  document.getElementById("ed-rt").value = r.num;
+  document.getElementById("ed-ac").value = r.accept.join(", ");
+  document.getElementById("ed-stops").value = r.stops;
+  document.getElementById("ed-q").value = r.q;
+  document.getElementById("ed-cat").value = r.dir;
+  document.getElementById("ed-cat2").value = r.dir2 || "";
+  document.getElementById("ed-cy").checked = !!r.isChukYuen;
+  document.getElementById("ed-svc").value = r.type.indexOf("半") !== -1 ? "半全日服務" : "全日服務";
+  document.getElementById("ed-op").value = r.op;
+  document.getElementById("ed-un").value = r.note || "";
+  document.getElementById("ed-lk").value = r.link || "";
+  document.getElementById("ed-desc").value = r.desc || "";
+  document.getElementById("ed-t").textContent = "✏️ 正在編輯：" + r.num + " 號線";
+  document.getElementById("ed-can").classList.remove("hidden");
+  document.getElementById("ed-box").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+function rstEd(){
+  document.getElementById("ed-id").value = "";
+  document.getElementById("ed-rt").value = "";
+  document.getElementById("ed-ac").value = "";
+  document.getElementById("ed-stops").value = "";
+  document.getElementById("ed-q").value = "";
+  document.getElementById("ed-cat").value = "nt_east";
+  document.getElementById("ed-cat2").value = "";
+  document.getElementById("ed-cy").checked = false;
+  document.getElementById("ed-svc").value = "全日服務";
+  document.getElementById("ed-op").value = "九巴";
+  document.getElementById("ed-un").value = "";
+  document.getElementById("ed-lk").value = "";
+  document.getElementById("ed-desc").value = "";
+  document.getElementById("ed-t").textContent = "➕ 新增／編輯龍翔道及竹園路線";
+  document.getElementById("ed-can").classList.add("hidden");
+}
+
+function saveEditorRoute(){
+  var id = document.getElementById("ed-id").value;
+  var rt = document.getElementById("ed-rt").value.trim().toUpperCase().replace(/\s+/g,"");
+  var acR = document.getElementById("ed-ac").value.trim();
+  var stops = document.getElementById("ed-stops").value.trim();
+  var q = document.getElementById("ed-q").value.trim();
+  var c1 = document.getElementById("ed-cat").value;
+  var c2 = document.getElementById("ed-cat2").value;
+  if(c2 === c1) c2 = "";
+  var isCy = document.getElementById("ed-cy").checked;
+  var svc = document.getElementById("ed-svc").value;
+  var op = document.getElementById("ed-op").value;
+  var un = document.getElementById("ed-un").value.trim();
+  var lk = nUrl(document.getElementById("ed-lk").value);
+  var desc = document.getElementById("ed-desc").value.trim();
+  if(!rt || !stops){ toast("請填寫標準路線編號及路線來回方向！", true); return; }
+  if(!q) q = stops;
+
+  var ac = [rt];
+  if(acR){
+    acR.split(/[,，/]/).forEach(function(p){
+      var c = p.trim().toUpperCase().replace(/\s+/g,"");
+      if(c && ac.indexOf(c) === -1) ac.push(c);
+    });
+  }
+
+  var updated = false;
+  if(id){
+    for(var i=0; i<S.routes.length; i++){
+      if(S.routes[i].id === id){
+        pushU("修改「"+rt+"」");
+        S.routes[i] = { id:id, num:rt, accept:ac, op:op, type:svc, dir:c1, dir2:c2, isChukYuen:isCy, stops:stops, q:q, desc:desc, note:un, link:lk };
+        updated = true;
+        break;
+      }
+    }
+  }
+  if(!updated){
+    pushU("新增「"+rt+"」");
+    S.routes.unshift({ id:"c-"+Date.now(), num:rt, accept:ac, op:op, type:svc, dir:c1, dir2:c2, isChukYuen:isCy, stops:stops, q:q, desc:desc, note:un, link:lk });
+  }
+  save(false);
+  rstEd();
+  renderMan();
+  renderDir();
+  toast(updated ? ("✅ 已儲存路線修改：" + rt + " 號線！") : ("✅ 已新增並儲存：" + rt + " 號線！"));
+}
+
+function openSh(){
+  var code = btoa(encodeURIComponent(JSON.stringify({ r: S.routes, l: S.refs, s: S.lastRes })));
+  document.getElementById("sh-url").value = window.location.href.split("#")[0] + "#share=" + code;
+  document.getElementById("sh-code").value = "LCRSHARE:" + code;
+  document.getElementById("sh-modal").classList.add("open");
+}
+
+function parseSh(raw){
+  var s = (raw||"").trim(), m = s.match(/#share=([A-Za-z0-9+/=]+)/);
+  if(m) s = m[1];
+  else if(s.indexOf("LCRSHARE:") === 0) s = s.slice(9);
+  return JSON.parse(decodeURIComponent(atob(s)));
+}
+
+function cpTxt(t){
+  var a = document.createElement("textarea");
+  a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+  document.body.appendChild(a); a.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(a);
+}
+
+// 單層全域事件委派（確保每一粒按鈕 100% 即時響應）
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-action]");
+  if(!el) return;
+  var act = el.getAttribute("data-action");
+  try{
+    if(act === "go-home"){ goTab("quiz"); quitQ(); }
+    else if(act === "tab"){ goTab(el.getAttribute("data-tab")); }
+    else if(act === "save-now"){ save(true); }
+    else if(act === "save-editor-route"){ saveEditorRoute(); }
+    else if(act === "copy-perm-link"){
+      save(false);
+      var pCode = btoa(encodeURIComponent(JSON.stringify({ r: S.routes, l: S.refs })));
+      var pUrl = window.location.href.split("#")[0] + "#share=" + pCode;
+      cpTxt(pUrl);
+      toast("🔗 已複製「永久保存連結」（包含目前 " + S.routes.length + " 條路線與所有備注）！");
+    }
+    else if(act === "copy-json-clip"){
+      cpTxt(JSON.stringify(S.routes, null, 2));
+      toast("📋 已複製最新 JSON 題庫備份到剪貼板！");
+    }
+    else if(act === "open-share"){ openSh(); }
+    else if(act === "close-share"){ document.getElementById("sh-modal").classList.remove("open"); }
+    else if(act === "cp-share-url"){ cpTxt(document.getElementById("sh-url").value); toast("✅ 已複製分享連結！"); }
+    else if(act === "cp-share-code"){ cpTxt(document.getElementById("sh-code").value); toast("✅ 已複製分享碼！"); }
+    else if(act === "load-share-input"){
+      var o = parseSh(document.getElementById("pa-sh").value);
+      if(!o || !Array.isArray(o.r)) throw 0;
+      pushU("載入分享題庫");
+      S.routes = o.r.map(normRoute);
+      if(Array.isArray(o.l)){ S.refs = o.l; saveRefs(); }
+      save(false); renderMan(); renderDir();
+      document.getElementById("pa-sh").value = "";
+      document.getElementById("sh-modal").classList.remove("open");
+      toast("✅ 已成功載入並儲存 " + S.routes.length + " 條路線！");
+    }
+    else if(act === "apply-url-share"){
+      if(!S.pendSh) return;
+      pushU("載入網址分享題庫");
+      S.routes = S.pendSh.r.map(normRoute);
+      if(Array.isArray(S.pendSh.l)){ S.refs = S.pendSh.l; saveRefs(); }
+      S.pendSh = null;
+      save(false); renderMan(); renderDir();
+      document.getElementById("sh-bar").classList.add("hidden");
+      toast("✅ 已載入並儲存朋友分享的題庫！");
+    }
+    else if(act === "skip-url-share"){ S.pendSh = null; document.getElementById("sh-bar").classList.add("hidden"); }
+    else if(act === "pick-cat"){
+      S.cat = el.getAttribute("data-cat");
+      var allC = document.querySelectorAll(".cat-btn");
+      for(var i=0; i<allC.length; i++) allC[i].classList.toggle("selected", allC[i] === el);
+    }
+    else if(act === "pick-mode"){
+      S.mode = el.getAttribute("data-mode");
+      var allM = document.querySelectorAll(".mode-btn");
+      for(var j=0; j<allM.length; j++) allM[j].classList.toggle("selected", allM[j] === el);
+      document.getElementById("way-sub").classList.toggle("hidden", S.mode !== "wayfinder");
+    }
+    else if(act === "way-style"){
+      S.wStyle = el.getAttribute("data-style");
+      document.getElementById("w-mc").classList.toggle("btn-tb", S.wStyle === "mc");
+      document.getElementById("w-in").classList.toggle("btn-tb", S.wStyle === "input");
+    }
+    else if(act === "start-quiz"){ startQ(el.getAttribute("data-all") === "1"); }
+    else if(act === "quit-quiz"){ quitQ(); }
+    else if(act === "pick-opt"){ if(!el.disabled) checkAns(el.getAttribute("data-opt"), el); }
+    else if(act === "submit-input"){
+      var v = document.getElementById("txt-ans").value.trim().toUpperCase();
+      if(!v){ toast("請輸入路線編號！", true); return; }
+      checkAns(v, null);
+    }
+    else if(act === "next-q"){ S.idx++; if(S.idx < S.list.length) renderQ(); else endQ(); }
+    else if(act === "tog-ref-form"){ document.getElementById("ref-form").classList.toggle("hidden"); }
+    else if(act === "save-ref-link"){
+      var rtTitle = document.getElementById("ref-t").value.trim();
+      var rtUrl = nUrl(document.getElementById("ref-u").value);
+      if(!rtTitle || !rtUrl){ toast("請填寫連結標題及網址！", true); return; }
+      S.refs.push({ id:"r-"+Date.now(), title:rtTitle, url:rtUrl });
+      saveRefs(); renderRefs();
+      document.getElementById("ref-t").value = "";
+      document.getElementById("ref-u").value = "";
+      document.getElementById("ref-form").classList.add("hidden");
+      toast("✅ 已新增參考連結");
+    }
+    else if(act === "del-ref"){
+      var rid = el.getAttribute("data-id");
+      S.refs = S.refs.filter(function(x){ return x.id !== rid; });
+      saveRefs(); renderRefs(); toast("🗑️ 已移除連結");
+    }
+    else if(act === "open-qnote"){
+      var nid = el.getAttribute("data-id");
+      S.qNoteId = (S.qNoteId === nid) ? null : nid;
+      S.qLinkId = null; renderDir();
+      if(S.qNoteId){
+        setTimeout(function(){ var t = document.getElementById("qn-" + S.qNoteId); if(t) t.focus(); }, 30);
+      }
+    }
+    else if(act === "cancel-qnote"){ S.qNoteId = null; renderDir(); }
+    else if(act === "save-qnote"){
+      var qid = el.getAttribute("data-id");
+      var ta = document.getElementById("qn-" + qid);
+      var val = ta ? ta.value.trim() : "";
+      for(var k=0; k<S.routes.length; k++) if(S.routes[k].id === qid){
+        pushU("更新「"+S.routes[k].num+"」備注");
+        S.routes[k].note = val;
+        save(false); break;
+      }
+      S.qNoteId = null; renderDir(); renderMan();
+      toast(val ? "✅ 備注已儲存！" : "🗑️ 已清除備注");
+    }
+    else if(act === "open-qlink"){
+      var lid = el.getAttribute("data-id");
+      S.qLinkId = (S.qLinkId === lid) ? null : lid;
+      S.qNoteId = null; renderDir();
+      if(S.qLinkId){
+        setTimeout(function(){ var i = document.getElementById("ql-" + S.qLinkId); if(i) i.focus(); }, 30);
+      }
+    }
+    else if(act === "cancel-qlink"){ S.qLinkId = null; renderDir(); }
+    else if(act === "save-qlink"){
+      var lkid = el.getAttribute("data-id"), inp = document.getElementById("ql-" + lkid), u = inp ? nUrl(inp.value) : "";
+      for(var m=0; m<S.routes.length; m++) if(S.routes[m].id === lkid){
+        pushU("更新「"+S.routes[m].num+"」連結");
+        S.routes[m].link = u;
+        save(false); break;
+      }
+      S.qLinkId = null; renderDir();
+      toast(u ? "✅ 已儲存路線連結！" : "🗑️ 已清除連結");
+    }
+    else if(act === "edit-from-dir"){ goTab("manage"); loadEd(el.getAttribute("data-id")); }
+    else if(act === "edit-route"){ loadEd(el.getAttribute("data-id")); }
+    else if(act === "cancel-edit"){ rstEd(); }
+    else if(act === "undo"){ doUndo(); }
+    else if(act === "redo"){ doRedo(); }
+    else if(act === "del-route"){
+      if(S.routes.length <= 1){ toast("最少保留 1 條路線！", true); return; }
+      var did = el.getAttribute("data-id"), tg = S.routes.filter(function(x){ return x.id === did; })[0];
+      if(!tg) return;
+      pushU("刪除「"+tg.num+"」");
+      S.routes = S.routes.filter(function(x){ return x.id !== did; });
+      save(false); renderMan(); renderDir();
+      toast("🗑️ 已刪除「"+tg.num+"」並自動儲存（可按 Undo 復原）");
+    }
+    else if(act === "tog-batch-dir"){
+      S.batchDir = !S.batchDir; S.selIds = {};
+      document.getElementById("dir-batch-bar").classList.toggle("hidden", !S.batchDir);
+      document.getElementById("dir-batch-tog").textContent = S.batchDir ? "✕ 退出批量模式" : "☑️ 批量勾選刪除";
+      renderDir();
+    }
+    else if(act === "tog-batch-man"){
+      S.batchMan = !S.batchMan; S.selIds = {};
+      document.getElementById("man-batch-bar").classList.toggle("hidden", !S.batchMan);
+      document.getElementById("man-batch-tog").textContent = S.batchMan ? "✕ 退出批量" : "☑️ 批量勾選刪除";
+      renderMan();
+    }
+    else if(act === "toggle-pick"){
+      var pid = el.getAttribute("data-id");
+      if(S.selIds[pid]) delete S.selIds[pid]; else S.selIds[pid] = true;
+      renderDir(); renderMan();
+    }
+    else if(act === "batch-sel-all"){
+      var cur = document.getElementById("view-directory").classList.contains("active") ? getFilteredDir() : getFilteredMan();
+      for(var z=0; z<cur.length; z++) S.selIds[cur[z].id] = true;
+      renderDir(); renderMan();
+    }
+    else if(act === "batch-clr"){ S.selIds = {}; renderDir(); renderMan(); }
+    else if(act === "batch-del"){
+      var keys = Object.keys(S.selIds);
+      if(!keys.length){ toast("請先勾選要刪除的路線！", true); return; }
+      if(S.routes.length - keys.length < 1){ toast("最少須保留 1 條路線！", true); return; }
+      pushU("批量刪除 " + keys.length + " 條路線");
+      S.routes = S.routes.filter(function(r){ return !S.selIds[r.id]; });
+      S.selIds = {}; S.batchDir = false; S.batchMan = false;
+      document.getElementById("dir-batch-bar").classList.add("hidden");
+      document.getElementById("man-batch-bar").classList.add("hidden");
+      document.getElementById("dir-batch-tog").textContent = "☑️ 批量勾選刪除";
+      document.getElementById("man-batch-tog").textContent = "☑️ 批量勾選刪除";
+      save(false); renderDir(); renderMan();
+      toast("🗑️ 已批量刪除 " + keys.length + " 條路線並永久儲存（可按 Undo 復原）！");
+    }
+    else if(act === "exp-json"){
+      var b = new Blob([JSON.stringify(S.routes, null, 2)], { type:"application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = "wongtaisin_lcr_bus_routes.json"; a.click();
+      toast("⬇️ 已下載 JSON 題庫備份檔");
+    }
+    else if(act === "imp-json-click"){ document.getElementById("imp-file").click(); }
+    else if(act === "ask-reset"){ document.getElementById("rst-box").classList.remove("hidden"); }
+    else if(act === "cancel-reset"){ document.getElementById("rst-box").classList.add("hidden"); }
+    else if(act === "do-reset"){
+      pushU("還原預設題庫");
+      S.routes = cl(DEF_ROUTES);
+      save(false); rstEd(); renderMan(); renderDir();
+      document.getElementById("rst-box").classList.add("hidden");
+      toast("♻️ 已還原為預設 40 條黃大仙／龍翔道及竹園路線！");
+    }
+  }catch(err){
+    toast("操作失敗，請重試！", true);
+  }
+});
+
+// 支援鍵盤 Ctrl/Cmd+Z 復原與 Ctrl/Cmd+Y 重做
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z"){
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if(tag !== "INPUT" && tag !== "TEXTAREA"){ e.preventDefault(); doUndo(); }
+  } else if((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.shiftKey && e.key.toLowerCase() === "z"))){
+    var tag2 = (document.activeElement && document.activeElement.tagName) || "";
+    if(tag2 !== "INPUT" && tag2 !== "TEXTAREA"){ e.preventDefault(); doRedo(); }
+  }
+});
+
+document.getElementById("txt-ans").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){
+    e.preventDefault();
+    if(!S.ans){
+      var v = this.value.trim().toUpperCase();
+      if(v) checkAns(v, null);
+    } else {
+      S.idx++; if(S.idx < S.list.length) renderQ(); else endQ();
+    }
+  }
+});
+
+document.getElementById("d-kw").addEventListener("input", renderDir);
+document.getElementById("d-cat").addEventListener("change", renderDir);
+document.getElementById("d-svc").addEventListener("change", renderDir);
+document.getElementById("m-kw").addEventListener("input", renderMan);
+
+document.getElementById("imp-file").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try{
+      var arr = JSON.parse(rd.result);
+      if(!Array.isArray(arr) || !arr.length) throw 0;
+      pushU("匯入 JSON 題庫");
+      S.routes = arr.map(normRoute);
+      save(false); renderMan(); renderDir();
+      toast("✅ 成功匯入並儲存 " + arr.length + " 條路線！");
+    }catch(err){ toast("JSON 格式不正確！", true); }
+  };
+  rd.readAsText(f); e.target.value = "";
+});
+
+function chkHash(){
+  try{
+    if(window.location.hash.indexOf("#share=") === 0){
+      var o = parseSh(window.location.hash);
+      if(o && Array.isArray(o.r) && o.r.length){
+        S.pendSh = o;
+        document.getElementById("sh-bar-txt").textContent = "包含 " + o.r.length + " 條路線" + (o.s ? ("（朋友戰績：" + o.s.sc + " 分）") : "") + "，是否立即載入？";
+        document.getElementById("sh-bar").classList.remove("hidden");
+      }
+    }
+  }catch(e){}
+}
+
+load(); cnts(); updHist(); renderDir(); renderMan(); chkHash();
 })();
 </script>
 </body>
