@@ -730,9 +730,51 @@
     border-top: 1px solid var(--border-color);
     background: #FFFFFF;
   }
+  .quick-hub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #18181b;
+  border-bottom: 2px solid #fbc02d;
+}
+
+.quick-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #27272a;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quick-hub-btn.home {
+  background: #d32f2f;
+}
+
+.quick-hub-btn:hover,
+.quick-hub-btn:active {
+  background: #fbc02d;
+  color: #18181b;
+}
+
 </style>
 </head>
 <body>
+<nav class="quick-hub-bar" aria-label="分區快速切換">
+  <a href="portal.html" class="quick-hub-btn home">🏠 返回總入口</a>
+  <a href="index.html" class="quick-hub-btn">黃大仙</a>
+  <a href="klbindex.html" class="quick-hub-btn">九龍灣</a>
+  <a href="psk.html" class="quick-hub-btn">白石角</a>
+</nav>
 
 <header class="top-banner">
   <div class="banner-inner">
