@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>香港巴士路線通 · 總入口 Hub</title>
+  <style>
+    :root {
+      --kmb-red: #D32F2F;
+      --kmb-dark: #B71C1C;
+      --ctb-yellow: #FBC02D;
+      --bg-gray: #F4F4F5;
+      --card-white: #FFFFFF;
+      --border-color: #E4E4E7;
+      --ink-main: #18181B;
+      --ink-muted: #52525B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-gray);
+      color: var(--ink-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--kmb-red), var(--kmb-dark));
+      color: #FFFFFF;
+      padding: 28px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--ctb-yellow);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-white);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--kmb-red);
+      box-shadow: 0 8px 20px rgba(211, 47, 47, 0.14);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FFEBEE;
+      color: var(--kmb-red);
+      margin-bottom: 12px;
+    }
+
+    .badge.bilingual {
+      background: #FFF8E1;
+      color: #B45309;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink-main);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--kmb-red);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .card:hover .enter-btn {
+      background: var(--kmb-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🚌 香港巴士路線通 · 總入口</h1>
+    <p>選擇分區進入路線問答挑戰、路線一覽表與自訂題庫</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <a href="index.html" class="card">
+        <div>
+          <span class="badge">39 條路線 · 中文版</span>
+          <h2>黃大仙・龍翔道・竹園</h2>
+          <p>涵蓋龍翔道、黃大仙中心、竹園一帶日間及全日／半全日巴士路線挑戰與路線表。</p>
+        </div>
+        <span class="enter-btn">進入黃大仙區 →</span>
+      </a>
+
+      <a href="klbindex.html" class="card">
+        <div>
+          <span class="badge">41 條路線 · 中文版</span>
+          <h2>九龍灣</h2>
+          <p>涵蓋九龍灣商貿區、九龍灣站及德福花園一帶巴士路線測驗與問路實戰。</p>
+        </div>
+        <span class="enter-btn">進入九龍灣區 →</span>
+      </a>
+
+      <a href="psk.html" class="card">
+        <div>
+          <span class="badge bilingual">8 條路線 · 中／英雙語</span>
+          <h2>白石角 Pak Shek Kok</h2>
+          <p>涵蓋香港科學園、逸瓏灣及雲匯巴士路線（272A、272K、582、274P、B12、96、74D、272X），支援一鍵切換中英文。</p>
+        </div>
+        <span class="enter-btn">進入白石角區 →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Buschallenge · 三區獨立儲存，資料互不干擾
+  </footer>
+
+</body>
+</html>
