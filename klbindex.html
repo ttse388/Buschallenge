@@ -10,6 +10,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>九龍灣巴士路線通 · Kowloon Bay Bus Quiz（德福花園總站 + 九龍灣站 + 淘大花園）</title>
+  .quick-hub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #18181b;
+  border-bottom: 2px solid #fbc02d;
+}
+
+.quick-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #27272a;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.quick-hub-btn.home {
+  background: #d32f2f;
+}
+
+.quick-hub-btn:hover,
+.quick-hub-btn:active {
+  background: #fbc02d;
+  color: #18181b;
+}
+
 <style>
   /* =============================
      紅金白 Hong Kong Bus 設計變數與基礎排版
