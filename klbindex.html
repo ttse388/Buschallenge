@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>九龍灣巴士路線通</title>
+<title>九龍灣巴士路線通 · Kowloon Bay Bus Quiz</title>
 <style>
   :root {
     --kmb-red: #D32F2F;
@@ -92,7 +92,7 @@
     color: #18181B;
   }
 
-  /* 頂部紅金白橫額（純繁體中文版） */
+  /* 頂部紅金白巴士主題橫額（純繁體中文版） */
   .top-banner {
     background: linear-gradient(135deg, var(--kmb-red) 0%, var(--kmb-dark) 100%);
     color: #FFFFFF;
@@ -491,6 +491,24 @@
     margin-top: 6px;
   }
 
+  .keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kp-btn {
+    padding: 10px 6px;
+    border-radius: 9px;
+    border: 1px solid #D4D4D8;
+    background: #F4F4F5;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--ink-main);
+  }
+  .kp-btn.kp-letter { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+  .kp-btn.kp-del { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+
   .ctrl {
     width: 100%;
     padding: 9px 10px;
@@ -656,7 +674,7 @@
   <a href="psk.html" class="quick-hub-btn">白石角</a>
 </nav>
 
-<!-- 頂部紅金白橫額（純繁體中文版） -->
+<!-- 頂部紅金白巴士主題橫額（純繁體中文版） -->
 <header class="top-banner">
   <div class="banner-inner">
     <div class="brand-box" data-action="go-home">
@@ -671,9 +689,9 @@
     </div>
     <div class="banner-actions">
       <nav class="nav-bar" aria-label="主導航列">
-        <button type="button" class="nav-tab active" data-action="tab" data-tab="quiz">🚌 路線大挑戰</button>
+        <button type="button" class="nav-tab active" data-action="tab" data-tab="quiz">🏠 開始測驗</button>
         <button type="button" class="nav-tab" data-action="tab" data-tab="directory">📋 九龍灣路線表</button>
-        <button type="button" class="nav-tab" data-action="tab" data-tab="manage">⚙️ 自訂題庫 <span class="nav-badge" id="nav-rt-cnt">48</span></button>
+        <button type="button" class="nav-tab" data-action="tab" data-tab="manage">⚙️ 自訂題庫 <span class="nav-badge" id="nav-rt-cnt">49</span></button>
       </nav>
       <button type="button" class="btn btn-green" data-action="save-now" style="padding:8px 11px;border-radius:10px;">💾 儲存題庫</button>
       <button type="button" class="btn btn-gold" data-action="open-share" style="padding:8px 11px;border-radius:10px;">🔗 分享</button>
@@ -685,7 +703,7 @@
 
 <main class="main-wrap">
   <!-- =============================================================
-       分頁 1：路線大挑戰
+       分頁 1：開始測驗
        ============================================================= -->
   <section class="tab-panel active quiz-container" id="panel-quiz">
     <div class="card" id="quiz-lobby">
@@ -693,46 +711,44 @@
         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
           <span class="badge b-kmb">KMB 九巴</span>
           <span class="badge b-ctb">CTB 城巴</span>
-          <span class="badge b-joint">聯營路線</span>
+          <span class="badge b-joint">九巴/城巴聯營</span>
           <span class="badge b-ok" id="save-badge">✅ 已永久儲存</span>
         </div>
-        <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">已收錄 <strong id="lobby-rt-cnt">48</strong> 條九龍灣路線</span>
+        <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">已收錄 <strong id="lobby-rt-cnt">49</strong> 條九龍灣路線</span>
       </div>
 
       <h2 style="margin:0 0 4px;font-size:22px;font-weight:900;text-align:center;">九龍灣巴士路線大挑戰</h2>
-      <p style="margin:0 0 16px;font-size:13px;color:var(--ink-muted);text-align:center;">精準覆核德福花園總站、九龍灣站及淘大花園 48 條路線，支援大區「去邊度」問答（落車行 10 分鐘內直達）與路線 Copy & Paste！</p>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--ink-muted);text-align:center;">精準收錄德福花園總站、九龍灣站及淘大花園 49 條路線，支援大區「去邊度」問答（落車行 10 分鐘內直達）與路線 Copy & Paste！</p>
 
       <div style="font-size:13px;font-weight:800;margin-bottom:6px;">① 選擇上車站點或目的地方向專區：</div>
       <div class="grid-3" style="margin-bottom:14px;">
-        <button type="button" class="cat-chip active" data-action="pick-cat" data-cat="all"><span>📚 全部九龍灣路線</span><span class="chip-cnt" id="cnt-all">48</span></button>
+        <button type="button" class="cat-chip active" data-action="pick-cat" data-cat="all"><span>📚 全部九龍灣路線</span><span class="chip-cnt" id="cnt-all">49</span></button>
         <button type="button" class="cat-chip" data-action="pick-cat" data-cat="telford"><span>🏢 德福花園總站</span><span class="chip-cnt" id="cnt-tf">5</span></button>
         <button type="button" class="cat-chip" data-action="pick-cat" data-cat="klb_stn"><span>🚉 九龍灣站（觀塘道）</span><span class="chip-cnt" id="cnt-kb">45</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="amoy"><span>🏬 淘大花園（牛頭角道）</span><span class="chip-cnt" id="cnt-am">8</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="kowloon"><span>🏙️ 九龍（其他區）</span><span class="chip-cnt" id="cnt-kln">27</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nt_east"><span>⛰️ 新界東（沙田／大埔／將軍澳）</span><span class="chip-cnt" id="cnt-nte">15</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nt_west"><span>🌉 新界西（荃葵青／屯門／元朗）</span><span class="chip-cnt" id="cnt-ntw">10</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="hk_island"><span>⛴️ 港島</span><span class="chip-cnt" id="cnt-hki">2</span></button>
-        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="airport"><span>✈️ 機場 / 大嶼山</span><span class="chip-cnt" id="cnt-air">4</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="amoy"><span>🏬 淘大花園（牛頭角道）</span><span class="chip-cnt" id="cnt-am">10</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nt_east"><span>⛰️ 新界東（沙田／大埔／北區／將軍澳）</span><span class="chip-cnt" id="cnt-nte">15</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="nt_west"><span>🌉 新界西（荃葵青／屯元天）</span><span class="chip-cnt" id="cnt-ntw">10</span></button>
+        <button type="button" class="cat-chip" data-action="pick-cat" data-cat="hk_air"><span>⛴️ 港島及機場／大嶼山</span><span class="chip-cnt" id="cnt-hka">6</span></button>
       </div>
 
       <div style="font-size:13px;font-weight:800;margin-bottom:6px;">② 選擇作答模式：</div>
       <div class="grid-3" style="margin-bottom:14px;">
         <button type="button" class="mode-btn active" data-action="pick-mode" data-mode="mc">
           <div style="font-size:20px;">🔘</div>
-          <div><div style="font-weight:900;font-size:14px;">普通乘客模式（四選一）</div><div style="font-size:12px;color:var(--ink-muted);">顯示路線來回總站與停站線索，四選一輕鬆作答。</div></div>
+          <div><div style="font-weight:900;font-size:14px;">四選一測驗</div><div style="font-size:12px;color:var(--ink-muted);">顯示路線來回總站與停站線索，四選一輕鬆作答。</div></div>
         </button>
         <button type="button" class="mode-btn" data-action="pick-mode" data-mode="input">
           <div style="font-size:20px;">⌨️</div>
-          <div><div style="font-weight:900;font-size:14px;">資深巴迷模式（直接輸入車號）</div><div style="font-size:12px;color:var(--ink-muted);">無提示直接輸入車號！支援多路線互認（落車行 10 分鐘內直達）。</div></div>
+          <div><div style="font-weight:900;font-size:14px;">直接輸入車號</div><div style="font-size:12px;color:var(--ink-muted);">附快捷鍵盤直接輸入車號！支援多路線互認（落車行 10 分鐘內直達）。</div></div>
         </button>
         <button type="button" class="mode-btn way-btn" data-action="pick-mode" data-mode="wayfinder">
           <div style="font-size:20px;">🧭</div>
-          <div><div style="font-weight:900;font-size:14px;color:var(--way-blue);">乘客問路實戰（去邊度）</div><div style="font-size:12px;color:var(--ink-muted);">直接顯示大區目的地（如「尖沙咀」「旺角」「沙田」「將軍澳」），答出可搭車號！</div></div>
+          <div><div style="font-weight:900;font-size:14px;color:var(--way-blue);">乘客問路實戰（去邊度）</div><div style="font-size:12px;color:var(--ink-muted);">直接顯示大區目的地（如「尖沙咀」「旺角 / 太子」「沙田 / 大圍」「將軍澳」），答出可搭車號！</div></div>
         </button>
       </div>
 
       <div class="hidden" id="way-sub-bar" style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:11px;padding:10px 12px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-        <span style="font-size:12px;font-weight:800;color:#1E3A8A;">🧭 問路實戰作答形式（共 <strong id="lobby-way-cnt">48</strong> 題，支援一個／多個答案）：</span>
+        <span style="font-size:12px;font-weight:800;color:#1E3A8A;">🧭 問路實戰作答形式（共 <strong id="lobby-way-cnt">49</strong> 題，支援一個／多個答案）：</span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-blue" data-action="way-style" data-style="input" id="w-style-in">⌨️ 直接輸入車號（支援多個答案）</button>
           <button type="button" class="btn" data-action="way-style" data-style="mc" id="w-style-mc">🔘 選擇題（四選一）</button>
@@ -796,6 +812,24 @@
           <input type="text" id="ans-inp" class="ctrl" style="font-size:21px;font-weight:900;text-align:center;text-transform:uppercase;" placeholder="89X">
           <button type="button" class="btn-primary" data-action="submit-input">提交</button>
         </div>
+        <div class="keypad-grid" id="quick-keypad" aria-label="快捷車號鍵盤">
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="1">1</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="2">2</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="3">3</button>
+          <button type="button" class="kp-btn kp-letter" data-action="kp-add" data-ch="A">A</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="4">4</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="5">5</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="6">6</button>
+          <button type="button" class="kp-btn kp-letter" data-action="kp-add" data-ch="X">X</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="7">7</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="8">8</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="9">9</button>
+          <button type="button" class="kp-btn kp-letter" data-action="kp-add" data-ch="D">D</button>
+          <button type="button" class="kp-btn kp-letter" data-action="kp-add" data-ch="C">C</button>
+          <button type="button" class="kp-btn" data-action="kp-add" data-ch="0">0</button>
+          <button type="button" class="kp-btn kp-letter" data-action="kp-add" data-ch="M">M</button>
+          <button type="button" class="kp-btn kp-del" data-action="kp-back">⌫ 退格</button>
+        </div>
       </div>
 
       <!-- 交卷核對答案後才顯示完整解析及全部可搭路線 -->
@@ -842,8 +876,8 @@
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:12px;">
         <div>
-          <h2 style="margin:0;font-size:20px;font-weight:900;">📋 九龍灣巴士路線表（<span id="dir-heading-cnt">48</span> 條）</h2>
-          <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);">清晰標註停靠「德福花園總站 / 九龍灣站 / 淘大花園」、途經地點及個人備注（防出貓設計：問答「去邊度」及可接受車號答案已隱藏，請於「⚙️ 自訂題庫」查看或修改）</p>
+          <h2 style="margin:0;font-size:20px;font-weight:900;">📋 九龍灣巴士路線表（<span id="dir-heading-cnt">49</span> 條）</h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);">清晰標註停靠「德福花園總站 / 九龍灣站 / 淘大花園」、途經地點及專屬備注（防出貓設計：問答「去邊度」及可接受車號答案已隱藏，請於「⚙️ 自訂題庫」查看或修改）</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" class="btn btn-green" data-action="save-now">💾 儲存題庫</button>
@@ -853,15 +887,14 @@
 
       <div class="filter-pill-row" id="dir-cat-pills">
         <span style="font-size:12px;font-weight:900;color:#334155;">🧭 站點／方向篩選：</span>
-        <button type="button" class="pill-btn active" data-action="dir-cat-pill" data-cat="all" id="pill-all-btn">全部 (48)</button>
+        <button type="button" class="pill-btn active" data-action="dir-cat-pill" data-cat="all" id="pill-all-btn">全部 (49)</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="telford">🏢 德福花園總站</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="klb_stn">🚉 九龍灣站</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="amoy">🏬 淘大花園</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="kowloon">🏙️ 九龍（其他區）</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="nt_east">⛰️ 新界東</button>
         <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="nt_west">🌉 新界西</button>
-        <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="hk_island">⛴️ 港島</button>
-        <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="airport">✈️ 機場 / 大嶼山</button>
+        <button type="button" class="pill-btn" data-action="dir-cat-pill" data-cat="hk_air">⛴️ 港島及機場／大嶼山</button>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:14px;">
@@ -870,7 +903,7 @@
           <option value="all">全部營辦商</option>
           <option value="kmb">KMB 九巴</option>
           <option value="ctb">CTB 城巴</option>
-          <option value="joint">聯營路線</option>
+          <option value="joint">九巴/城巴聯營</option>
         </select>
       </div>
 
@@ -894,11 +927,11 @@
           <button type="button" class="btn" data-action="imp-json-btn">📤 匯入 JSON</button>
           <input type="file" id="imp-file" accept=".json,application/json" class="hidden">
           <button type="button" class="btn btn-gold" data-action="open-share">🔗 分享碼</button>
-          <button type="button" class="btn btn-red" data-action="ask-reset">♻️ 還原預設 48 線</button>
+          <button type="button" class="btn btn-red" data-action="ask-reset">♻️ 還原預設 49 線</button>
         </div>
       </div>
       <div class="hidden" id="reset-confirm" style="margin-top:10px;padding:9px 11px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
-        <span style="font-size:12px;font-weight:800;color:#991B1B;">⚠️ 確定還原為預設 48 條九龍灣路線及問答資料？（還原後仍可按 Undo 復原）</span>
+        <span style="font-size:12px;font-weight:800;color:#991B1B;">⚠️ 確定還原為預設 49 條九龍灣路線及精簡備注？（還原後仍可按 Undo 復原）</span>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn" style="background:#DC2626;color:#FFFFFF;border-color:#DC2626;" data-action="do-reset">確定還原</button>
           <button type="button" class="btn" data-action="cancel-reset">取消</button>
@@ -938,14 +971,14 @@
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <div>
               <label for="ed-rt-no" style="font-size:12px;font-weight:800;">路線編號 *</label>
-              <input type="text" id="ed-rt-no" class="ctrl" placeholder="例如：89X 或 2X" style="font-weight:800;text-transform:uppercase;">
+              <input type="text" id="ed-rt-no" class="ctrl" placeholder="例如：89X 或 213X" style="font-weight:800;text-transform:uppercase;">
             </div>
             <div>
               <label for="ed-rt-op" style="font-size:12px;font-weight:800;">營辦商</label>
               <select id="ed-rt-op" class="ctrl">
                 <option value="kmb">KMB 九巴</option>
                 <option value="ctb">CTB 城巴</option>
-                <option value="joint">聯營路線</option>
+                <option value="joint">九巴/城巴聯營</option>
               </select>
             </div>
           </div>
@@ -969,8 +1002,8 @@
             </div>
 
             <div class="hidden" id="ed-custom-svc-wrap" style="margin-top:6px;">
-              <label for="ed-custom-svc-txt" style="font-size:11px;font-weight:800;color:#92400E;display:block;margin-bottom:2px;">非每日全日服務／特別班次說明（如：特別班次／只限往將軍澳）：</label>
-              <input type="text" id="ed-custom-svc-txt" class="ctrl" placeholder="特別班次 / 只限往將軍澳" style="background:#FFFFFF;">
+              <label for="ed-custom-svc-txt" style="font-size:11px;font-weight:800;color:#92400E;display:block;margin-bottom:2px;">非每日全日服務／特別班次說明（如：一至五繁忙時間特別班次／只限往將軍澳停九龍灣站）：</label>
+              <input type="text" id="ed-custom-svc-txt" class="ctrl" placeholder="一至五繁忙時間特別班次" style="background:#FFFFFF;">
             </div>
           </div>
 
@@ -984,8 +1017,8 @@
               <label for="ed-rt-d1" style="font-size:12px;font-weight:900;color:var(--kmb-red);">主方向 *</label>
               <select id="ed-rt-d1" class="ctrl">
                 <option value="kowloon">九龍（其他區）</option>
-                <option value="nt_east">新界東（沙田／大埔／將軍澳）</option>
-                <option value="nt_west">新界西（荃葵青／屯門／元朗）</option>
+                <option value="nt_east">新界東（沙田／大埔／北區／將軍澳）</option>
+                <option value="nt_west">新界西（荃葵青／屯元天）</option>
                 <option value="hk_island">港島</option>
                 <option value="airport">機場 / 大嶼山</option>
               </select>
@@ -995,8 +1028,8 @@
               <select id="ed-rt-d2" class="ctrl">
                 <option value="">（無第二方向）</option>
                 <option value="kowloon">九龍（其他區）</option>
-                <option value="nt_east">新界東（沙田／大埔／將軍澳）</option>
-                <option value="nt_west">新界西（荃葵青／屯門／元朗）</option>
+                <option value="nt_east">新界東（沙田／大埔／北區／將軍澳）</option>
+                <option value="nt_west">新界西（荃葵青／屯元天）</option>
                 <option value="hk_island">港島</option>
                 <option value="airport">機場 / 大嶼山</option>
               </select>
@@ -1022,18 +1055,18 @@
           <div style="background:#EFF6FF;border:1px solid #93C5FD;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px;">
             <div style="font-size:12px;font-weight:900;color:#1E3A8A;">🧭 問答答案設定（去邊度 — 僅於自訂題庫顯示與編輯）</div>
             <div>
-              <label for="ed-rt-qa-dest" style="font-size:11px;font-weight:800;color:#1E40AF;display:block;margin-bottom:2px;">去邊度目的地（直接輸入大地區名稱，如：尖沙咀、旺角、沙田、將軍澳、機場）：</label>
+              <label for="ed-rt-qa-dest" style="font-size:11px;font-weight:800;color:#1E40AF;display:block;margin-bottom:2px;">去邊度目的地（直接輸入大地區名稱，如：尖沙咀、旺角 / 太子、沙田 / 大圍、將軍澳）：</label>
               <input type="text" id="ed-rt-qa-dest" class="ctrl" placeholder="例如：尖沙咀" style="background:#FFFFFF;font-weight:800;">
             </div>
             <div>
               <label for="ed-rt-qa-ans" style="font-size:11px;font-weight:800;color:#1E40AF;display:block;margin-bottom:2px;">可接受車號答案（逗號分隔，支援一個／多個答案，落車行 10 分鐘內直達）：</label>
-              <input type="text" id="ed-rt-qa-ans" class="ctrl" placeholder="例如：1A, 13X, 296C" style="background:#FFFFFF;font-weight:800;text-transform:uppercase;">
+              <input type="text" id="ed-rt-qa-ans" class="ctrl" placeholder="例如：1A, 13X, 213X, 14, 28" style="background:#FFFFFF;font-weight:800;text-transform:uppercase;">
             </div>
           </div>
 
           <div>
-            <label for="ed-rt-note" style="font-size:12px;font-weight:800;">📝 個人備注 (選填)</label>
-            <input type="text" id="ed-rt-note" class="ctrl" placeholder="（預設留空，可按需要填寫個人備注）">
+            <label for="ed-rt-note" style="font-size:12px;font-weight:800;">📝 專屬備注 (選填)</label>
+            <input type="text" id="ed-rt-note" class="ctrl" placeholder="（預設僅特定 6 線設有備注，其餘留空）">
           </div>
 
           <div style="display:flex;gap:7px;margin-top:3px;">
@@ -1046,7 +1079,7 @@
       <!-- 右欄：現有九龍灣路線管理清單（專屬顯示「去邊度」及「可接受正確車號答案」） -->
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;margin-bottom:10px;">
-          <h3 style="margin:0;font-size:16px;font-weight:900;">題庫管理清單（<span id="list-rt-cnt">48</span>）</h3>
+          <h3 style="margin:0;font-size:16px;font-weight:900;">題庫管理清單（<span id="list-rt-cnt">49</span>）</h3>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn btn-red" data-action="tog-batch-man" id="btn-man-batch">☑️ 批量勾選刪除</button>
             <input type="text" id="man-rt-kw" class="ctrl" style="max-width:200px;" placeholder="🔍 搜尋路線／停站／去邊度...">
@@ -1107,68 +1140,69 @@
 (function(){
 "use strict";
 
-var STORAGE_KEY = "klb_bus_quiz_v27_zh_only_no_spoiler";
-var WNAME_KEY = "KLB_BUS_QUIZ_V27_ZH_ONLY_NO_SPOILER:";
+var STORAGE_KEY = "klb_bus_quiz_v28_clean_notes";
+var WNAME_KEY = "KLB_BUS_QUIZ_V28_CLEAN_NOTES:";
 
 // =========================================================================
-// 完整收錄 48 條不重複九龍灣巴士路線（已自動去重 74D）
-// 精準標註停站：德福花園總站 / 九龍灣站 / 淘大花園
-// 乘客問路實戰（去邊度）全部採用大地區名稱並支援多線互認
+// 完整收錄 49 條九龍灣巴士路線（已自動去重 74D 並加入 213X）
+// 嚴格執行精簡備注原則：僅 13X, 213X, 88X, E22A, 296C, 93K 設有指定備注，其餘 43 線全數清空
+// 精準標註停站：德福花園總站 (5) / 九龍灣站 (45) / 淘大花園 (10)
 // =========================================================================
 var DEFAULT_ROUTES = [
-  // --- 德福花園總站停靠路線 ---
-  { id:"klb-5d", num:"5D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"德福花園", dest:"紅磡（循環線）", dir1:"kowloon", dir2:"", stops:["德福花園總站"], via:"德福花園總站 / 啟德 / 九龍城 / 土瓜灣 / 紅磡", qaDestination:"紅磡 / 土瓜灣 / 啟德", qaAnswers:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
-  { id:"klb-2x", num:"2X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"彩福", dest:"美孚", dir1:"kowloon", dir2:"", stops:["德福花園總站","淘大花園"], via:"彩福 / 佐敦谷 / 淘大花園 / 德福花園總站 / 九龍城 / 旺角 / 深水埗 / 美孚", qaDestination:"美孚 / 荔枝角", qaAnswers:["2A","2X","6D","40"], note:"途經德福花園總站及牛頭角道淘大花園" },
-  { id:"klb-13", num:"13", operator:"kmb", dailyAllDay:false, customService:"星期一至五繁忙時段", sched:{weekday:true,weekend:false,halfday:true,fullday:false,daily:false}, origin:"安達臣", dest:"深水埗（欽州街）", dir1:"kowloon", dir2:"", stops:["德福花園總站","淘大花園"], via:"安達臣 / 秀茂坪 / 淘大花園 / 德福花園總站 / 九龍城 / 太子 / 深水埗", qaDestination:"深水埗 / 長沙灣", qaAnswers:["2A","2X","6D","13","13D","40"], note:"特別班次停靠德福花園總站及淘大花園" },
-  { id:"klb-74d", num:"74D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘碼頭", dest:"九龍坑", dir1:"nt_east", dir2:"kowloon", stops:["德福花園總站","九龍灣站"], via:"觀塘 / 九龍灣站 / 德福花園總站（往九龍坑方向） / 大老山隧道 / 科學園 / 大埔", qaDestination:"大埔 / 科學園", qaAnswers:["74D","74X"], note:"往九龍坑方向入德福花園總站；來回途經觀塘道九龍灣站" },
-  { id:"klb-296c", num:"296C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"尚德", dest:"長沙灣（海盈邨）", dir1:"nt_east", dir2:"kowloon", stops:["德福花園總站","九龍灣站"], via:"將軍澳 / 觀塘繞道 / 德福花園總站 / 九龍灣站 / 新蒲崗 / 旺角 / 深水埗 / 長沙灣", qaDestination:"將軍澳", qaAnswers:["93K","296C","E22A（只限往將軍澳）"], note:"往尚德方向經觀塘道九龍灣站；往長沙灣方向入德福花園總站" },
+  // --- 德福花園總站停靠路線 (5 條) ---
+  { id:"klb-5d", num:"5D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"德福花園", dest:"紅磡（循環線）", dir1:"kowloon", dir2:"", stops:["德福花園總站"], via:"德福花園總站 / 啟德 / 九龍城 / 土瓜灣 / 紅磡", qaDest:"紅磡 / 土瓜灣 / 九龍城", qaAccepted:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
+  { id:"klb-2x", num:"2X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"彩福", dest:"美孚", dir1:"kowloon", dir2:"", stops:["德福花園總站","淘大花園"], via:"彩福 / 佐敦谷 / 淘大花園 / 德福花園總站 / 九龍城 / 旺角 / 深水埗 / 美孚", qaDest:"深水埗 / 長沙灣", qaAccepted:["2A","2X","6D","13","13D","40"], note:"" },
+  { id:"klb-13", num:"13", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"安達臣", dest:"深水埗（欽州街）", dir1:"kowloon", dir2:"", stops:["德福花園總站","淘大花園"], via:"安達臣 / 秀茂坪 / 淘大花園 / 德福花園總站 / 九龍城 / 太子 / 深水埗", qaDest:"深水埗 / 長沙灣", qaAccepted:["2A","2X","6D","13","13D","40"], note:"" },
+  { id:"klb-74d", num:"74D", operator:"kmb", dailyAllDay:false, customService:"全日/非繁班次", sched:{weekday:true,weekend:true,halfday:true,fullday:false,daily:false}, origin:"觀塘碼頭", dest:"九龍坑", dir1:"nt_east", dir2:"kowloon", stops:["德福花園總站","九龍灣站"], via:"觀塘 / 九龍灣站 / 德福花園總站 / 大老山隧道 / 科學園 / 大埔", qaDest:"大埔", qaAccepted:["74D","74X"], note:"" },
+  { id:"klb-296c", num:"296C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"尚德", dest:"長沙灣（海盈邨）", dir1:"nt_east", dir2:"kowloon", stops:["德福花園總站","九龍灣站"], via:"將軍澳 / 觀塘繞道 / 德福花園總站 / 九龍灣站 / 新蒲崗 / 旺角 / 深水埗 / 長沙灣", qaDest:"將軍澳", qaAccepted:["93K","296C","E22A"], note:"往將軍澳方向九龍灣站或之前下車，去車頭拍卡，可享$8.2短途分段收費" },
 
-  // --- 淘大花園（牛頭角道）＋ 九龍灣站（觀塘道）雙站停靠路線 ---
-  { id:"klb-2a", num:"2A", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"美孚", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 深水埗 / 美孚", qaDestination:"美孚 / 荔枝角", qaAnswers:["2A","2X","6D","40"], note:"往樂華方向經九龍灣站；往美孚方向經淘大花園" },
-  { id:"klb-6d", num:"6D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"牛頭角", dest:"美孚", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"牛頭角 / 淘大花園 / 九龍灣站 / 新蒲崗 / 黃大仙 / 石硤尾 / 深水埗 / 長沙灣 / 美孚", qaDestination:"深水埗 / 長沙灣", qaAnswers:["2A","2X","6D","13","13D","40"], note:"往牛頭角方向經九龍灣站；往美孚方向經淘大花園" },
-  { id:"klb-13d", num:"13D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶達", dest:"維港灣", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"寶達 / 秀茂坪 / 淘大花園 / 九龍灣站 / 九龍城 / 旺角 / 大角咀", qaDestination:"旺角 / 大角咀", qaAnswers:["1A","2A","2X","13","13D","13X","16","93K","296C"], note:"往寶達方向經九龍灣站；往維港灣方向經淘大花園" },
-  { id:"klb-23m", num:"23M", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"順利（循環線）", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 彩雲 / 順利", qaDestination:"順利 / 彩雲", qaAnswers:["23M"], note:"經牛頭角道淘大花園及觀塘道九龍灣站" },
-  { id:"klb-28", num:"28", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"尖沙咀碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 啟德隧道 / 土瓜灣 / 紅磡 / 尖沙咀", qaDestination:"尖沙咀", qaAnswers:["1A","13X","14","28"], note:"往樂華方向經九龍灣站；往尖沙咀方向經淘大花園" },
-  { id:"klb-93k", num:"93K", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶林", dest:"旺角東站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站","淘大花園"], via:"將軍澳 / 寶達 / 淘大花園 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡 / 油麻地 / 旺角", qaDestination:"將軍澳", qaAnswers:["93K","296C","E22A（只限往將軍澳）"], note:"往寶林方向經九龍灣站；往旺角方向經淘大花園" },
+  // --- 淘大花園（牛頭角道）相關路線（連同上方 2X, 13 共 10 條） ---
+  { id:"klb-2a", num:"2A", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"美孚", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 深水埗 / 美孚", qaDest:"深水埗 / 長沙灣", qaAccepted:["2A","2X","6D","13","13D","40"], note:"" },
+  { id:"klb-6d", num:"6D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"牛頭角", dest:"美孚", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"牛頭角 / 淘大花園 / 九龍灣站 / 新蒲崗 / 黃大仙 / 石硤尾 / 深水埗 / 長沙灣 / 美孚", qaDest:"深水埗 / 長沙灣", qaAccepted:["2A","2X","6D","13","13D","40"], note:"" },
+  { id:"klb-13d", num:"13D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶達", dest:"維港灣", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"寶達 / 秀茂坪 / 淘大花園 / 九龍灣站 / 九龍城 / 旺角 / 大角咀", qaDest:"旺角 / 太子", qaAccepted:["1A","2A","2X","13","13D","13X","213X","16","93K","296C"], note:"" },
+  { id:"klb-13x", num:"13X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶達", dest:"尖沙咀東", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"寶達 / 秀茂坪 / 淘大花園 / 九龍灣站 / 啟德隧道 / 佐敦 / 尖沙咀", qaDest:"尖沙咀", qaAccepted:["1A","13X","213X","14","28"], note:"去程淘大花園上，回程振華苑落" },
+  { id:"klb-213x", num:"213X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"安泰（南）", dest:"尖沙咀（循環線）", dir1:"kowloon", dir2:"", stops:["淘大花園"], via:"安泰 / 安達 / 秀茂坪 / 淘大花園 / 啟德隧道 / 佐敦 / 尖沙咀", qaDest:"尖沙咀", qaAccepted:["1A","13X","213X","14","28"], note:"去程淘大花園上，回程振華苑落" },
+  { id:"klb-23m", num:"23M", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"順利（循環線）", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 彩雲 / 順利", qaDest:"觀塘 / 藍田 / 油塘", qaAccepted:["1A","3D","11B","11C","11D","13D","13X","14","15","16","17","23M","28","33B","38","40","40P","42C","62X","74D","74X","80","80X","83X","88X","89","89C","89D","89X","93K","101","258D","259D","268C","269C","277E","277X","296C","671","A22","A29","E22"], note:"" },
+  { id:"klb-28", num:"28", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂華", dest:"尖沙咀碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站","淘大花園"], via:"樂華 / 淘大花園 / 九龍灣站 / 啟德隧道 / 土瓜灣 / 紅磡 / 尖沙咀", qaDest:"尖沙咀", qaAccepted:["1A","13X","213X","14","28"], note:"" },
+  { id:"klb-93k", num:"93K", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶林", dest:"旺角東站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站","淘大花園"], via:"將軍澳 / 寶達 / 淘大花園 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡 / 油麻地 / 旺角", qaDest:"將軍澳", qaAccepted:["93K","296C","E22A"], note:"往將軍澳方向九龍灣站或之前下車，去車頭拍卡，可享$8.2短途分段收費" },
 
-  // --- 九龍灣站（觀塘道沿線）停靠路線 ---
-  { id:"klb-1a", num:"1A", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"中秀茂坪", dest:"尖沙咀碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"秀茂坪 / 觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 油麻地 / 佐敦 / 尖沙咀", qaDestination:"尖沙咀", qaAnswers:["1A","13X","14","28"], note:"" },
-  { id:"klb-3d", num:"3D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"慈雲山（中）", dest:"觀塘（裕民坊）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"慈雲山 / 鑽石山 / 彩虹 / 九龍灣站 / 牛頭角 / 觀塘", qaDestination:"慈雲山", qaAnswers:["3D"], note:"" },
-  { id:"klb-11b", num:"11B", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（翠屏道）", dest:"九龍城碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 土瓜灣", qaDestination:"九龍城 / 土瓜灣", qaAnswers:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
-  { id:"klb-11c", num:"11C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"竹園邨", dest:"上秀茂坪", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"竹園 / 黃大仙 / 鑽石山 / 九龍灣站 / 觀塘 / 秀茂坪", qaDestination:"黃大仙 / 竹園", qaAnswers:["3D","6D","11C","38","40","40P","42C","62X","74X","80","89","258D","259D","268C","269C","A29","E22","E22A（只限往將軍澳）"], note:"" },
-  { id:"klb-11d", num:"11D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂富", dest:"觀塘碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"樂富 / 九龍城 / 新蒲崗 / 九龍灣站 / 觀塘", qaDestination:"樂富 / 九龍城", qaAnswers:["11B","11D","17"], note:"" },
-  { id:"klb-13x", num:"13X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶達", dest:"尖沙咀東", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"寶達 / 秀茂坪 / 九龍灣站 / 啟德隧道 / 佐敦 / 尖沙咀", qaDestination:"尖沙咀", qaAnswers:["1A","13X","14","28"], note:"" },
-  { id:"klb-14", num:"14", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"鯉魚門邨", dest:"中港碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"油塘 / 藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡 / 佐敦 / 尖沙咀", qaDestination:"尖沙咀", qaAnswers:["1A","13X","14","28"], note:"" },
-  { id:"klb-15", num:"15", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"平田", dest:"紅磡（紅鸞道）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡", qaDestination:"紅磡 / 土瓜灣", qaAnswers:["5D","11B","14","15","28","93K","101","A22","E22"], note:"" },
-  { id:"klb-16", num:"16", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田（廣田邨）", dest:"旺角（柏景灣）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 大角咀", qaDestination:"旺角 / 大角咀", qaAnswers:["1A","2A","2X","13","13D","13X","16","93K","296C"], note:"" },
-  { id:"klb-17", num:"17", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（裕民坊）", dest:"何文田（愛民邨）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 何文田 / 愛民邨", qaDestination:"何文田 / 九龍城", qaAnswers:["17"], note:"" },
-  { id:"klb-33b", num:"33B", operator:"kmb", dailyAllDay:false, customService:"星期六、日及公眾假期", sched:{weekday:false,weekend:true,halfday:false,fullday:true,daily:false}, origin:"荃灣西站", dest:"油塘", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 呈祥道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田 / 油塘", qaDestination:"荃灣", qaAnswers:["33B","40","40P"], note:"" },
-  { id:"klb-38", num:"38", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"葵盛（東）", dest:"平田", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"葵涌 / 呈祥道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"葵涌", qaAnswers:["38","40","40P","42C"], note:"" },
-  { id:"klb-40", num:"40", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"荃灣（麗城花園）", dest:"麗港城", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 葵涌 / 美孚 / 長沙灣 / 黃大仙 / 九龍灣站 / 觀塘", qaDestination:"荃灣", qaAnswers:["33B","40","40P"], note:"" },
-  { id:"klb-40p", num:"40P", operator:"kmb", dailyAllDay:false, customService:"星期一至六繁忙時段", sched:{weekday:true,weekend:false,halfday:true,fullday:false,daily:false}, origin:"荃灣（如心廣場）", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 梨木樹 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘", qaDestination:"荃灣", qaAnswers:["33B","40","40P"], note:"" },
-  { id:"klb-42c", num:"42C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"青衣（長亨邨）", dest:"藍田站", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"青衣 / 葵涌 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"青衣", qaAnswers:["42C"], note:"" },
-  { id:"klb-62x", num:"62X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"兆康站（南）", dest:"鯉魚門邨", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 油塘", qaDestination:"屯門", qaAnswers:["62X","258D","259D"], note:"" },
-  { id:"klb-74x", num:"74X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"大埔中心", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大埔 / 吐露港公路 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDestination:"大埔", qaAnswers:["74D","74X"], note:"" },
-  { id:"klb-80", num:"80", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"美林", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大圍 / 沙田 / 獅子山隧道 / 黃大仙 / 九龍灣站 / 觀塘", qaDestination:"沙田 / 大圍", qaAnswers:["80","80X","83X","88X（特別班次）","89","89C","89D","89X"], note:"" },
-  { id:"klb-80x", num:"80X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"秦石", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大圍 / 沙田 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDestination:"沙田 / 大圍", qaAnswers:["80","80X","83X","88X（特別班次）","89","89C","89D","89X"], note:"" },
-  { id:"klb-83x", num:"83X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"水泉澳", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"水泉澳 / 沙田第一城 / 石門 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDestination:"沙田 / 第一城 / 石門", qaAnswers:["80X","83X","89C","89D","89X"], note:"" },
-  { id:"klb-88x", num:"88X（特別班次）", operator:"kmb", dailyAllDay:false, customService:"特別班次（經九龍灣站）", sched:{weekday:true,weekend:false,halfday:true,fullday:false,daily:false}, origin:"火炭（駿洋邨）", dest:"平田", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"火炭 / 源禾路 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"沙田 / 火炭", qaAnswers:["80","80X","88X（特別班次）","89","89X"], note:"特別班次途經觀塘道九龍灣站" },
-  { id:"klb-89", num:"89", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"瀝源", dest:"觀塘（翠屏北邨）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"沙田 / 獅子山隧道 / 黃大仙 / 九龍灣站 / 觀塘", qaDestination:"沙田", qaAnswers:["80","80X","83X","88X（特別班次）","89","89C","89D","89X"], note:"" },
-  { id:"klb-89c", num:"89C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"恆安", dest:"觀塘（翠屏道）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"馬鞍山 / 亞公角 / 石門 / 沙田第一城 / 大老山隧道 / 九龍灣站 / 觀塘", qaDestination:"馬鞍山", qaAnswers:["89C","89D"], note:"" },
-  { id:"klb-89d", num:"89D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"烏溪沙站", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"烏溪沙 / 馬鞍山 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"馬鞍山 / 烏溪沙", qaAnswers:["89C","89D"], note:"" },
-  { id:"klb-89x", num:"89X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"沙田站", dest:"觀塘（翠屏道）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"沙田站 / 沙田第一城 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDestination:"沙田", qaAnswers:["80","80X","83X","88X（特別班次）","89","89C","89D","89X"], note:"" },
-  { id:"klb-101", num:"101", operator:"joint", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（裕民坊）", dest:"堅尼地城", dir1:"hk_island", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡海底隧道 / 灣仔 / 金鐘 / 中環 / 上環 / 西營盤 / 堅尼地城", qaDestination:"中上環 / 灣仔 / 堅尼地城", qaAnswers:["101","671"], note:"" },
-  { id:"klb-258d", num:"258D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶田", dest:"藍田站", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"屯門", qaAnswers:["62X","258D","259D"], note:"" },
-  { id:"klb-259d", num:"259D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"龍門居", dest:"鯉魚門邨", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田 / 油塘", qaDestination:"屯門", qaAnswers:["62X","258D","259D"], note:"" },
-  { id:"klb-268c", num:"268C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"朗屏站", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"元朗 / 大欖隧道 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"元朗", qaAnswers:["268C"], note:"" },
-  { id:"klb-269c", num:"269C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"天水圍市中心", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"天水圍 / 大欖隧道 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"天水圍", qaAnswers:["269C"], note:"" },
-  { id:"klb-277e", num:"277E", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"上水（天平）", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"上水 / 粉嶺公路 / 吐露港公路 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"上水", qaAnswers:["277E","277X"], note:"" },
-  { id:"klb-277x", num:"277X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"粉嶺（聯和墟）", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"粉嶺 / 吐露港公路 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘 / 藍田", qaDestination:"粉嶺 / 上水", qaAnswers:["277E","277X"], note:"" },
-  { id:"klb-671", num:"671", operator:"joint", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"鑽石山站", dest:"鴨脷洲（利樂街）", dir1:"hk_island", dir2:"", stops:["九龍灣站"], via:"鑽石山 / 彩虹 / 九龍灣站 / 觀塘 / 東區海底隧道 / 北角 / 銅鑼灣 / 香港仔隧道 / 黃竹坑 / 鴨脷洲", qaDestination:"銅鑼灣 / 北角 / 鴨脷洲", qaAnswers:["101","671"], note:"" },
-  { id:"klb-a22", num:"A22", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田站", dest:"機場（地面運輸中心）", dir1:"airport", dir2:"kowloon", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 佐敦 / 西九龍公路 / 青嶼幹線 / 機場", qaDestination:"機場", qaAnswers:["A22","A29","E22"], note:"" },
-  { id:"klb-a29", num:"A29", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"將軍澳（寶琳）", dest:"機場（地面運輸中心）", dir1:"airport", dir2:"nt_east", stops:["九龍灣站"], via:"將軍澳 / 坑口 / 觀塘 / 九龍灣站 / 黃大仙 / 龍翔道 / 青嶼幹線 / 機場", qaDestination:"機場", qaAnswers:["A22","A29","E22"], note:"" },
-  { id:"klb-e22", num:"E22", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田（平田）", dest:"亞洲國際博覽館", dir1:"airport", dir2:"kowloon", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 黃大仙 / 龍翔道 / 東涌 / 機場 / 博覽館", qaDestination:"機場 / 東涌", qaAnswers:["A22","A29","E22"], note:"" },
-  { id:"klb-e22a", num:"E22A（只限往將軍澳）", operator:"ctb", dailyAllDay:false, customService:"只限往將軍澳方向停靠九龍灣站", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:false}, origin:"亞洲國際博覽館", dest:"將軍澳（康盛花園）", dir1:"nt_east", dir2:"airport", stops:["九龍灣站"], via:"機場 / 東涌 / 龍翔道 / 黃大仙 / 九龍灣站（只限往將軍澳） / 觀塘繞道 / 將軍澳 / 寶琳 / 康盛花園", qaDestination:"將軍澳", qaAnswers:["93K","296C","E22A（只限往將軍澳）"], note:"注意：僅往將軍澳（康盛花園）方向途經觀塘道九龍灣站；往機場方向不經九龍灣站" }
+  // --- 九龍灣站（觀塘道沿線）其餘路線 ---
+  { id:"klb-1a", num:"1A", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"中秀茂坪", dest:"尖沙咀碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"秀茂坪 / 觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 油麻地 / 佐敦 / 尖沙咀", qaDest:"尖沙咀", qaAccepted:["1A","13X","213X","14","28"], note:"" },
+  { id:"klb-3d", num:"3D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"慈雲山（中）", dest:"觀塘（裕民坊）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"慈雲山 / 鑽石山 / 彩虹 / 九龍灣站 / 牛頭角 / 觀塘", qaDest:"黃大仙 / 鑽石山 / 慈雲山", qaAccepted:["3D","6D","11C","38","40","40P","42C","62X","74X","80","89","258D","259D","268C","269C","A29","E22","E22A"], note:"" },
+  { id:"klb-11b", num:"11B", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（翠屏道）", dest:"九龍城碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 土瓜灣", qaDest:"紅磡 / 土瓜灣 / 九龍城", qaAccepted:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
+  { id:"klb-11c", num:"11C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"竹園邨", dest:"上秀茂坪", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"竹園 / 黃大仙 / 鑽石山 / 九龍灣站 / 觀塘 / 秀茂坪", qaDest:"秀茂坪 / 寶達 / 安達臣", qaAccepted:["1A","11C","13","13D","13X","213X","93K"], note:"" },
+  { id:"klb-11d", num:"11D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"樂富", dest:"觀塘碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"樂富 / 九龍城 / 新蒲崗 / 九龍灣站 / 觀塘", qaDest:"紅磡 / 土瓜灣 / 九龍城", qaAccepted:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
+  { id:"klb-14", num:"14", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"鯉魚門邨", dest:"中港碼頭", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"油塘 / 藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡 / 佐敦 / 尖沙咀", qaDest:"尖沙咀", qaAccepted:["1A","13X","213X","14","28"], note:"" },
+  { id:"klb-15", num:"15", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"平田", dest:"紅磡（紅鸞道）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡", qaDest:"紅磡 / 土瓜灣 / 九龍城", qaAccepted:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
+  { id:"klb-16", num:"16", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田（廣田邨）", dest:"旺角（柏景灣）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 旺角 / 大角咀", qaDest:"旺角 / 太子", qaAccepted:["1A","2A","2X","13","13D","13X","213X","16","93K","296C"], note:"" },
+  { id:"klb-17", num:"17", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（裕民坊）", dest:"何文田（愛民邨）", dir1:"kowloon", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 新蒲崗 / 九龍城 / 何文田 / 愛民邨", qaDest:"紅磡 / 土瓜灣 / 九龍城", qaAccepted:["5D","11B","11D","14","15","17","28","93K","101","A22","E22"], note:"" },
+  { id:"klb-33b", num:"33B", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"荃灣西站", dest:"油塘", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 呈祥道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田 / 油塘", qaDest:"荃灣 / 葵涌 / 青衣", qaAccepted:["33B","38","40","40P","42C"], note:"" },
+  { id:"klb-38", num:"38", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"葵盛（東）", dest:"平田", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"葵涌 / 呈祥道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDest:"荃灣 / 葵涌 / 青衣", qaAccepted:["33B","38","40","40P","42C"], note:"" },
+  { id:"klb-40", num:"40", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"荃灣（麗城花園）", dest:"麗港城", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 葵涌 / 美孚 / 長沙灣 / 黃大仙 / 九龍灣站 / 觀塘", qaDest:"荃灣 / 葵涌 / 青衣", qaAccepted:["33B","38","40","40P","42C"], note:"" },
+  { id:"klb-40p", num:"40P", operator:"kmb", dailyAllDay:false, customService:"一至五繁忙時間", sched:{weekday:true,weekend:false,halfday:true,fullday:false,daily:false}, origin:"荃灣（如心廣場）", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"荃灣 / 梨木樹 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘", qaDest:"荃灣 / 葵涌 / 青衣", qaAccepted:["33B","38","40","40P","42C"], note:"" },
+  { id:"klb-42c", num:"42C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"青衣（長亨邨）", dest:"藍田站", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"青衣 / 葵涌 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDest:"荃灣 / 葵涌 / 青衣", qaAccepted:["33B","38","40","40P","42C"], note:"" },
+  { id:"klb-62x", num:"62X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"兆康站（南）", dest:"鯉魚門邨", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 油塘", qaDest:"屯門", qaAccepted:["62X","258D","259D"], note:"" },
+  { id:"klb-74x", num:"74X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"大埔中心", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大埔 / 吐露港公路 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDest:"大埔", qaAccepted:["74D","74X"], note:"" },
+  { id:"klb-80", num:"80", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"美林", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大圍 / 沙田 / 獅子山隧道 / 黃大仙 / 九龍灣站 / 觀塘", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"" },
+  { id:"klb-80x", num:"80X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"秦石", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"大圍 / 沙田 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"" },
+  { id:"klb-83x", num:"83X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"水泉澳", dest:"觀塘碼頭", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"水泉澳 / 沙田第一城 / 石門 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"" },
+  { id:"klb-88x", num:"88X", operator:"kmb", dailyAllDay:false, customService:"一至五繁忙時間特別班次", sched:{weekday:true,weekend:false,halfday:true,fullday:false,daily:false}, origin:"火炭（駿洋邨）", dest:"平田", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"火炭 / 源禾路 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"特別班次：上午往觀塘，下午往沙田" },
+  { id:"klb-89", num:"89", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"瀝源", dest:"觀塘（翠屏北邨）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"沙田 / 獅子山隧道 / 黃大仙 / 九龍灣站 / 觀塘", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"" },
+  { id:"klb-89c", num:"89C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"恆安", dest:"觀塘（翠屏道）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"馬鞍山 / 亞公角 / 石門 / 沙田第一城 / 大老山隧道 / 九龍灣站 / 觀塘", qaDest:"馬鞍山", qaAccepted:["89C","89D"], note:"" },
+  { id:"klb-89d", num:"89D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"烏溪沙站", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"烏溪沙 / 馬鞍山 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDest:"馬鞍山", qaAccepted:["89C","89D"], note:"" },
+  { id:"klb-89x", num:"89X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"沙田站", dest:"觀塘（翠屏道）", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"沙田站 / 沙田第一城 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘", qaDest:"沙田 / 大圍", qaAccepted:["80","80X","83X","88X","89","89C","89D","89X"], note:"" },
+  { id:"klb-101", num:"101", operator:"joint", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"觀塘（裕民坊）", dest:"堅尼地城", dir1:"hk_island", dir2:"", stops:["九龍灣站"], via:"觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 紅磡海底隧道 / 灣仔 / 金鐘 / 中環 / 上環 / 西營盤 / 堅尼地城", qaDest:"中環 / 上環 / 灣仔 / 銅鑼灣", qaAccepted:["101","671"], note:"" },
+  { id:"klb-258d", num:"258D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"寶田", dest:"藍田站", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDest:"屯門", qaAccepted:["62X","258D","259D"], note:"" },
+  { id:"klb-259d", num:"259D", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"龍門居", dest:"鯉魚門邨", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"屯門 / 屯門公路 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田 / 油塘", qaDest:"屯門", qaAccepted:["62X","258D","259D"], note:"" },
+  { id:"klb-268c", num:"268C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"朗屏站", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"元朗 / 大欖隧道 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDest:"元朗", qaAccepted:["268C"], note:"" },
+  { id:"klb-269c", num:"269C", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"天水圍市中心", dest:"觀塘碼頭", dir1:"nt_west", dir2:"kowloon", stops:["九龍灣站"], via:"天水圍 / 大欖隧道 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘 / 藍田", qaDest:"天水圍", qaAccepted:["269C"], note:"" },
+  { id:"klb-277e", num:"277E", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"上水（天平）", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"上水 / 粉嶺公路 / 吐露港公路 / 大老山隧道 / 九龍灣站 / 觀塘 / 藍田", qaDest:"上水 / 粉嶺", qaAccepted:["277E","277X"], note:"" },
+  { id:"klb-277x", num:"277X", operator:"kmb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"粉嶺（聯和墟）", dest:"藍田站", dir1:"nt_east", dir2:"kowloon", stops:["九龍灣站"], via:"粉嶺 / 吐露港公路 / 大老山隧道 / 彩虹 / 九龍灣站 / 觀塘 / 藍田", qaDest:"上水 / 粉嶺", qaAccepted:["277E","277X"], note:"" },
+  { id:"klb-671", num:"671", operator:"joint", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"鑽石山站", dest:"鴨脷洲（利樂街）", dir1:"hk_island", dir2:"", stops:["九龍灣站"], via:"鑽石山 / 彩虹 / 九龍灣站 / 觀塘 / 東區海底隧道 / 北角 / 銅鑼灣 / 香港仔隧道 / 黃竹坑 / 鴨脷洲", qaDest:"香港仔 / 鴨脷洲", qaAccepted:["671"], note:"" },
+  { id:"klb-a22", num:"A22", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田站", dest:"機場（地面運輸中心）", dir1:"airport", dir2:"kowloon", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 土瓜灣 / 佐敦 / 西九龍公路 / 青嶼幹線 / 機場", qaDest:"機場 / 東涌 / 港珠澳大橋", qaAccepted:["A22","A29","E22"], note:"" },
+  { id:"klb-a29", num:"A29", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"將軍澳（寶琳）", dest:"機場（地面運輸中心）", dir1:"airport", dir2:"nt_east", stops:["九龍灣站"], via:"將軍澳 / 坑口 / 觀塘 / 九龍灣站 / 黃大仙 / 龍翔道 / 青嶼幹線 / 機場", qaDest:"機場 / 東涌 / 港珠澳大橋", qaAccepted:["A22","A29","E22"], note:"" },
+  { id:"klb-e22", num:"E22", operator:"ctb", dailyAllDay:true, customService:"", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:true}, origin:"藍田（平田）", dest:"亞洲國際博覽館", dir1:"airport", dir2:"kowloon", stops:["九龍灣站"], via:"藍田 / 觀塘 / 九龍灣站 / 九龍城 / 黃大仙 / 龍翔道 / 東涌 / 機場 / 博覽館", qaDest:"機場 / 東涌 / 港珠澳大橋", qaAccepted:["A22","A29","E22"], note:"" },
+  { id:"klb-e22a", num:"E22A", operator:"ctb", dailyAllDay:false, customService:"只限往將軍澳停九龍灣站", sched:{weekday:true,weekend:true,halfday:false,fullday:true,daily:false}, origin:"亞洲國際博覽館", dest:"將軍澳（康盛花園）", dir1:"nt_east", dir2:"airport", stops:["九龍灣站"], via:"機場 / 東涌 / 龍翔道 / 黃大仙 / 九龍灣站 / 觀塘繞道 / 將軍澳 / 寶琳 / 康盛花園", qaDest:"將軍澳", qaAccepted:["93K","296C","E22A"], note:"只限往將軍澳停九龍灣站" }
 ];
 
 var S = {
@@ -1235,6 +1269,7 @@ function normalizeDirCode(code){
   if(code === "ntw" || code === "nt_west") return "nt_west";
   if(code === "hki" || code === "hk_island") return "hk_island";
   if(code === "air" || code === "airport") return "airport";
+  if(code === "hka" || code === "hk_air") return "hk_air";
   if(code === "tf" || code === "telford" || code === "德福花園總站") return "telford";
   if(code === "kb" || code === "klb_stn" || code === "九龍灣站") return "klb_stn";
   if(code === "am" || code === "amoy" || code === "淘大花園") return "amoy";
@@ -1269,16 +1304,17 @@ function dirLabel(code){
   if(c === "klb_stn") return "🚉 九龍灣站";
   if(c === "amoy") return "🏬 淘大花園";
   if(c === "kowloon") return "🏙️ 九龍（其他區）";
-  if(c === "nt_east") return "⛰️ 新界東（沙田／大埔／將軍澳）";
-  if(c === "nt_west") return "🌉 新界西（荃葵青／屯門／元朗）";
+  if(c === "nt_east") return "⛰️ 新界東（沙田／大埔／北區／將軍澳）";
+  if(c === "nt_west") return "🌉 新界西（荃葵青／屯元天）";
   if(c === "hk_island") return "⛴️ 港島";
   if(c === "airport") return "✈️ 機場 / 大嶼山";
+  if(c === "hk_air") return "⛴️ 港島及機場／大嶼山";
   return c || "";
 }
 
 function opText(op){
   if(op === "ctb") return "CTB 城巴";
-  if(op === "joint") return "聯營路線";
+  if(op === "joint") return "九巴/城巴聯營";
   return "KMB 九巴";
 }
 
@@ -1318,17 +1354,17 @@ function normRoute(r){
   }
   if(!stops.length) stops.push("九龍灣站");
 
-  var rawAns = Array.isArray(r.qaAnswers) && r.qaAnswers.length
-    ? r.qaAnswers
-    : (Array.isArray(r.qaAccepted) && r.qaAccepted.length ? r.qaAccepted : [num]);
-  var qaAnswers = [];
+  var rawAns = Array.isArray(r.qaAccepted) && r.qaAccepted.length
+    ? r.qaAccepted
+    : (Array.isArray(r.qaAnswers) && r.qaAnswers.length ? r.qaAnswers : [num]);
+  var qaAccepted = [];
   for(var i=0; i<rawAns.length; i++){
     var u = String(rawAns[i] || "").trim().toUpperCase();
-    if(u && qaAnswers.indexOf(u) === -1) qaAnswers.push(u);
+    if(u && qaAccepted.indexOf(u) === -1) qaAccepted.push(u);
   }
-  if(num && qaAnswers.indexOf(num) === -1) qaAnswers.unshift(num);
+  if(num && qaAccepted.indexOf(num) === -1) qaAccepted.unshift(num);
 
-  var qaDestination = String(r.qaDestination || r.qaDest || dest || origin || "").trim();
+  var qaDest = String(r.qaDest || r.qaDestination || dest || origin || "").trim();
   var isDaily = (r.dailyAllDay === undefined) ? true : !!r.dailyAllDay;
   var sc = (r.sched && typeof r.sched === "object") ? r.sched : {};
 
@@ -1351,15 +1387,15 @@ function normRoute(r){
     dir2: d2,
     stops: stops,
     via: String(r.via || "").trim(),
-    qaDestination: qaDestination,
-    qaAnswers: qaAnswers,
+    qaDest: qaDest,
+    qaAccepted: qaAccepted,
     note: String(r.note || "").trim()
   };
 }
 
 function getEffectiveAccepted(r){
   var arr = [];
-  var src = (Array.isArray(r.qaAnswers) && r.qaAnswers.length) ? r.qaAnswers : [r.num];
+  var src = (Array.isArray(r.qaAccepted) && r.qaAccepted.length) ? r.qaAccepted : [r.num];
   for(var i=0; i<src.length; i++){
     var u = String(src[i] || "").trim().toUpperCase();
     if(u && arr.indexOf(u) === -1) arr.push(u);
@@ -1374,6 +1410,7 @@ function matchCat(r, cat){
   if(c === "telford") return (r.stops || []).indexOf("德福花園總站") !== -1;
   if(c === "klb_stn") return (r.stops || []).indexOf("九龍灣站") !== -1;
   if(c === "amoy") return (r.stops || []).indexOf("淘大花園") !== -1;
+  if(c === "hk_air") return r.dir1 === "hk_island" || r.dir2 === "hk_island" || r.dir1 === "airport" || r.dir2 === "airport";
   return r.dir1 === c || r.dir2 === c;
 }
 
@@ -1383,17 +1420,15 @@ function setTextSafe(id, v){
 }
 
 function updateCounts(){
-  var cAll = S.routes.length, cTf = 0, cKb = 0, cAm = 0, cKln = 0, cNte = 0, cNtw = 0, cHki = 0, cAir = 0;
+  var cAll = S.routes.length, cTf = 0, cKb = 0, cAm = 0, cNte = 0, cNtw = 0, cHka = 0;
   for(var i=0; i<S.routes.length; i++){
     var r = S.routes[i];
     if(matchCat(r, "telford")) cTf++;
     if(matchCat(r, "klb_stn")) cKb++;
     if(matchCat(r, "amoy")) cAm++;
-    if(matchCat(r, "kowloon")) cKln++;
     if(matchCat(r, "nt_east")) cNte++;
     if(matchCat(r, "nt_west")) cNtw++;
-    if(matchCat(r, "hk_island")) cHki++;
-    if(matchCat(r, "airport")) cAir++;
+    if(matchCat(r, "hk_air")) cHka++;
   }
   setTextSafe("nav-rt-cnt", cAll);
   setTextSafe("lobby-rt-cnt", cAll);
@@ -1405,11 +1440,9 @@ function updateCounts(){
   setTextSafe("cnt-tf", cTf);
   setTextSafe("cnt-kb", cKb);
   setTextSafe("cnt-am", cAm);
-  setTextSafe("cnt-kln", cKln);
   setTextSafe("cnt-nte", cNte);
   setTextSafe("cnt-ntw", cNtw);
-  setTextSafe("cnt-hki", cHki);
-  setTextSafe("cnt-air", cAir);
+  setTextSafe("cnt-hka", cHka);
 }
 
 function syncSavedBadge(){
@@ -1574,8 +1607,8 @@ function buildRoutePayloadFromEditor(){
     dir2: normalizeDirCode(document.getElementById("ed-rt-d2").value),
     stops: stops,
     via: document.getElementById("ed-rt-via").value.trim(),
-    qaDestination: document.getElementById("ed-rt-qa-dest").value.trim(),
-    qaAnswers: qaAns,
+    qaDest: document.getElementById("ed-rt-qa-dest").value.trim(),
+    qaAccepted: qaAns,
     note: document.getElementById("ed-rt-note").value.trim()
   };
 }
@@ -1595,8 +1628,8 @@ function copyRouteToClipboard(routeObj){
     dir2: normalizeDirCode(routeObj.dir2),
     stops: cl(routeObj.stops || ["九龍灣站"]),
     via: routeObj.via || "",
-    qaDestination: routeObj.qaDestination || "",
-    qaAnswers: cl(routeObj.qaAnswers || []),
+    qaDest: routeObj.qaDest || routeObj.qaDestination || "",
+    qaAccepted: cl(routeObj.qaAccepted || routeObj.qaAnswers || []),
     note: routeObj.note || ""
   };
   S.clipboardRoute = snap;
@@ -1633,8 +1666,8 @@ function applyCopiedRouteToEditor(data){
   document.getElementById("ed-st-am").checked = stArr.indexOf("淘大花園") !== -1;
 
   document.getElementById("ed-rt-via").value = data.via || "";
-  document.getElementById("ed-rt-qa-dest").value = data.qaDestination || "";
-  document.getElementById("ed-rt-qa-ans").value = (data.qaAnswers || []).join(", ");
+  document.getElementById("ed-rt-qa-dest").value = data.qaDest || data.qaDestination || "";
+  document.getElementById("ed-rt-qa-ans").value = (data.qaAccepted || data.qaAnswers || []).join(", ");
   document.getElementById("ed-rt-note").value = data.note || "";
 }
 
@@ -1717,8 +1750,8 @@ function loadRouteEditor(id){
   document.getElementById("ed-st-am").checked = stArr.indexOf("淘大花園") !== -1;
 
   document.getElementById("ed-rt-via").value = r.via || "";
-  document.getElementById("ed-rt-qa-dest").value = r.qaDestination || "";
-  document.getElementById("ed-rt-qa-ans").value = (r.qaAnswers || []).join(", ");
+  document.getElementById("ed-rt-qa-dest").value = r.qaDest || "";
+  document.getElementById("ed-rt-qa-ans").value = (r.qaAccepted || []).join(", ");
   document.getElementById("ed-rt-note").value = r.note || "";
 
   document.getElementById("rt-ed-heading").textContent = "✏️ 正在編輯：" + r.num + "（" + r.origin + " ↔ " + r.dest + "）";
@@ -1765,7 +1798,7 @@ function saveRouteEditor(){
   var dest = (parts[1] || parts[0] || "").trim();
   var p = buildRoutePayloadFromEditor();
 
-  var qaAns = p.qaAnswers.slice();
+  var qaAns = p.qaAccepted.slice();
   if(qaAns.indexOf(no) === -1) qaAns.unshift(no);
 
   var newObj = normRoute({
@@ -1781,8 +1814,8 @@ function saveRouteEditor(){
     dir2: p.dir2,
     stops: p.stops,
     via: p.via,
-    qaDestination: p.qaDestination || dest,
-    qaAnswers: qaAns,
+    qaDest: p.qaDest || dest,
+    qaAccepted: qaAns,
     note: p.note
   });
 
@@ -1826,7 +1859,7 @@ function routeTagsHtml(r){
   return h;
 }
 
-// 公開路線表篩選（防出貓：不以 qaDestination / qaAnswers 作為公開搜尋與顯示項目）
+// 公開路線表篩選（防出貓：不以 qaDest / qaAccepted 作為公開搜尋與顯示項目）
 function getFilteredDir(){
   var kw = (document.getElementById("dir-kw").value || "").trim().toLowerCase();
   var op = document.getElementById("dir-op").value;
@@ -1853,7 +1886,7 @@ function renderDir(){
   }
   box.innerHTML = list.map(function(r){
     var viaHtml = r.via ? ('<div class="via-box">🛣️ <strong>途經：</strong>' + esc(r.via) + '</div>') : "";
-    var noteHtml = r.note ? ('<div class="note-box">📝 <strong>個人備注：</strong>' + esc(r.note) + '</div>') : "";
+    var noteHtml = r.note ? ('<div class="note-box">📝 <strong>備注：</strong>' + esc(r.note) + '</div>') : "";
     return '<div class="route-card"><div><div style="display:flex;gap:10px;align-items:flex-start;"><div class="' + plateClass(r.operator) + '">' + esc(r.num) + '</div><div><div style="font-weight:900;font-size:15px;">' + esc(r.origin) + ' ↔ ' + esc(r.dest) + '</div><div style="margin-top:4px;">' + routeTagsHtml(r) + '</div></div></div>' + viaHtml + noteHtml + '</div><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--border-color);"><div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;"><span class="' + opBadgeClass(r.operator) + '">' + esc(opText(r.operator)) + '</span>' + extraSvcBadgeHtml(r) + '</div><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-gold" data-action="edit-rt" data-id="' + esc(r.id) + '">⚙️ 自訂題庫編輯</button></div></div></div>';
   }).join("");
 }
@@ -1867,8 +1900,8 @@ function getFilteredManRoutes(){
            r.dest.toLowerCase().indexOf(kw) !== -1 ||
            (r.stops || []).join(",").toLowerCase().indexOf(kw) !== -1 ||
            (r.via || "").toLowerCase().indexOf(kw) !== -1 ||
-           (r.qaDestination || "").toLowerCase().indexOf(kw) !== -1 ||
-           (r.qaAnswers || []).join(",").toLowerCase().indexOf(kw) !== -1 ||
+           (r.qaDest || "").toLowerCase().indexOf(kw) !== -1 ||
+           (r.qaAccepted || []).join(",").toLowerCase().indexOf(kw) !== -1 ||
            (r.note || "").toLowerCase().indexOf(kw) !== -1;
   });
 }
@@ -1892,16 +1925,16 @@ function renderManRoutes(){
   box.innerHTML = list.map(function(r){
     var picked = !!S.selIds[r.id];
     var chk = S.batchMan ? ('<span style="font-size:20px;margin-right:4px;line-height:1;">' + (picked ? "☑️" : "⬜") + '</span>') : "";
-    var qaTag = r.qaDestination ? ('<div style="font-size:11px;color:#1E40AF;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 7px;border-radius:6px;margin-top:4px;display:inline-block;">🧭 去邊度：<strong>' + esc(r.qaDestination) + '</strong>（可搭：' + esc(getEffectiveAccepted(r).join(" / ")) + '）</div>') : "";
+    var qaTag = r.qaDest ? ('<div style="font-size:11px;color:#1E40AF;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 7px;border-radius:6px;margin-top:4px;display:inline-block;">🧭 去邊度：<strong>' + esc(r.qaDest) + '</strong>（可搭：' + esc(getEffectiveAccepted(r).join(" / ")) + '）</div>') : "";
     var viaTag = r.via ? ('<div style="font-size:11px;color:#3F3F46;background:#F4F4F5;border:1px solid #E4E4E7;padding:2px 7px;border-radius:6px;margin-top:4px;">🛣️ 途經：' + esc(r.via) + '</div>') : "";
-    var noteTag = r.note ? ('<div style="font-size:11px;color:#854D0E;background:#FEFCE8;padding:2px 7px;border-radius:6px;margin-top:3px;">📝 個人備注：' + esc(r.note) + '</div>') : "";
+    var noteTag = r.note ? ('<div style="font-size:11px;color:#854D0E;background:#FEFCE8;padding:2px 7px;border-radius:6px;margin-top:3px;">📝 備注：' + esc(r.note) + '</div>') : "";
     var rowPickAttr = S.batchMan ? (' data-action="toggle-pick" data-id="' + esc(r.id) + '" style="cursor:pointer;"') : "";
     return '<div class="item-row' + (picked ? " picked" : "") + '"' + rowPickAttr + '><div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:200px;">' + chk + '<span class="list-plate">' + esc(r.num) + '</span><div><div style="font-weight:900;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;"><span>' + esc(r.origin) + ' ↔ ' + esc(r.dest) + '</span>' + extraSvcBadgeHtml(r) + '</div><div style="margin:4px 0 0;">' + routeTagsHtml(r) + '</div>' + qaTag + viaTag + noteTag + '</div></div><div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;"><button type="button" class="btn btn-purple" data-action="copy-rt-row" data-id="' + esc(r.id) + '">📋 複製</button><button type="button" class="btn" data-action="edit-rt" data-id="' + esc(r.id) + '">✏️ 修改</button><button type="button" class="btn btn-red" data-action="del-rt" data-id="' + esc(r.id) + '">🗑️ 刪除</button></div></div>';
   }).join("");
 }
 
 // =========================================================================
-// 測驗邏輯（普通乘客四選一、資深巴迷輸入車號、乘客問路實戰「去邊度」）
+// 測驗邏輯（四選一、直接輸入車號、乘客問路實戰「去邊度」）
 // =========================================================================
 function shuf(arr){
   var a = arr.slice();
@@ -1953,7 +1986,7 @@ function renderQuestion(){
     setTextSafe("q-tag", stopsText);
     setTextSafe("way-cat-txt", dirLabel(item.dir1));
     setTextSafe("way-stops-txt", stopsText);
-    setTextSafe("way-to", item.qaDestination || item.dest || item.origin);
+    setTextSafe("way-to", item.qaDest || item.dest || item.origin);
   } else {
     wayP.classList.add("hidden");
     led.classList.remove("hidden");
@@ -1987,7 +2020,7 @@ function renderQuestion(){
     inBox.classList.remove("hidden");
     setTextSafe("input-lbl", isW
       ? "輸入可搭路線車號（容許輸入其中一條或多個可接受答案，逗號分隔，如 1A 或 1A, 13X）："
-      : "輸入正確的九龍灣巴士路線編號（支援多線互認，如 5D、2X、1A、2A、13D、89X、A22）：");
+      : "輸入正確的九龍灣巴士路線編號（支援多線互認，如 5D、2X、1A、2A、13D、213X、89X、A22）：");
     var inp = document.getElementById("ans-inp");
     inp.value = "";
     inp.disabled = false;
@@ -2045,7 +2078,7 @@ function checkAnswer(userAns, btnEl){
   } else {
     S.st = 0;
     S.wrongs.push({
-      q: isW ? (item.qaDestination || (item.origin + " ↔ " + item.dest)) : (item.origin + " ↔ " + item.dest),
+      q: isW ? (item.qaDest || (item.origin + " ↔ " + item.dest)) : (item.origin + " ↔ " + item.dest),
       u: userDisp,
       a: validList.join(" / ")
     });
@@ -2067,8 +2100,8 @@ function checkAnswer(userAns, btnEl){
   document.getElementById("fb-ans").innerHTML = '參考路線：<strong>' + esc(item.num) + '</strong>（' + esc(item.origin) + ' ↔ ' + esc(item.dest) + '）｜停站：' + esc(stopsDesc) + '<br><span style="font-size:12px;color:var(--ink-muted);">全部可搭路線（落車行 10 分鐘內直達）：</span>' + allAnsBadges;
 
   var qaEl = document.getElementById("fb-qa");
-  if(item.qaDestination){
-    qaEl.textContent = "🧭 去邊度（目的地）：" + item.qaDestination;
+  if(item.qaDest){
+    qaEl.textContent = "🧭 去邊度（目的地）：" + item.qaDest;
     qaEl.classList.remove("hidden");
   } else qaEl.classList.add("hidden");
 
@@ -2080,7 +2113,7 @@ function checkAnswer(userAns, btnEl){
 
   var noteEl = document.getElementById("fb-note");
   if(item.note){
-    noteEl.textContent = "📝 個人備注：" + item.note;
+    noteEl.textContent = "📝 備注：" + item.note;
     noteEl.classList.remove("hidden");
   } else noteEl.classList.add("hidden");
 
@@ -2229,6 +2262,20 @@ function handleActionClick(e){
     else if(act === "start-quiz"){ startQuiz(el.getAttribute("data-all") === "1"); }
     else if(act === "quit-quiz"){ quitQuiz(); }
     else if(act === "pick-opt"){ if(!el.disabled) checkAnswer(el.getAttribute("data-opt"), el); }
+    else if(act === "kp-add"){
+      if(S.ans) return;
+      var inpEl = document.getElementById("ans-inp");
+      if(inpEl && !inpEl.disabled){
+        inpEl.value = (inpEl.value || "") + el.getAttribute("data-ch");
+      }
+    }
+    else if(act === "kp-back"){
+      if(S.ans) return;
+      var inpBack = document.getElementById("ans-inp");
+      if(inpBack && !inpBack.disabled){
+        inpBack.value = (inpBack.value || "").slice(0, -1);
+      }
+    }
     else if(act === "submit-input"){
       var v = document.getElementById("ans-inp").value.trim().toUpperCase();
       if(!v){ toast("請輸入路線編號！", true); return; }
@@ -2254,18 +2301,18 @@ function handleActionClick(e){
     else if(act === "exp-json"){
       var blob = new Blob([JSON.stringify({ routes: S.routes }, null, 2)], { type:"application/json" });
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "kowloon_bay_bus_quiz_48.json"; a.click();
+      a.href = URL.createObjectURL(blob); a.download = "kowloon_bay_bus_quiz_49.json"; a.click();
       toast("⬇️ 已匯出 JSON");
     }
     else if(act === "imp-json-btn"){ document.getElementById("imp-file").click(); }
     else if(act === "ask-reset"){ document.getElementById("reset-confirm").classList.remove("hidden"); }
     else if(act === "cancel-reset"){ document.getElementById("reset-confirm").classList.add("hidden"); }
     else if(act === "do-reset"){
-      pushHistory("還原預設 48 線");
+      pushHistory("還原預設 49 線");
       S.routes = DEFAULT_ROUTES.map(normRoute);
       saveState(false); resetRouteEditor(); renderAll();
       document.getElementById("reset-confirm").classList.add("hidden");
-      toast("♻️ 已還原預設 48 條九龍灣路線及問答資料");
+      toast("♻️ 已還原預設 49 條九龍灣路線及精簡備注");
     }
   }catch(err){
     toast("操作時發生錯誤，請再試一次！", true);
